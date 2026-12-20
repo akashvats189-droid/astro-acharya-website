@@ -89,9 +89,9 @@ Edit the following files to customize content:
 
 ## 📧 Contact Information
 
-- **Email**: info@astroacharya.com
-- **Phone**: +91 98765 43210
-- **Location**: 123 Celestial Road, Astrology City, India
+- **Phone / WhatsApp:** [+91 8958892468](tel:+918958892468)
+- **WhatsApp Chat:** https://wa.me/918958892468
+- **Location:** Sardhana Road, Pohalli, Meerut, Uttar Pradesh - 250341, India
 
 ## 📄 License
 
