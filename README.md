@@ -37,24 +37,34 @@ src/
 ## 🚀 Getting Started
 
 ### Prerequisites
-- Node.js 16+ 
-- npm or yarn
+- Node.js 16 or newer
+- npm
 
 ### Installation
 
 ```bash
-# Install dependencies
+# From the repository root, install dependencies
 npm install
+```
 
-# Start development server
+### Local development
+
+```bash
 npm run dev
+```
 
-# Build for production
+Astro serves the site locally and watches `src/` for changes.
+
+### Production build
+
+```bash
 npm run build
-
-# Preview production build
 npm run preview
 ```
+
+`npm run build` writes the static site to `dist/`. `npm run preview` serves that build locally for verification.
+
+The repository includes `vercel.json`; Vercel uses `npm run build` and publishes the `dist/` directory.
 
 ## 📖 Pages
 
