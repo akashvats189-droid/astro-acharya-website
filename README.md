@@ -93,11 +93,11 @@ The repository includes `vercel.json`; Vercel uses `npm run build` and publishes
 Edit the following files to customize content:
 
 - Page content: `/src/pages/*.astro`
-  <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width" />
-  <meta name="google-site-verification" content="YOUR_CODE_HERE" />
-  <title>...</title>
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width" />
+<meta name="google-site-verification" content="YOUR_CODE_HERE" />
+<title>...</title>
 </head>
 - Colors and styles: `/src/styles/global.css`
 - Components: `/src/components/*.astro`
