@@ -1,7 +1,5 @@
 import { defineConfig } from 'astro/config';
-export default defineConfig({npm run build
+
+export default defineConfig({
   integrations: [],
-  outDir: './dist',
-  publicDir: './public',
-  srcDir: './src',
 });
