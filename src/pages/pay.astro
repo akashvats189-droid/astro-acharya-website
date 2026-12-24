@@ -1,1 +1,55 @@
+---
+const keyId = import.meta.env.PUBLIC_RAZORPAY_KEY_ID;
+---
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pay - Astro Acharya</title>
+  <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+  <style>
+    body{font-family:sans-serif;background:#1e1b4b;color:#fff;display:flex;justify-content:center;padding:40px 16px}
+    .box{background:#fff;color:#111;padding:24px;border-radius:16px;width:100%;max-width:400px}
+    input{width:100%;padding:12px;margin:8px 0 16px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+    button{width:100%;padding:14px;background:#6d28d9;color:#fff;border:0;border-radius:8px;font-size:18px}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Astro Acharya - Payment</h2>
+    <label>आपका नाम</label>
+    <input id="name" placeholder="नाम लिखो" />
+    <label>मोबाइल नंबर</label>
+    <input id="phone" type="tel" placeholder="10 अंकों का नंबर" />
+    <label>राशि (₹)</label>
+    <input id="amount" type="number" value="501" />
+    <button id="payBtn">Pay Now</button>
+    <p id="msg"></p>
+  </div>
 
+  <script define:vars={{ keyId }}>
+    document.getElementById('payBtn').onclick = () => {
+      const amount = Number(document.getElementById('amount').value);
+      if (!keyId) { document.getElementById('msg').innerText = 'Key नहीं मिली'; return; }
+      if (!amount || amount < 1) { alert('सही राशि डालो'); return; }
+
+      const options = {
+        key: keyId,
+        amount: amount * 100,
+        currency: 'INR',
+        name: 'Astro Acharya',
+        description: 'Consultation Payment',
+        prefill: {
+          name: document.getElementById('name').value,
+          contact: document.getElementById('phone').value
+        },
+        handler: function (response) {
+          document.getElementById('msg').innerText =
+            'Payment सफल! ID: ' + response.razorpay_payment_id;
+        }
+      };
+      new Razorpay(options).open();
+    };
+  </script>
+</body>
+</html>
