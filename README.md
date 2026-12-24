@@ -1,10 +1,10 @@
-# Astro Acharya Website
+# Akash Astro Website
 
 ✨ **Your Guide to Celestial Wisdom and Cosmic Destiny** ✨
 
 ## 📌 About
 
-Astro Acharya is a professional astrology and celestial guidance website built with [Astro](https://astro.build), a modern static site builder. We provide accurate astrological readings, personalized guidance, and spiritual insights based on Vedic principles.
+Akash Astro Acharya is a professional astrology and celestial guidance website built with [Astro](https://astro.build), a modern static site builder. We provide accurate astrological readings, personalized guidance, and spiritual insights based on Vedic principles.
 
 ## 🌟 Features
 
