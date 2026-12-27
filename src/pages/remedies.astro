@@ -1,1 +1,58 @@
+---
+import Layout from '../layouts/Layout.astro';
+const phone = "8958892468";
+const remedies = [
+  { icon: "🪔", title: "शनिवार के उपाय", desc: "शनि दोष, साढ़ेसाती और ढैय्या की शांति के लिए सरल घरेलू उपाय।", color: "#1e3a8a" },
+  { icon: "☀️", title: "सूर्य को अर्घ्य", desc: "मान-सम्मान, नौकरी और पिता के सुख के लिए रोज़ सुबह का उपाय।", color: "#b45309" },
+  { icon: "🌙", title: "चंद्रमा शांति", desc: "मन की अशांति, नींद और चिंता दूर करने के लिए चंद्र उपाय।", color: "#334155" },
+  { icon: "🔥", title: "मंगल दोष उपाय", desc: "विवाह में देरी और मांगलिक दोष के लिए विशेष उपाय।", color: "#991b1b" },
+  { icon: "💰", title: "धन प्राप्ति उपाय", desc: "आर्थिक तंगी, कर्ज और व्यापार में रुकावट के लिए लक्ष्मी उपाय।", color: "#065f46" },
+  { icon: "🛡️", title: "राहु-केतु उपाय", desc: "अचानक परेशानी, भय और भ्रम से मुक्ति के लिए उपाय।", color: "#4c1d95" },
+];
+---
 
+<Layout title="ज्योतिष उपाय | Shri Balaji Seva Dham">
+  <main>
+    <section class="hero">
+      <p class="tag">॥ श्री बालाजी सेवा धाम ॥</p>
+      <h1>सरल ज्योतिष उपाय</h1>
+      <p class="sub">बिना डर, बिना भारी खर्च के — आपकी कुंडली के अनुसार सही उपाय ही फल देता है।</p>
+      <a class="btn" href={`https://wa.me/91${phone}?text=मुझे मेरी कुंडली के अनुसार उपाय जानना है`}>WhatsApp पर उपाय पूछें</a>
+    </section>
+
+    <section class="grid">
+      {remedies.map(r => (
+        <article class="card">
+          <div class="icon" style={`background:${r.color}`}>{r.icon}</div>
+          <h2>{r.title}</h2>
+          <p>{r.desc}</p>
+          <a href={`https://wa.me/91${phone}?text=मुझे ${r.title} के बारे में जानना है`}>अपनी कुंडली से जानें →</a>
+        </article>
+      ))}
+    </section>
+
+    <section class="note">
+      <h3>ध्यान दें</h3>
+      <p>इंटरनेट पर देखकर हर उपाय हर व्यक्ति को नहीं करना चाहिए। ग्रह की स्थिति देखकर ही उपाय बताया जाता है, तभी लाभ मिलता है।</p>
+      <a class="call" href={`tel:+91${phone}`}>📞 कॉल करें: {phone}</a>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  main{background:#fffaf0;min-height:100vh;padding:20px 16px 110px;font-family:system-ui,sans-serif}
+  .hero{text-align:center;padding:36px 18px;background:linear-gradient(135deg,#7c2d12,#b45309);color:#fff;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+  .tag{letter-spacing:2px;opacity:.9}
+  h1{font-size:34px;margin:10px 0}
+  .sub{opacity:.95;line-height:1.6}
+  .btn{display:inline-block;margin-top:18px;background:#25D366;color:#fff;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none}
+  .grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:20px}
+  @media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
+  .card{background:#fff;border:1px solid #fde68a;border-radius:20px;padding:20px;box-shadow:0 4px 16px rgba(0,0,0,.06)}
+  .icon{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px}
+  .card h2{margin:14px 0 8px;font-size:20px;color:#431407}
+  .card p{color:#57534e;line-height:1.6}
+  .card a{color:#b45309;font-weight:700;text-decoration:none}
+  .note{margin-top:20px;background:#fff7ed;border:1px dashed #f59e0b;padding:20px;border-radius:20px;text-align:center}
+  .call{display:inline-block;margin-top:12px;background:#7c2d12;color:#fff;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700}
+</style>
