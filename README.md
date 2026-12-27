@@ -1,10 +1,10 @@
-# Akash Astro Website
+# Astro Acharya Akash Website
 
 ✨ **Your Guide to Celestial Wisdom and Cosmic Destiny** ✨
 
 ## 📌 About
 
-Akash Astro Acharya is a professional astrology and celestial guidance website built with [Astro](https://astro.build), a modern static site builder. We provide accurate astrological readings, personalized guidance, and spiritual insights based on Vedic principles.
+Astro Acharya Akash is a professional astrology and celestial guidance website built with [Astro](https://astro.build), a modern static site builder. We provide accurate astrological readings, personalized guidance, and spiritual insights based on Vedic principles.
 
 ## 🌟 Features
 
@@ -110,7 +110,7 @@ Edit the following files to customize content:
 
 ## 📄 License
 
-This project is proprietary and owned by Astro Acharya.
+This project is proprietary and owned by Astro Acharya Akash.
 
 ## 👨‍💼 Author
 
@@ -118,4 +118,4 @@ Created by Akash Sharma (akashvats189-droid)
 
 ---
 
-**Unveil Your Cosmic Destiny with Astro Acharya** ✨🌙⭐
+**Unveil Your Cosmic Destiny with Astro Acharya Akash** ✨🌙⭐
