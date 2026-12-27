@@ -18,56 +18,59 @@ const rashis = [
 <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
-body{font-family:Poppins,system-ui,sans-serif;background:#05030d;color:#fff;overflow-x:hidden}
-#stars{position:fixed;inset:0;z-index:-2}
-.glow{position:fixed;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.35;z-index:-1;background:#7c3aed;top:-200px;left:50%;transform:translateX(-50%)}
-a{color:inherit;text-decoration:none}
-.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#05030dcc;backdrop-filter:blur(14px);border-bottom:1px solid #f5c54233}
+body{font-family:Poppins,system-ui,sans-serif;background:#05030d;color:#fff;overflow-x:hidden;padding-bottom:92px}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}a{color:inherit;text-decoration:none}
+.top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:13px 18px;background:#05030dcc;backdrop-filter:blur(16px);border-bottom:1px solid #f5c54233}
 .logo{font-family:"Tiro Devanagari Hindi",serif;font-size:20px;color:#f5c542}
 .lang button{background:transparent;border:1px solid #f5c542;color:#f5c542;padding:7px 15px;border-radius:999px;font-weight:700;cursor:pointer}
 .lang button.active{background:linear-gradient(135deg,#fde68a,#d97706);color:#201200}
 .panchang{background:linear-gradient(90deg,#92400e,#f59e0b,#92400e);color:#1c0f00;text-align:center;padding:8px 12px;font-weight:800;font-size:14px}
-.hero{text-align:center;padding:42px 18px 34px;position:relative}
-.wheelWrap{width:270px;height:270px;margin:auto;position:relative}
-.wheel{width:100%;height:100%;border-radius:50%;border:2px solid #f5c542;position:relative;animation:spin 55s linear infinite;background:radial-gradient(circle,#2e1065 0 38%,transparent 39%),conic-gradient(from 0deg,#f5c54222 0 30deg,transparent 30deg 60deg,#f5c54222 60deg 90deg,transparent 90deg 120deg,#f5c54222 120deg 150deg,transparent 150deg 180deg,#f5c54222 180deg 210deg,transparent 210deg 240deg,#f5c54222 240deg 270deg,transparent 270deg 300deg,#f5c54222 300deg 330deg,transparent 330deg)}
-.wheel span{position:absolute;left:50%;top:50%;font-size:25px;color:#fde68a}
+.hero{text-align:center;padding:54px 18px 42px;background:linear-gradient(#05030d99,#05030de6),url("https://images.unsplash.com/photo-1462331940025-496dfbfc7564?q=80&w=1920&auto=format&fit=crop") center/cover}
+.wheelWrap{width:280px;height:280px;margin:auto;position:relative;filter:drop-shadow(0 0 45px #7c3aed88)}
+.wheel{width:100%;height:100%;border-radius:50%;border:2px solid #f5c542;position:relative;animation:spin 55s linear infinite;background:radial-gradient(circle,#2e1065e6 0 38%,transparent 39%),conic-gradient(from 0deg,#f5c5422b 0 30deg,transparent 30deg 60deg,#f5c5422b 60deg 90deg,transparent 90deg 120deg,#f5c5422b 120deg 150deg,transparent 150deg 180deg,#f5c5422b 180deg 210deg,transparent 210deg 240deg,#f5c5422b 240deg 270deg,transparent 270deg 300deg,#f5c5422b 300deg 330deg,transparent 330deg)}
+.wheel span{position:absolute;left:50%;top:50%;font-size:26px;color:#fde68a;text-shadow:0 0 18px #f59e0b}
 @keyframes spin{to{transform:rotate(360deg)}}
-.om{position:absolute;inset:0;display:grid;place-items:center;font-size:76px;color:#f5c542;text-shadow:0 0 35px #f59e0b;animation:pulse 2.6s ease-in-out infinite}
-@keyframes pulse{50%{transform:scale(1.08);text-shadow:0 0 60px #fbbf24}}
-h1{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(36px,9vw,68px);line-height:1.12;margin-top:18px}
+.om{position:absolute;inset:0;display:grid;place-items:center;font-size:80px;color:#f5c542;text-shadow:0 0 40px #f59e0b;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08);text-shadow:0 0 65px #fbbf24}}
+h1{font-family:"Tiro Devanagari Hindi",serif;font-size:clamp(38px,9vw,72px);line-height:1.12;margin-top:20px;text-shadow:0 10px 40px #000}
 .gold{background:linear-gradient(135deg,#fff7cc,#f5c542,#b45309);-webkit-background-clip:text;background-clip:text;color:transparent}
-.tag{color:#ddd6fe;max-width:680px;margin:14px auto 24px;font-size:17px}
+.tag{color:#ede9fe;max-width:700px;margin:14px auto 26px;font-size:17px}
 .btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.btn{padding:14px 26px;border-radius:999px;font-weight:800;background:linear-gradient(135deg,#fde68a,#d97706);color:#201200;box-shadow:0 12px 35px #d9770655}
+.btn{padding:15px 27px;border-radius:999px;font-weight:800;background:linear-gradient(135deg,#fde68a,#d97706);color:#201200;box-shadow:0 14px 38px #d9770666}
 .btn.wa{background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff}
-.btn.ghost{background:#ffffff10;color:#fff;border:1px solid #ffffff44;box-shadow:none}
-.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
-.stat{background:#ffffff0d;border:1px solid #ffffff22;border-radius:16px;padding:12px 18px;min-width:105px}
-.stat b{color:#f5c542;font-size:20px;display:block}
-section{max-width:1120px;margin:auto;padding:48px 18px}
-h2{font-family:"Tiro Devanagari Hindi",serif;text-align:center;font-size:clamp(28px,6vw,42px)}
-.sub{text-align:center;color:#c4b5fd;margin:8px 0 28px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px}
-.card{background:linear-gradient(160deg,#ffffff16,#ffffff05);border:1px solid #ffffff22;border-radius:22px;padding:24px 14px;text-align:center;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
-.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top,#f5c54233,transparent 60%)}
-.card:hover{transform:translateY(-7px) scale(1.02);border-color:#f5c542;box-shadow:0 20px 45px #0009}
-.sym{font-size:46px;color:#f5c542;text-shadow:0 0 22px #f59e0b;position:relative}
+.btn.ghost{background:#ffffff14;color:#fff;border:1px solid #ffffff55;box-shadow:none}
+.stats{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stat{background:#ffffff12;border:1px solid #ffffff2b;border-radius:18px;padding:13px 19px;min-width:108px;backdrop-filter:blur(10px)}
+.stat b{color:#f5c542;font-size:21px;display:block}
+section{max-width:1120px;margin:auto;padding:52px 18px}
+h2{font-family:"Tiro Devanagari Hindi",serif;text-align:center;font-size:clamp(29px,6vw,44px)}
+.sub{text-align:center;color:#c4b5fd;margin:8px 0 30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:16px}
+.card{background:linear-gradient(160deg,#ffffff18,#ffffff05);border:1px solid #ffffff24;border-radius:24px;padding:25px 14px;text-align:center;cursor:pointer;transition:.25s;position:relative;overflow:hidden}
+.card:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at top,#f5c54238,transparent 62%)}
+.card:hover{transform:translateY(-7px) scale(1.02);border-color:#f5c542;box-shadow:0 22px 50px #000a}
+.sym{font-size:48px;color:#f5c542;text-shadow:0 0 24px #f59e0b;position:relative}
 .card b{display:block;font-size:19px;position:relative}.card small{color:#c4b5fd;position:relative}
-#result{display:none;margin-top:22px;background:linear-gradient(160deg,#2e1065,#120826);border:1px solid #f5c54288;border-radius:24px;padding:26px;box-shadow:0 25px 60px #000a}
+#result{display:none;margin-top:24px;background:linear-gradient(160deg,#2e1065,#120826);border:1px solid #f5c54288;border-radius:26px;padding:28px}
 .meters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:18px}
 .meter{background:#ffffff0d;border-radius:16px;padding:14px;text-align:center}.meter b{color:#f5c542;display:block;font-size:20px}
-.service{cursor:default;text-align:left;padding:26px}.service .sym{font-size:38px}.service p{color:#ddd6fe;font-size:14px;margin:8px 0}.price{color:#f5c542;font-weight:800}
-form{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #f5c54255;border-radius:26px;padding:26px;display:grid;gap:13px;max-width:680px;margin:auto}
+.hdGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.hd{border-radius:26px;overflow:hidden;border:1px solid #f5c54244;background:#120826;box-shadow:0 24px 55px #0009}
+.hd img{width:100%;height:210px;object-fit:cover;display:block}
+.hd div{padding:22px}.hd p{color:#ddd6fe;font-size:14px;margin:8px 0}.price{color:#f5c542;font-weight:800}
+form{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #f5c54255;border-radius:28px;padding:28px;display:grid;gap:13px;max-width:690px;margin:auto}
 input,select{width:100%;padding:15px;border-radius:14px;border:1px solid #ffffff33;background:#0b0618;color:#fff;font-size:16px}
 button.submit{padding:16px;border:0;border-radius:999px;background:linear-gradient(135deg,#4ade80,#16a34a);color:#fff;font-weight:800;font-size:17px;cursor:pointer}
-.quote{background:#ffffff0d;border-left:4px solid #f5c542;border-radius:16px;padding:20px;color:#ede9fe}
-footer{text-align:center;padding:36px 18px 95px;color:#a99bc9;border-top:1px solid #ffffff1c}
-.float{position:fixed;right:15px;bottom:15px;z-index:60;background:#22c55e;color:#fff;padding:15px 20px;border-radius:999px;font-weight:800;box-shadow:0 15px 40px #000b;animation:pulse 2s infinite}
+.quote{background:#ffffff0d;border-left:4px solid #f5c542;border-radius:18px;padding:21px;color:#ede9fe}
+footer{text-align:center;padding:38px 18px;color:#a99bc9;border-top:1px solid #ffffff1c}
+.bottomNav{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;display:flex;justify-content:space-around;background:#120826ee;backdrop-filter:blur(14px);border:1px solid #f5c54266;border-radius:22px;padding:10px 4px;box-shadow:0 18px 45px #000c}
+.bottomNav a{text-align:center;color:#fff;font-size:12px;font-weight:700;line-height:1.35}
+.bottomNav a.active{color:#f5c542}
 .en{display:none!important}body.english .hi{display:none!important}body.english .en{display:block!important}
 body.english span.en,body.english b.en,body.english small.en{display:inline-block!important}
 </style></head>
 <body>
-<canvas id="stars"></canvas><div class="glow"></div>
+<canvas id="stars"></canvas>
 <header class="top">
 <div class="logo">🔱 <span class="hi">श्री बालाजी ज्योतिष</span><span class="en">Shri Balaji Jyotish</span></div>
 <div class="lang"><button id="bHi" class="active" onclick="setLang('hi')">हिन्दी</button> <button id="bEn" onclick="setLang('en')">English</button></div>
@@ -104,11 +107,11 @@ body.english span.en,body.english b.en,body.english small.en{display:inline-bloc
 <section>
 <h2><span class="hi">परामर्श सेवाएँ</span><span class="en">Consultation Services</span></h2>
 <p class="sub"><span class="hi">जो सेवा चाहिए, WhatsApp पर सीधा बात करो</span><span class="en">Choose a service and talk directly on WhatsApp</span></p>
-<div class="grid">
-<div class="card service"><div class="sym">🪐</div><b class="hi">कुंडली विश्लेषण</b><b class="en">Kundli Analysis</b><p class="hi">जन्म कुंडली, दशा, गोचर और आने वाला समय।</p><p class="en">Birth chart, dasha, transit and coming time.</p><span class="price">WhatsApp →</span></div>
-<div class="card service"><div class="sym">💍</div><b class="hi">विवाह मिलान</b><b class="en">Marriage Matching</b><p class="hi">गुण मिलान, मांगलिक दोष और सही सलाह।</p><p class="en">Guna matching, Manglik dosha and clear advice.</p><span class="price">WhatsApp →</span></div>
-<div class="card service"><div class="sym">💼</div><b class="hi">करियर व धन</b><b class="en">Career & Money</b><p class="hi">नौकरी, व्यापार, धन और तरक्की का योग।</p><p class="en">Job, business, money and growth yogas.</p><span class="price">WhatsApp →</span></div>
-<div class="card service"><div class="sym">🏠</div><b class="hi">वास्तु व उपाय</b><b class="en">Vastu & Remedies</b><p class="hi">घर की शांति के लिए सरल, बिना डर वाले उपाय।</p><p class="en">Simple remedies for peace at home, without fear.</p><span class="price">WhatsApp →</span></div>
+<div class="hdGrid">
+<div class="hd"><img src="https://images.unsplash.com/photo-1532693322450-2cb5c511067d?q=80&w=1200&auto=format&fit=crop" alt="Kundli" loading="lazy"/><div><b class="hi">🪐 कुंडली विश्लेषण</b><b class="en">🪐 Kundli Analysis</b><p class="hi">जन्म कुंडली, दशा, गोचर और आने वाला समय।</p><p class="en">Birth chart, dasha, transit and coming time.</p><a class="price" href={`https://wa.me/91${phone}?text=${encodeURIComponent("नमस्ते, मुझे कुंडली विश्लेषण चाहिए")}`} target="_blank">WhatsApp →</a></div></div>
+<div class="hd"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200&auto=format&fit=crop" alt="Marriage" loading="lazy"/><div><b class="hi">💍 विवाह मिलान</b><b class="en">💍 Marriage Matching</b><p class="hi">गुण मिलान, मांगलिक दोष और सही सलाह।</p><p class="en">Guna matching, Manglik dosha and clear advice.</p><a class="price" href={`https://wa.me/91${phone}?text=${encodeURIComponent("नमस्ते, मुझे विवाह मिलान चाहिए")}`} target="_blank">WhatsApp →</a></div></div>
+<div class="hd"><img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?q=80&w=1200&auto=format&fit=crop" alt="Career" loading="lazy"/><div><b class="hi">💼 करियर व धन</b><b class="en">💼 Career & Money</b><p class="hi">नौकरी, व्यापार, धन और तरक्की का योग।</p><p class="en">Job, business, money and growth yogas.</p><a class="price" href={`https://wa.me/91${phone}?text=${encodeURIComponent("नमस्ते, मुझे करियर परामर्श चाहिए")}`} target="_blank">WhatsApp →</a></div></div>
+<div class="hd"><img src="https://images.unsplash.com/photo-1604608672516-f1b9b1d37076?q=80&w=1200&auto=format&fit=crop" alt="Vastu" loading="lazy"/><div><b class="hi">🏠 वास्तु व उपाय</b><b class="en">🏠 Vastu & Remedies</b><p class="hi">घर की शांति के लिए सरल, बिना डर वाले उपाय।</p><p class="en">Simple remedies for peace at home, without fear.</p><a class="price" href={`https://wa.me/91${phone}?text=${encodeURIComponent("नमस्ते, मुझे वास्तु सलाह चाहिए")}`} target="_blank">WhatsApp →</a></div></div>
 </div>
 </section>
 
@@ -135,13 +138,20 @@ body.english span.en,body.english b.en,body.english small.en{display:inline-bloc
 </section>
 
 <footer>🔱 Shri Balaji Jyotish Karyalaya<br/>{phone}</footer>
-<a class="float" href={`https://wa.me/91${phone}`} target="_blank">💬 WhatsApp</a>
+
+<nav class="bottomNav">
+<a class="active" href="/">🏠<br><span class="hi">होम</span><span class="en">Home</span></a>
+<a href="/services">🔮<br><span class="hi">सेवाएँ</span><span class="en">Services</span></a>
+<a href="/about">🙏<br><span class="hi">परिचय</span><span class="en">About</span></a>
+<a href="/pay">💳<br><span class="hi">दक्षिणा</span><span class="en">Dakshina</span></a>
+<a href="/contact">📞<br><span class="hi">संपर्क</span><span class="en">Contact</span></a>
+</nav>
 
 <script is:inline>
 const phone="8958892468";
 const syms=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"];
 const wheel=document.getElementById('wheel');
-syms.forEach((s,i)=>{const a=i*30*Math.PI/180;const el=document.createElement('span');el.textContent=s;el.style.transform=`translate(-50%,-50%) translate(${Math.sin(a)*112}px,${-Math.cos(a)*112}px)`;wheel.appendChild(el);});
+syms.forEach((s,i)=>{const a=i*30*Math.PI/180;const el=document.createElement('span');el.textContent=s;el.style.transform=`translate(-50%,-50%) translate(${Math.sin(a)*116}px,${-Math.cos(a)*116}px)`;wheel.appendChild(el);});
 document.getElementById('today').textContent=new Date().toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
 const data=[
 ["मेष","Aries","आज ऊर्जा भरपूर रहेगी। रुका काम गति पकड़ेगा, बस गुस्से पर काबू रखो।","Full energy today. Pending work moves fast, control anger.",9,"लाल","Red",5,4,4],
@@ -160,7 +170,7 @@ const data=[
 function setLang(l){document.body.classList.toggle('english',l==='en');document.getElementById('bHi').classList.toggle('active',l==='hi');document.getElementById('bEn').classList.toggle('active',l==='en');localStorage.setItem('lang',l);}
 function stars(n){return '★'.repeat(n)+'☆'.repeat(5-n);}
 function showRashi(i){const en=document.body.classList.contains('english');const d=data[i];const box=document.getElementById('result');box.style.display='block';
-box.innerHTML=`<div style="text-align:center"><div style="font-size:58px;color:#f5c542">${syms[i]}</div><h3 style="font-size:30px">${en?d[1]:d[0]}</h3><p style="color:#ede9fe;max-width:620px;margin:10px auto">${en?d[3]:d[2]}</p></div>
+box.innerHTML=`<div style="text-align:center"><div style="font-size:60px;color:#f5c542">${syms[i]}</div><h3 style="font-size:31px">${en?d[1]:d[0]}</h3><p style="color:#ede9fe;max-width:620px;margin:10px auto">${en?d[3]:d[2]}</p></div>
 <div class="meters">
 <div class="meter">${en?'Love':'प्रेम'}<b>${stars(d[7])}</b></div>
 <div class="meter">${en?'Money':'धन'}<b>${stars(d[8])}</b></div>
@@ -173,15 +183,8 @@ box.scrollIntoView({behavior:'smooth',block:'center'});}
 function sendForm(e){e.preventDefault();const t=`नमस्ते, कुंडली के लिए विवरण:%0Aनाम: ${fname.value}%0Aजन्म तिथि: ${fdob.value}%0Aजन्म समय: ${ftime.value}%0Aजन्म स्थान: ${fplace.value}%0Aविषय: ${ftopic.value}`;window.open(`https://wa.me/91${phone}?text=${t}`,'_blank');}
 if(localStorage.getItem('lang')==='en')setLang('en');
 const c=document.getElementById('stars'),x=c.getContext('2d');let W,H,S=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:170},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.3,s:Math.random()*.35+.05}));}
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:190},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.7+.3,s:Math.random()*.35+.05}));}
 resize();addEventListener('resize',resize);
 (function draw(){x.clearRect(0,0,W,H);x.fillStyle='#fde68a';S.forEach(p=>{x.globalAlpha=.35+Math.random()*.65;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;if(p.y>H)p.y=0;});requestAnimationFrame(draw);})();
 </script>
 </body></html>
-<nav style="position:fixed;left:10px;right:10px;bottom:10px;z-index:99;display:flex;justify-content:space-around;background:#120826ee;backdrop-filter:blur(12px);border:1px solid #f5c54266;border-radius:20px;padding:10px 4px;box-shadow:0 15px 40px #000b">
-<a href="/" style="text-align:center;color:#f5c542;font-size:12px;font-weight:700">🏠<br>होम</a>
-<a href="/services" style="text-align:center;color:#fff;font-size:12px;font-weight:700">🔮<br>सेवाएँ</a>
-<a href="/about" style="text-align:center;color:#fff;font-size:12px;font-weight:700">🙏<br>परिचय</a>
-<a href="/pay" style="text-align:center;color:#fff;font-size:12px;font-weight:700">💳<br>दक्षिणा</a>
-<a href="/contact" style="text-align:center;color:#fff;font-size:12px;font-weight:700">📞<br>संपर्क</a>
-</nav>
