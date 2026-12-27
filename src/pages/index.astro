@@ -1,101 +1,64 @@
 ---
 const phone = "8958892468";
-const rashis = [
-["♈","मेष","Aries","21 Mar - 19 Apr"],["♉","वृषभ","Taurus","20 Apr - 20 May"],
-["♊","मिथुन","Gemini","21 May - 20 Jun"],["♋","कर्क","Cancer","21 Jun - 22 Jul"],
-["♌","सिंह","Leo","23 Jul - 22 Aug"],["♍","कन्या","Virgo","23 Aug - 22 Sep"],
-["♎","तुला","Libra","23 Sep - 22 Oct"],["♏","वृश्चिक","Scorpio","23 Oct - 21 Nov"],
-["♐","धनु","Sagittarius","22 Nov - 21 Dec"],["♑","मकर","Capricorn","22 Dec - 19 Jan"],
-["♒","कुम्भ","Aquarius","20 Jan - 18 Feb"],["♓","मीन","Pisces","19 Feb - 20 Mar"]
-];
 ---
-<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="utf-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>श्री बालाजी ज्योतिष कार्यालय | राशिफल, कुंडली, परामर्श</title>
-<meta name="description" content="आज का राशिफल, कुंडली विश्लेषण, विवाह मिलान और ज्योतिष परामर्श"/>
-<style is:global>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>श्री बालाजी सेवा धाम | ज्योतिष कार्यालय</title>
+<style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-body{background:#070313;color:#fff;padding-bottom:92px}
-a{text-decoration:none;color:inherit}
-.hero{text-align:center;padding:42px 18px 28px;background:radial-gradient(circle at 50% 0,#3b1470,#070313 68%)}
-.om{font-size:64px;color:#f5c542;text-shadow:0 0 28px #f5c542}
-.hero p{color:#f5c542;font-weight:700;letter-spacing:1px}
-h1{font-size:34px;line-height:1.25;margin:10px 0}
-.sub{color:#ddd;line-height:1.7;max-width:560px;margin:auto}
-.btns{display:flex;gap:12px;justify-content:center;margin-top:22px;flex-wrap:wrap}
-.btn{background:#f5c542;color:#1a0b00;padding:13px 22px;border-radius:999px;font-weight:800}
-.btn.wa{background:#22c55e;color:#fff}
-section{padding:26px 16px;max-width:900px;margin:auto}
-h2{text-align:center;color:#f5c542;margin-bottom:18px;font-size:26px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.card{background:#150a33;border:1px solid #f5c54255;border-radius:18px;padding:18px 8px;text-align:center;cursor:pointer}
-.card:active{transform:scale(.97)}
-.icon{font-size:34px}.card b{display:block;margin:7px 0 3px}.card small{color:#bbb}
-#result{display:none;background:#150a33;border:1px solid #f5c542;border-radius:20px;padding:20px;margin-top:16px;line-height:1.8}
-.services{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{background:#150a33;border:1px solid #ffffff22;border-radius:18px;padding:20px;line-height:1.6}
-.service b{color:#f5c542;font-size:18px}
-nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;display:flex;justify-content:space-around;background:#120826f2;border:1px solid #f5c54266;border-radius:20px;padding:10px 4px;box-shadow:0 15px 40px #000}
-nav a{text-align:center;font-size:12px;font-weight:700;color:#fff}
-nav a:first-child{color:#f5c542}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}h1{font-size:46px}}
+body{background:#120826;color:#fff;padding-bottom:70px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:#1b0f3a;position:sticky;top:0}
+nav b{color:#ffc107}
+nav a{color:#fff;text-decoration:none;margin-left:12px;font-size:14px}
+.hero{text-align:center;padding:45px 20px;background:linear-gradient(135deg,#ff7a00,#e91e63)}
+.hero h1{font-size:34px;margin:10px 0}
+.hero p{opacity:.95}
+.btn{display:block;max-width:420px;margin:22px auto 0;padding:17px;background:#fff;color:#d81b60;text-align:center;font-size:21px;font-weight:800;border-radius:16px;text-decoration:none;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+.section{padding:28px 18px;max-width:900px;margin:auto}
+.section h2{text-align:center;color:#ffc107;margin-bottom:18px}
+.card{background:#211145;padding:18px;border-radius:16px;margin-bottom:14px}
+.card h3{color:#ffb74d;margin-bottom:6px}
+.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex}
+.bottom a{flex:1;text-align:center;padding:16px;color:#111;text-decoration:none;font-weight:700}
 </style>
 </head>
 <body>
 
-<header class="hero">
-<div class="om">ॐ</div>
-<p>॥ जय श्री बालाजी ॥</p>
-<h1>श्री बालाजी<br/>ज्योतिष कार्यालय</h1>
-<div class="sub">वैदिक ज्योतिष द्वारा सही मार्गदर्शन, कुंडली विश्लेषण, वास्तु और सरल उपाय। सेवा भाव से, बिना डराए स्पष्ट सलाह।</div>
-<div class="btns">
-<a class="btn" href={`tel:${phone}`}>📞 कॉल करें</a>
-<a class="btn wa" href={`https://wa.me/91${phone}`} target="_blank">WhatsApp करें</a>
-</div>
-</header>
-
-<section>
-<h2>🔮 आज का राशिफल</h2>
-<div class="grid">
-{rashis.map(r => (
-<div class="card" data-name={r[1]}>
-<div class="icon">{r[0]}</div><b>{r[1]}</b><small>{r[2]}<br/>{r[3]}</small>
-</div>
-))}
-</div>
-<div id="result"></div>
-</section>
-
-<section>
-<h2>🙏 हमारी सेवाएँ</h2>
-<div class="services">
-<div class="service"><b>कुंडली विश्लेषण</b><br/>जन्म कुंडली देखकर जीवन के मुख्य योगों की स्पष्ट जानकारी।</div>
-<div class="service"><b>विवाह मिलान</b><br/>गुण मिलान और वैवाहिक जीवन हेतु मार्गदर्शन।</div>
-<div class="service"><b>करियर व धन</b><br/>नौकरी, व्यापार और धन सम्बन्धी ज्योतिषीय सलाह।</div>
-<div class="service"><b>वास्तु व उपाय</b><br/>घर-दुकान के लिए सरल और व्यावहारिक उपाय।</div>
-</div>
-</section>
-
 <nav>
-<a href="/">🏠<br/>होम</a>
-<a href="/services">🔮<br/>सेवाएँ</a>
-<a href="/about">🙏<br/>परिचय</a>
-<a href="/pay">💳<br/>दक्षिणा</a>
-<a href="/contact">📞<br/>संपर्क</a>
+  <b>🕉️ श्री बालाजी</b>
+  <div>
+    <a href="/">होम</a>
+    <a href="/services">सेवाएं</a>
+    <a href="/about">परिचय</a>
+    <a href="/contact">संपर्क</a>
+  </div>
 </nav>
 
-<script is:inline>
-document.querySelectorAll(".card").forEach(c=>{
-c.onclick=()=>{
-const r=document.getElementById("result");
-r.style.display="block";
-r.innerHTML="<h3 style='color:#f5c542'>"+c.dataset.name+" राशि</h3>आज का दिन धैर्य और समझदारी से काम लेने का है। धन और करियर में सोचकर निर्णय लें, परिवार में मधुरता रखें।<br/><b>शुभ रंग:</b> पीला &nbsp; <b>शुभ अंक:</b> 3<br/>विस्तृत राशिफल हेतु WhatsApp पर संपर्क करें।";
-r.scrollIntoView({behavior:"smooth"});
-};
-});
-</script>
+<section class="hero">
+  <div style="font-size:42px">🕉️</div>
+  <h1>श्री बालाजी सेवा धाम</h1>
+  <p>ज्योतिष कार्यालय • मेरठ, उत्तर प्रदेश</p>
+  <p style="margin-top:8px">सेवा और स्पष्ट मार्गदर्शन, भय नहीं</p>
+
+  <a class="btn" href="/panchang">📿 आज का पंचांग देखें</a>
+  <a class="btn" href={`tel:${phone}`} style="background:#1b0f3a;color:#fff">📞 कॉल करें</a>
+</section>
+
+<section class="section">
+  <h2>हमारी सेवाएं</h2>
+  <div class="card"><h3>कुंडली विश्लेषण</h3><p>जन्म कुंडली देखकर स्पष्ट मार्गदर्शन।</p></div>
+  <div class="card"><h3>वास्तु परामर्श</h3><p>घर और दुकान के लिए वास्तु सलाह।</p></div>
+  <div class="card"><h3>मुहूर्त</h3><p>विवाह, गृह प्रवेश और शुभ कार्यों का मुहूर्त।</p></div>
+  <div class="card"><h3>आज का पंचांग</h3><p>तिथि, नक्षत्र, योग, करण और शुभ समय।</p></div>
+</section>
+
+<div class="bottom">
+  <a href="/">होम</a>
+  <a href={`tel:${phone}`}>कॉल करें</a>
+  <a href={`https://wa.me/91${phone}`}>WhatsApp</a>
+</div>
+
 </body>
 </html>
