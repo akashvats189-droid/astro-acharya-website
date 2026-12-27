@@ -1,0 +1,150 @@
+---
+const title = "आज का पंचांग | Shri Balaji Seva Dham";
+const description = "आज की तिथि, वार, नक्षत्र, योग, करण, शुभ मुहूर्त और राहु काल देखें।";
+---
+
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" rel="stylesheet">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:'Poppins',sans-serif;background:#0b0614;color:#fff}
+    a{text-decoration:none;color:inherit}
+    .top{background:linear-gradient(135deg,#2a0a4a,#12051f);padding:18px 5%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10;border-bottom:1px solid #f5c54255}
+    .logo{font-family:'Tiro Devanagari Hindi',serif;font-size:24px;color:#f5c542;font-weight:700}
+    .logo span{display:block;font-family:'Poppins';font-size:11px;color:#ddd;letter-spacing:2px}
+    nav{display:flex;gap:22px;font-size:15px}
+    nav a:hover{color:#f5c542}
+    .hero{text-align:center;padding:55px 20px 35px;background:radial-gradient(circle at top,#5b21b6 0%,#0b0614 65%)}
+    .hero h1{font-family:'Tiro Devanagari Hindi',serif;font-size:48px;color:#f5c542}
+    .hero p{color:#e5e7eb;margin-top:10px}
+    #todayDate{margin-top:18px;display:inline-block;background:#ffffff14;border:1px solid #f5c54266;padding:10px 22px;border-radius:999px;color:#fde68a;font-weight:600}
+    .wrap{max-width:1100px;margin:auto;padding:25px 18px 60px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+    .card{background:linear-gradient(160deg,#1e1033,#12081f);border:1px solid #f5c54244;border-radius:20px;padding:24px;box-shadow:0 15px 35px #0008}
+    .card .icon{font-size:34px}
+    .card h3{color:#f5c542;margin:10px 0 6px;font-size:17px}
+    .card .value{font-size:25px;font-weight:700;line-height:1.35}
+    .card p{color:#cbd5e1;font-size:14px;margin-top:6px;line-height:1.6}
+    .section{margin-top:35px}
+    .section h2{font-family:'Tiro Devanagari Hindi',serif;color:#f5c542;font-size:32px;text-align:center;margin-bottom:20px}
+    .muhurat{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .good{border-color:#22c55e88}
+    .bad{border-color:#ef444488}
+    .note{margin-top:28px;background:#f5c54214;border:1px solid #f5c54255;border-radius:18px;padding:20px;line-height:1.8;color:#fef3c7;text-align:center}
+    .cta{text-align:center;margin-top:35px}
+    .btn{display:inline-block;background:linear-gradient(135deg,#f59e0b,#f5c542);color:#1a0b00;font-weight:800;padding:15px 32px;border-radius:999px;margin:6px}
+    .btn2{background:#22c55e;color:#fff}
+    footer{background:#07030d;border-top:1px solid #f5c54233;text-align:center;padding:35px 20px;color:#cbd5e1;line-height:1.9}
+    footer b{color:#f5c542;font-size:20px}
+    @media(max-width:700px){
+      nav{display:none}
+      .hero h1{font-size:36px}
+      .logo{font-size:20px}
+    }
+  </style>
+</head>
+<body>
+
+<header class="top">
+  <a href="/" class="logo">🕉️ श्री बालाजी सेवा धाम<span>SHRI BALAJI SEVA DHAM</span></a>
+  <nav>
+    <a href="/">Home</a>
+    <a href="/services">Services</a>
+    <a href="/panchang">Panchang</a>
+    <a href="/remedies">Remedies</a>
+    <a href="/about">About</a>
+    <a href="/contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>आज का पंचांग</h1>
+  <p>तिथि • वार • नक्षत्र • योग • करण • शुभ मुहूर्त</p>
+  <div id="todayDate">लोड हो रहा है...</div>
+</section>
+
+<main class="wrap">
+  <div class="grid">
+    <div class="card"><div class="icon">🌙</div><h3>तिथि</h3><div class="value" id="tithi">-</div><p id="paksha">-</p></div>
+    <div class="card"><div class="icon">📅</div><h3>वार</h3><div class="value" id="vaar">-</div><p>आज का दिन</p></div>
+    <div class="card"><div class="icon">⭐</div><h3>नक्षत्र</h3><div class="value" id="nakshatra">-</div><p>चन्द्रमा का नक्षत्र</p></div>
+    <div class="card"><div class="icon">✨</div><h3>योग</h3><div class="value" id="yoga">-</div><p>सूर्य और चन्द्रमा का योग</p></div>
+    <div class="card"><div class="icon">🔱</div><h3>करण</h3><div class="value" id="karan">-</div><p>तिथि का आधा भाग</p></div>
+    <div class="card"><div class="icon">♈</div><h3>चन्द्र राशि</h3><div class="value" id="rashi">-</div><p>आज चन्द्रमा इस राशि में है</p></div>
+  </div>
+
+  <section class="section">
+    <h2>शुभ और अशुभ समय</h2>
+    <div class="muhurat">
+      <div class="card good"><div class="icon">✅</div><h3>अभिजीत मुहूर्त</h3><div class="value">11:45 AM - 12:30 PM</div><p>लगभग सभी शुभ कार्यों के लिए उत्तम समय</p></div>
+      <div class="card bad"><div class="icon">⛔</div><h3>राहु काल</h3><div class="value" id="rahu">-</div><p>इस समय नया शुभ कार्य शुरू न करें</p></div>
+      <div class="card"><div class="icon">🌅</div><h3>ब्रह्म मुहूर्त</h3><div class="value">4:30 AM - 5:15 AM</div><p>जप, ध्यान और पूजा के लिए सर्वोत्तम</p></div>
+    </div>
+  </section>
+
+  <div class="note">
+    🙏 पंचांग स्थान के अनुसार थोड़ा बदल सकता है। विवाह, गृह प्रवेश, मुण्डन जैसे विशेष मुहूर्त के लिए अपनी जन्म तिथि के साथ संपर्क करें।
+  </div>
+
+  <div class="cta">
+    <a class="btn" href="tel:+918958892468">📞 कॉल करें: 8958892468</a>
+    <a class="btn btn2" href="https://wa.me/918958892468" target="_blank">💬 WhatsApp करें</a>
+  </div>
+</main>
+
+<footer>
+  <b>श्री बालाजी सेवा धाम</b><br>
+  ज्योतिष परामर्श • कुण्डली • वास्तु • उपाय<br>
+  <a href="tel:+918958892468">8958892468</a><br>
+  © 2026 Shri Balaji Seva Dham
+</footer>
+
+<script>
+  const now = new Date();
+  const days = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+  const months = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+
+  document.getElementById("todayDate").textContent =
+    days[now.getDay()] + ", " + now.getDate() + " " + months[now.getMonth()] + " " + now.getFullYear();
+  document.getElementById("vaar").textContent = days[now.getDay()];
+
+  const rahuKaal = ["4:30 PM - 6:00 PM","7:30 AM - 9:00 AM","3:00 PM - 4:30 PM","12:00 PM - 1:30 PM","1:30 PM - 3:00 PM","10:30 AM - 12:00 PM","9:00 AM - 10:30 AM"];
+  document.getElementById("rahu").textContent = rahuKaal[now.getDay()];
+
+  // Approx astronomical calculation
+  const rad = Math.PI / 180;
+  const d = (now.getTime() / 86400000) - 10957.5; // days from J2000 approx
+
+  function norm(x){ return ((x % 360) + 360) % 360; }
+
+  const sunLon = norm(280.460 + 0.9856474 * d);
+  const moonLon = norm(218.316 + 13.176396 * d);
+  const diff = norm(moonLon - sunLon);
+
+  const tithiNames = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पञ्चमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा","प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पञ्चमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","अमावस्या"];
+  const tithiIndex = Math.floor(diff / 12);
+  document.getElementById("tithi").textContent = tithiNames[tithiIndex];
+  document.getElementById("paksha").textContent = tithiIndex < 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष";
+
+  const nakshatras = ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
+  document.getElementById("nakshatra").textContent = nakshatras[Math.floor(moonLon / (360/27)) % 27];
+
+  const yogas = ["विष्कम्भ","प्रीति","आयुष्मान","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","ऐन्द्र","वैधृति"];
+  document.getElementById("yoga").textContent = yogas[Math.floor(norm(sunLon + moonLon) / (360/27)) % 27];
+
+  const karans = ["बव","बालव","कौलव","तैतिल","गर","वणिज","विष्टि"];
+  document.getElementById("karan").textContent = karans[Math.floor(diff / 6) % 7];
+
+  const rashis = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"];
+  document.getElementById("rashi").textContent = rashis[Math.floor(moonLon / 30) % 12];
+</script>
+
+</body>
+</html>
