@@ -1,72 +1,264 @@
----
-const title = "श्री बालाजी सेवा धाम";
----
-
-<html lang="hi">
+```html
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} | ज्योतिष कार्यालय</title>
-  <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}
-    body{background:#fff7ed;color:#1f2937}
-    header{background:linear-gradient(135deg,#7c2d12,#ea580c);color:white;text-align:center;padding:28px 16px}
-    header h1{font-size:32px;margin-bottom:6px}
-    header p{opacity:.95}
-    nav{background:#431407;display:flex;justify-content:center;gap:18px;padding:12px;flex-wrap:wrap}
-    nav a{color:white;text-decoration:none;font-weight:600}
-    .hero{text-align:center;padding:30px 18px}
-    .hero h2{font-size:26px;color:#9a3412;margin-bottom:10px}
-    .hero p{line-height:1.6}
-    .panchang-btn{display:block;max-width:520px;margin:24px auto;background:linear-gradient(135deg,#ff7a00,#ffb347);color:white;padding:18px;border-radius:16px;font-size:22px;font-weight:800;text-decoration:none;box-shadow:0 6px 20px rgba(255,122,0,.45)}
-    .call-btn{display:block;max-width:520px;margin:14px auto;background:#16a34a;color:white;padding:16px;border-radius:16px;font-size:19px;font-weight:700;text-decoration:none}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;padding:18px;max-width:900px;margin:auto}
-    .card{background:white;padding:20px;border-radius:16px;text-align:center;box-shadow:0 4px 14px rgba(0,0,0,.08)}
-    .card div{font-size:34px;margin-bottom:8px}
-    footer{background:#431407;color:white;text-align:center;padding:22px 14px;margin-top:26px;line-height:1.7}
-    footer a{color:#fdba74;text-decoration:none;font-weight:700}
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Astro आचार्य | श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम</title>
+    <meta name="description" content="आचार्य आकाश शास्त्री (साहित्य आचार्य) द्वारा जन्मकुंडली विश्लेषण, वास्तु परामर्श, राशि रत्न मार्गदर्शन, वैदिक कर्मकांड, रेकी एवं मैग्नीफाइड हीलिंग।">
+    
+    <!-- Google Fonts: Noto Sans Devanagari & Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans Devanagari"', 'Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        vedic: {
+                            gold: '#D97706',
+                            saffron: '#B45309',
+                            maroon: '#451A03',
+                            cream: '#FFFBEB',
+                            sand: '#FEF3C7',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* कस्टम स्मूथ और वैदिक पैटर्न स्टाइल */
+        body {
+            background-color: #FFFBEB;
+            color: #451A03;
+            font-family: 'Noto Sans Devanagari', 'Poppins', sans-serif;
+        }
+        .vedic-pattern {
+            background-image: radial-gradient(#D97706 0.65px, transparent 0.65px);
+            background-size: 24px 24px;
+            background-opacity: 0.1;
+        }
+    </style>
 </head>
-<body>
+<body class="antialiased selection:bg-amber-200 selection:text-amber-950">
 
-<header>
-  <h1>🙏 श्री बालाजी सेवा धाम</h1>
-  <p>श्री बालाजी ज्योतिष कार्यालय</p>
-</header>
+    <!-- 1. स्टिकी नेविगेशन बार (Header) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-amber-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- ब्रांड लोगो और नाम -->
+                <a href="#home" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <!-- वैदिक सूर्य / ॐ प्रतीक SVG -->
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <path d="M12 2v2"></path><path d="M12 20v2"></path>
+                            <path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path>
+                            <path d="M2 12h2"></path><path d="M20 12h2"></path>
+                            <path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-bold text-vedic-maroon leading-tight tracking-tight">Astro आचार्य</span>
+                        <span class="block text-xs font-medium text-amber-700">श्री बालाजी ज्योतिष कार्यालय</span>
+                    </div>
+                </a>
 
-<nav>
-  <a href="/">Home</a>
-  <a href="/panchang">पंचांग</a>
-  <a href="/services">Services</a>
-  <a href="/about">About</a>
-  <a href="/pay">Dakshina</a>
-  <a href="/contact">Contact</a>
-</nav>
+                <!-- डेस्कटॉप मेनू -->
+                <nav class="hidden md:flex items-center gap-7 font-medium text-sm lg:text-base text-amber-950/90">
+                    <a href="#home" class="hover:text-vedic-saffron transition-colors">होम</a>
+                    <a href="#services" class="hover:text-vedic-saffron transition-colors">सेवाएँ</a>
+                    <a href="#about" class="hover:text-vedic-saffron transition-colors">हमारे बारे में</a>
+                    <a href="#centers" class="hover:text-vedic-saffron transition-colors">परामर्श केंद्र</a>
+                    <a href="#contact" class="hover:text-vedic-saffron transition-colors">संपर्क</a>
+                    <a href="#booking" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold shadow-md hover:from-amber-700 hover:to-amber-800 hover:shadow-lg transition-all">
+                        अपॉइंटमेंट बुक करें
+                    </a>
+                </nav>
 
-<section class="hero">
-  <h2>सेवा ही हमारा धर्म है</h2>
-  <p>कुंडली, राशिफल, मुहूर्त और ज्योतिष परामर्श के लिए संपर्क करें।<br/>स्पष्ट मार्गदर्शन, बिना डराए।</p>
+                <!-- मोबाइल हैमबर्गर बटन -->
+                <button id="mobile-menu-btn" aria-label="मेनू खोलें" class="md:hidden p-2 rounded-lg text-vedic-maroon hover:bg-amber-100 focus:outline-none">
+                    <svg id="menu-icon-open" class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-7 h-7 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
 
-  <a href="/panchang" class="panchang-btn">📿 आज का पंचांग देखें</a>
+        <!-- मोबाइल ड्रॉपडाउन मेनू -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-amber-100 shadow-lg">
+            <div class="px-4 pt-3 pb-6 space-y-2 flex flex-col font-medium">
+                <a href="#home" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-amber-50 text-vedic-maroon">होम</a>
+                <a href="#services" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-amber-50 text-vedic-maroon">सेवाएँ</a>
+                <a href="#about" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-amber-50 text-vedic-maroon">हमारे बारे में</a>
+                <a href="#centers" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-amber-50 text-vedic-maroon">परामर्श केंद्र</a>
+                <a href="#contact" class="mobile-link px-3 py-2.5 rounded-lg hover:bg-amber-50 text-vedic-maroon">संपर्क</a>
+                <a href="#booking" class="mobile-link mt-2 text-center px-5 py-3 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 text-white font-semibold shadow">
+                    अपॉइंटमेंट बुक करें
+                </a>
+            </div>
+        </div>
+    </header>
 
-  <a href="https://wa.me/918958892468" class="call-btn">💬 WhatsApp पर बात करें</a>
-  <a href="tel:8958892468" class="call-btn" style="background:#ea580c">📞 कॉल करें: 8958892468</a>
-</section>
+    <!-- 2. Hero सेक्शन -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-amber-50 via-vedic-cream to-white py-16 sm:py-24 lg:py-28">
+        <!-- हल्का सजावटी बैकग्राउंड -->
+        <div class="absolute inset-0 vedic-pattern opacity-15 pointer-events-none"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-amber-300/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-80 h-80 bg-orange-300/20 rounded-full blur-3xl pointer-events-none"></div>
 
-<section class="grid">
-  <div class="card"><div>🔮</div><b>कुंडली विश्लेषण</b></div>
-  <div class="card"><div>♈</div><b>राशिफल</b></div>
-  <div class="card"><div>📅</div><b>शुभ मुहूर्त</b></div>
-  <div class="card"><div>💍</div><b>विवाह मिलान</b></div>
-  <div class="card"><div>🏠</div><b>वास्तु परामर्श</b></div>
-  <div class="card"><div>🪔</div><b>पूजा-पाठ</b></div>
-</section>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-100 border border-amber-300/70 text-amber-900 text-xs sm:text-sm font-semibold mb-6">
+                <span>॥ श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम ॥</span>
+            </div>
 
-<footer>
-  <b>श्री बालाजी सेवा धाम</b><br/>
-  संपर्क: <a href="tel:8958892468">8958892468</a><br/>
-  © 2026 Shri Balaji Seva Dham
-</footer>
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-vedic-maroon leading-snug sm:leading-tight tracking-tight mb-6">
+                सटीक ज्योतिष, वास्तु एवं वैदिक कर्मकांड द्वारा जीवन में स्पष्टता और सकारात्मक दिशा
+            </h1>
 
-</body>
-</html>
+            <p class="max-w-3xl mx-auto text-base sm:text-lg text-amber-950/85 leading-relaxed mb-10">
+                <strong class="text-vedic-maroon font-semibold">आचार्य आकाश शास्त्री</strong> — 15 वर्षों के ज्योतिष सेवा अनुभव के साथ जन्मकुंडली विश्लेषण, वास्तु परामर्श, राशि रत्न मार्गदर्शन और ऊर्जा चिकित्सा (रेकी एवं मैग्नीफाइड हीलिंग)।
+            </p>
+
+            <!-- CTA बटन -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+                <a href="https://wa.me/919999999999?text=नमस्ते%20आचार्य%20जी,%20मुझे%20ज्योतिष%20परामर्श%20बुक%20करना%20है।" target="_blank" rel="noopener noreferrer"
+                   class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-4 rounded-full bg-gradient-to-r from-amber-600 to-amber-700 text-white font-bold text-base shadow-lg hover:from-amber-700 hover:to-amber-800 hover:-translate-y-0.5 transition-all">
+                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/>
+                    </svg>
+                    परामर्श बुक करें (WhatsApp)
+                </a>
+                <a href="#services" class="w-full sm:w-auto inline-flex items-center justify-center px-8 py-4 rounded-full bg-white border-2 border-amber-600 text-vedic-saffron font-bold text-base hover:bg-amber-50 transition-all">
+                    सेवाएँ देखें
+                </a>
+            </div>
+
+            <!-- 3 भरोसा बिंदु (Trust Badges) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto">
+                <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-white/90 border border-amber-200 shadow-sm">
+                    <span class="text-amber-600 text-lg">★</span>
+                    <span class="text-sm font-semibold text-vedic-maroon">15+ वर्षों का अनुभव</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-white/90 border border-amber-200 shadow-sm">
+                    <span class="text-amber-600 text-lg">●</span>
+                    <span class="text-sm font-semibold text-vedic-maroon">ऑनलाइन व ऑफ़लाइन परामर्श</span>
+                </div>
+                <div class="flex items-center justify-center gap-2.5 px-4 py-3 rounded-2xl bg-white/90 border border-amber-200 shadow-sm">
+                    <span class="text-amber-600 text-lg">✓</span>
+                    <span class="text-sm font-semibold text-vedic-maroon">गोपनीय एवं व्यक्तिगत मार्गदर्शन</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. हमारी प्रमुख सेवाएँ (6 कार्ड्स) -->
+    <section id="services" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-amber-700 font-semibold text-sm uppercase tracking-wider">हमारी विशेषताएँ</span>
+                <h2 class="text-3xl sm:text-4xl font-bold text-vedic-maroon mt-2 mb-4">हमारी प्रमुख सेवाएँ</h2>
+                <div class="w-20 h-1 bg-amber-500 mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- सेवा 1 -->
+                <div class="group p-7 rounded-2xl bg-vedic-cream/60 border border-amber-200/80 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v18m9-9H3m15.364-6.364l-12.728 12.728m0-12.728l12.728 12.728"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-vedic-maroon mb-3">जन्मकुंडली विश्लेषण</h3>
+                    <p class="text-amber-950/80 text-sm sm:text-base leading-relaxed mb-4">
+                        विवाह, करियर, व्यापार, शिक्षा, स्वास्थ्य और ग्रह दशाओं का सटीक अध्ययन व सरल, व्यावहारिक उपाय।
+                    </p>
+                    <a href="#booking" class="text-sm font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+                        परामर्श लें <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- सेवा 2 -->
+                <div class="group p-7 rounded-2xl bg-vedic-cream/60 border border-amber-200/80 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-vedic-maroon mb-3">वास्तु परामर्श</h3>
+                    <p class="text-amber-950/80 text-sm sm:text-base leading-relaxed mb-4">
+                        घर, दुकान, ऑफ़िस और प्लॉट के लिए दिशा-संतुलन, दोष निवारण और बिना तोड़-फोड़ के व्यावहारिक समाधान।
+                    </p>
+                    <a href="#booking" class="text-sm font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+                        परामर्श लें <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- सेवा 3 -->
+                <div class="group p-7 rounded-2xl bg-vedic-cream/60 border border-amber-200/80 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-vedic-maroon mb-3">राशि रत्न परामर्श</h3>
+                    <p class="text-amber-950/80 text-sm sm:text-base leading-relaxed mb-4">
+                        कुंडली के अनुसार सही रत्न का चुनाव, धारण विधि और प्राकृतिक/प्रमाणित रत्नों की पहचान।
+                    </p>
+                    <a href="#booking" class="text-sm font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+                        परामर्श लें <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- सेवा 4 -->
+                <div class="group p-7 rounded-2xl bg-vedic-cream/60 border border-amber-200/80 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-vedic-maroon mb-3">वैदिक कर्मकांड एवं पूजन</h3>
+                    <p class="text-amber-950/80 text-sm sm:text-base leading-relaxed mb-4">
+                        गृह प्रवेश, विवाह संस्कार, शांति पूजन, नवग्रह जप और अन्य धार्मिक अनुष्ठान विधिपूर्वक।
+                    </p>
+                    <a href="#booking" class="text-sm font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+                        परामर्श लें <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- सेवा 5 -->
+                <div class="group p-7 rounded-2xl bg-vedic-cream/60 border border-amber-200/80 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-vedic-maroon mb-3">मैग्नीफाइड हीलिंग एवं रेकी</h3>
+                    <p class="text-amber-950/80 text-sm sm:text-base leading-relaxed mb-4">
+                        मानसिक शांति, सकारात्मक ऊर्जा और आंतरिक संतुलन के लिए वैकल्पिक हीलिंग सत्र।
+                    </p>
+                    <a href="#booking" class="text-sm font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+                        परामर्श लें <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- सेवा 6 -->
+                <div class="group p-7 rounded-2xl bg-vedic-cream/60 border border-amber-200/80 hover:border-amber-400 hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
+                    <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center mb-5 group-hover:bg-amber-600 group-hover:text-white transition-colors">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-vedic-maroon mb-3">शुभ मुहूर्त विचार</h3>
+                    <p class="text-amber-950/80 text-sm sm:text-base leading-relaxed mb-4">
+                        विवाह, नामकरण, वाहन, भूमि पूजन और नए व्यवसाय की शुरुआत हेतु श्रेष्ठ व शुभ मुहूर्त।
+                    </p>
+                    <a href="#booking" class="text-sm font-semibold text-amber-700 hover:text-amber-900 inline-flex items-center gap-1">
+                        परामर्श लें <span>&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. हमारे बारे में (About Section) -->
+    <section id="about" class="py-16 sm:py-24 bg-gradient-t
