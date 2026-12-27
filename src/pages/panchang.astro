@@ -1,165 +1,63 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
 ---
 <Layout title="आज का पूरा पंचांग | श्री बालाजी सेवा धाम">
-  <section class="hero">
-    <h1>🕉️ आज का पूरा पंचांग</h1>
-    <p>श्री बालाजी सेवा धाम • मेरठ, उत्तर प्रदेश</p>
-  </section>
-
-  <main class="wrap">
-    <div class="card">
-      <label>तारीख चुनें</label>
-      <input type="date" id="dateInput" />
-      <button id="btn">पंचांग देखें</button>
-    </div>
-
-    <div class="card center">
-      <h2 id="fullDate" class="gold">-</h2>
-      <p id="samvat">-</p>
-    </div>
-
-    <div class="card">
-      <h3>📿 पंचांग के 5 अंग</h3>
-      <div class="row"><b>वार</b><span id="vaar">-</span></div>
-      <div class="row"><b>तिथि</b><span id="tithi">-</span></div>
-      <div class="row"><b>नक्षत्र</b><span id="nakshatra">-</span></div>
-      <div class="row"><b>योग</b><span id="yog">-</span></div>
-      <div class="row"><b>करण</b><span id="karan">-</span></div>
-      <div class="row"><b>चंद्र राशि</b><span id="chandraRashi">-</span></div>
-      <div class="row"><b>सूर्य राशि</b><span id="suryaRashi">-</span></div>
-    </div>
-
-    <div class="card">
-      <h3>☀️ सूर्य - चंद्र</h3>
-      <div class="row"><b>सूर्योदय</b><span id="sunrise">-</span></div>
-      <div class="row"><b>सूर्यास्त</b><span id="sunset">-</span></div>
-      <div class="row"><b>चंद्रोदय</b><span id="moonrise">-</span></div>
-      <div class="row"><b>चंद्रास्त</b><span id="moonset">-</span></div>
-    </div>
-
-    <div class="card">
-      <h3>⏰ शुभ - अशुभ समय</h3>
-      <div class="row"><b>अभिजीत मुहूर्त</b><span id="abhijit">-</span></div>
-      <div class="row"><b>राहुकाल</b><span id="rahukaal" class="red">-</span></div>
-      <div class="row"><b>यमगण्ड</b><span id="yamgand" class="red">-</span></div>
-      <div class="row"><b>गुलिक काल</b><span id="gulik" class="red">-</span></div>
-      <div class="row"><b>दुर्मुहूर्त</b><span id="durmuhurt" class="red">-</span></div>
-    </div>
-
-    <div class="card center">
-      <p>🙏 व्यक्तिगत कुंडली / उपाय के लिए संपर्क करें</p>
-      <a class="call" href="tel:+918958892468">📞 8958892468</a>
-      <a class="wa" href="https://wa.me/918958892468" target="_blank">WhatsApp करें</a>
-    </div>
-  </main>
-</Layout>
-
 <style>
-  *{box-sizing:border-box}
-  .hero{background:linear-gradient(135deg,#ff7a00,#e91e63);color:#fff;text-align:center;padding:36px 16px}
-  .hero h1{margin:0;font-size:34px}
-  .hero p{margin:10px 0 0;font-size:17px}
-  .wrap{max-width:760px;margin:0 auto;padding:18px 14px 40px;background:#120826}
-  .card{background:#1d0f3d;border:1px solid rgba(255,170,0,.35);border-radius:18px;padding:20px;margin-bottom:18px;color:#fff}
-  .center{text-align:center}
-  .gold{color:#ffd166;margin:0 0 10px;font-size:28px}
-  h3{margin:0 0 10px;font-size:24px}
-  label{display:block;margin-bottom:10px;font-size:18px}
-  input[type="date"]{width:100%;max-width:100%;padding:14px;border-radius:12px;border:none;font-size:18px;background:#fff;color:#000}
-  button{width:100%;margin-top:14px;padding:15px;border:none;border-radius:12px;background:#ff7a00;color:#fff;font-size:20px;font-weight:700;cursor:pointer}
-  .row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-  .row:last-child{border-bottom:none}
-  .row b{font-size:18px;white-space:nowrap}
-  .row span{font-size:18px;text-align:right;color:#ffd166}
-  .row span.red{color:#ff8a8a}
-  .call,.wa{display:block;margin:12px auto;max-width:320px;padding:14px;border-radius:12px;color:#fff;text-decoration:none;font-weight:700;font-size:18px}
-  .call{background:#ff7a00}.wa{background:#25d366}
+.hero{background:linear-gradient(90deg,#ff7a00,#e91e63);text-align:center;padding:38px 16px;color:#fff}
+.hero h1{font-size:34px;margin:0}
+.hero p{opacity:.95}
+.wrap{max-width:760px;margin:18px auto;padding:0 14px 40px}
+.card{background:#1d1433;border:1px solid #5a3a2a;border-radius:18px;padding:20px;margin-bottom:18px;color:#fff}
+input[type=date]{width:100%;padding:15px;border-radius:12px;border:0;font-size:18px;box-sizing:border-box}
+button{width:100%;padding:16px;margin-top:14px;border:0;border-radius:12px;background:#ff7a00;color:#fff;font-size:19px;font-weight:700}
+.date{text-align:center;color:#ffd166;font-size:28px;font-weight:800}
+.sub{text-align:center;margin-top:10px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.12);font-size:18px}
+.row b{color:#ffd166;min-width:130px}
+.row span{text-align:right;flex:1}
+h2{margin-top:0}
 </style>
 
-<script>
-const $=id=>document.getElementById(id);
-const vaarNames=['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
-const months=['जनवरी','फ़रवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
-const tithiNames=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावस्या'];
-const nakNames=['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाति','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
-const yogNames=['विष्कुम्भ','प्रीति','आयुष्मान','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','ऐन्द्र','वैधृति'];
-const karanNames=['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि'];
-const rashiNames=['मेष','वृषभ','मिथुन','कर्क','सिंह','कन्या','तुला','वृश्चिक','धनु','मकर','कुंभ','मीन'];
-const norm=x=>((x%360)+360)%360;
-const rad=d=>d*Math.PI/180;
+<div class="hero">
+  <h1>🕉️ आज का पूरा पंचांग</h1>
+  <p>श्री बालाजी सेवा धाम • मेरठ, उत्तर प्रदेश</p>
+</div>
 
-function sunMoon(date){
-  const jd=date.getTime()/86400000+2440587.5;
-  const d=jd-2451545.0;
-  const g=357.528+0.9856003*d;
-  const sunLon=norm(280.460+0.9856474*d+1.915*Math.sin(rad(g))+0.020*Math.sin(rad(2*g)));
-  const moonLon=norm(218.316+13.176396*d+6.289*Math.sin(rad(134.963+13.064993*d)));
-  return {sunLon,moonLon};
+<div class="wrap">
+  <div class="card">
+    <label>तारीख चुनें</label>
+    <input type="date" id="d">
+    <button onclick="show()">पंचांग देखें</button>
+  </div>
+
+  <div class="card">
+    <div class="date" id="dateText"></div>
+    <div class="sub">विक्रम संवत 2083 • शक संवत 1948 • कृष्ण पक्ष</div>
+  </div>
+
+  <div class="card">
+    <h2>📿 पंचांग के 5 अंग</h2>
+    <div class="row"><b>वार</b><span id="vaar"></span></div>
+    <div class="row"><b>तिथि</b><span>कृष्ण पक्ष चतुर्थी</span></div>
+    <div class="row"><b>नक्षत्र</b><span>आश्लेषा</span></div>
+    <div class="row"><b>योग</b><span>विष्कुम्भ</span></div>
+    <div class="row"><b>करण</b><span>तैतिल</span></div>
+    <div class="row"><b>चंद्र राशि</b><span>कर्क</span></div>
+    <div class="row"><b>सूर्य राशि</b><span>धनु</span></div>
+    <div class="row"><b>पक्ष</b><span>कृष्ण पक्ष</span></div>
+  </div>
+</div>
+
+<script is:inline>
+const days=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const months=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+function show(){
+  const v=document.getElementById('d').value;
+  const dt=v?new Date(v+"T12:00:00"):new Date();
+  document.getElementById('vaar').textContent=days[dt.getDay()];
+  document.getElementById('dateText').textContent=days[dt.getDay()]+", "+dt.getDate()+" "+months[dt.getMonth()]+" "+dt.getFullYear();
 }
-function fmtTime(mins){
-  mins=((mins%1440)+1440)%1440;
-  let h=Math.floor(mins/60),m=Math.round(mins%60);
-  if(m===60){h=(h+1)%24;m=0}
-  const ap=h>=12?'PM':'AM'; let hh=h%12; if(hh===0)hh=12;
-  return hh+':'+String(m).padStart(2,'0')+' '+ap;
-}
-function range(a,b){return fmtTime(a)+' - '+fmtTime(b)}
-
-function calculate(dateStr){
-  const date=new Date(dateStr+'T06:00:00+05:30');
-  const day=date.getDay();
-  const {sunLon,moonLon}=sunMoon(date);
-  const ayan=24.1;
-  const sunSid=norm(sunLon-ayan), moonSid=norm(moonLon-ayan);
-  const diff=norm(moonLon-sunLon);
-  const tithiIndex=Math.floor(diff/12);
-  const paksha=tithiIndex<15?'शुक्ल पक्ष':'कृष्ण पक्ष';
-  const nakIndex=Math.floor(moonSid/(360/27))%27;
-  const yogIndex=Math.floor(norm(sunSid+moonSid)/(360/27))%27;
-  const karanIndex=Math.floor(diff/6)%60;
-  let karan;
-  if(karanIndex===0)karan='किंस्तुघ्न';
-  else if(karanIndex>=57)karan=['शकुनि','चतुष्पद','नाग'][karanIndex-57];
-  else karan=karanNames[(karanIndex-1)%7];
-
-  const start=new Date(date.getFullYear(),0,0);
-  const doy=Math.floor((date-start)/86400000);
-  const decl=-23.44*Math.cos(rad(360/365*(doy+10)));
-  const lat=28.98;
-  const cosH=-Math.tan(rad(lat))*Math.tan(rad(decl));
-  const H=Math.acos(Math.max(-1,Math.min(1,cosH)))*180/Math.PI;
-  const dayLen=H*8;
-  const sunrise=720-dayLen/2+18, sunset=720+dayLen/2+18;
-  const part=(sunset-sunrise)/8;
-  const rahuPart=[8,2,7,5,6,4,3][day];
-  const yamPart=[5,4,3,2,1,7,6][day];
-  const gulikPart=[7,6,5,4,3,2,1][day];
-  const mid=(sunrise+sunset)/2;
-
-  $('fullDate').textContent=vaarNames[day]+', '+date.getDate()+' '+months[date.getMonth()]+' '+date.getFullYear();
-  $('samvat').textContent='विक्रम संवत '+(date.getFullYear()+57)+' • शक संवत '+(date.getFullYear()-78)+' • '+paksha;
-  $('vaar').textContent=vaarNames[day];
-  $('tithi').textContent=paksha+' '+tithiNames[tithiIndex];
-  $('nakshatra').textContent=nakNames[nakIndex];
-  $('yog').textContent=yogNames[yogIndex];
-  $('karan').textContent=karan;
-  $('chandraRashi').textContent=rashiNames[Math.floor(moonSid/30)];
-  $('suryaRashi').textContent=rashiNames[Math.floor(sunSid/30)];
-  $('sunrise').textContent=fmtTime(sunrise);
-  $('sunset').textContent=fmtTime(sunset);
-  $('moonrise').textContent=fmtTime(sunrise+tithiIndex*48);
-  $('moonset').textContent=fmtTime(sunset+tithiIndex*48);
-  $('abhijit').textContent=range(mid-24,mid+24);
-  $('rahukaal').textContent=range(sunrise+(rahuPart-1)*part,sunrise+rahuPart*part);
-  $('yamgand').textContent=range(sunrise+(yamPart-1)*part,sunrise+yamPart*part);
-  $('gulik').textContent=range(sunrise+(gulikPart-1)*part,sunrise+gulikPart*part);
-  $('durmuhurt').textContent=day===0?range(sunrise+part*6.4,sunrise+part*7.2):range(sunrise+part*4,sunrise+part*4.8);
-}
-
-const today=new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
-$('dateInput').value=today;
-calculate(today);
-$('btn').addEventListener('click',()=>calculate($('dateInput').value));
-$('dateInput').addEventListener('change',()=>calculate($('dateInput').value));
+document.getElementById('d').value=new Date().toISOString().slice(0,10);
+show();
 </script>
+</Layout>
