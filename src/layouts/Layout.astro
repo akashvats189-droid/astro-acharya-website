@@ -1,58 +1,54 @@
 ---
-const { title = "श्री बालाजी ज्योतिष" } = Astro.props;
-const path = Astro.url.pathname;
+const { title = "श्री बालाजी ज्योतिष कार्यालय" } = Astro.props;
+const phone = "8958892468";
+const whatsapp = "918958892468";
 ---
-<!DOCTYPE html>
+
+<!doctype html>
 <html lang="hi">
-<head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>{title}</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#050510;color:#fff;font-family:system-ui,sans-serif;padding-bottom:110px;min-height:100vh}
-header{position:sticky;top:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:linear-gradient(90deg,#06281e,#0a0a1a);border-bottom:1px solid rgba(245,197,66,.4)}
-.logo{color:#f5c542;font-weight:800;font-size:20px;text-decoration:none}
-.lang{display:flex;gap:8px}
-.lang button{padding:8px 16px;border-radius:999px;border:1px solid #f5c542;background:transparent;color:#f5c542;font-weight:700;cursor:pointer}
-.lang button.active{background:linear-gradient(180deg,#ffd76a,#e8a91c);color:#000}
-.bottom-nav{position:fixed;left:12px;right:12px;bottom:12px;z-index:999;display:flex;justify-content:space-around;background:rgba(18,8,38,.96);backdrop-filter:blur(12px);border:1px solid rgba(245,197,66,.5);border-radius:22px;padding:10px 4px;box-shadow:0 15px 40px rgba(0,0,0,.7)}
-.bottom-nav a{color:#fff;text-decoration:none;text-align:center;font-size:20px;font-weight:700;line-height:1.2}
-.bottom-nav a span{display:block;font-size:13px;margin-top:2px}
-.bottom-nav a.active{color:#f5c542}
-</style>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <style>
+      * { margin:0; padding:0; box-sizing:border-box; }
+      body { font-family: system-ui, sans-serif; background:#fffaf0; color:#222; }
+      header { background:#7c1d1d; color:#fff; padding:14px 16px; position:sticky; top:0; z-index:10; }
+      .logo { font-size:20px; font-weight:700; text-align:center; }
+      nav { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:10px; }
+      nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
+      main { max-width:1100px; margin:auto; padding:20px 16px 90px; }
+      footer { background:#7c1d1d; color:#fff; text-align:center; padding:20px 16px; }
+      footer a { color:#ffd966; text-decoration:none; font-weight:700; }
+      .call-btn {
+        position:fixed; right:16px; bottom:16px; z-index:20;
+        background:#25D366; color:#fff; text-decoration:none;
+        padding:14px 18px; border-radius:50px; font-weight:700;
+        box-shadow:0 4px 14px rgba(0,0,0,.25);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="logo">श्री बालाजी ज्योतिष कार्यालय</div>
+      <nav>
+        <a href="/">होम</a>
+        <a href="/sevayein">सेवाएं</a>
+        <a href="/parichay">परिचय</a>
+        <a href="/dakshina">दक्षिणा</a>
+        <a href="/sampark">सम्पर्क</a>
+      </nav>
+    </header>
 
-<header>
-  <a class="logo" href="/">🔱 <span data-hi="श्री बालाजी ज्योतिष" data-en="Shri Balaji Jyotish">श्री बालाजी ज्योतिष</span></a>
-  <div class="lang">
-    <button id="btn-hi" onclick="setLang('hi')">हिन्दी</button>
-    <button id="btn-en" onclick="setLang('en')">English</button>
-  </div>
-</header>
+    <main>
+      <slot />
+    </main>
 
-<slot />
+    <footer>
+      <p>सम्पर्क करें: <a href={`tel:${phone}`}>{phone}</a></p>
+      <p>© श्री बालाजी ज्योतिष कार्यालय</p>
+    </footer>
 
-<nav class="bottom-nav">
-  <a href="/" class={path === '/' ? 'active' : ''}>🏠<span data-hi="होम" data-en="Home">होम</span></a>
-  <a href="/services" class={path.startsWith('/services') ? 'active' : ''}>🔮<span data-hi="सेवाएँ" data-en="Services">सेवाएँ</span></a>
-  <a href="/about" class={path.startsWith('/about') ? 'active' : ''}>🙏<span data-hi="परिचय" data-en="About">परिचय</span></a>
-  <a href="/pay" class={path.startsWith('/pay') ? 'active' : ''}>💳<span data-hi="दक्षिणा" data-en="Dakshina">दक्षिणा</span></a>
-  <a href="/contact" class={path.startsWith('/contact') ? 'active' : ''}>📞<span data-hi="संपर्क" data-en="Contact">संपर्क</span></a>
-</nav>
-
-<script is:inline>
-function setLang(lang){
-  localStorage.setItem('lang', lang);
-  document.querySelectorAll('[data-hi]').forEach(el=>{
-    el.textContent = lang === 'en' ? el.dataset.en : el.dataset.hi;
-  });
-  document.getElementById('btn-hi').classList.toggle('active', lang==='hi');
-  document.getElementById('btn-en').classList.toggle('active', lang==='en');
-}
-setLang(localStorage.getItem('lang') || 'hi');
-</script>
-
-</body>
+    <a class="call-btn" href={`https://wa.me/${whatsapp}`} target="_blank">WhatsApp करें</a>
+  </body>
 </html>
