@@ -1,200 +1,88 @@
 ---
 const phone = "8958892468";
+const rashis = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुम्भ","मीन"];
+const rashisEn = ["Aries","Taurus","Gemini","Cancer","Leo","Virgo","Libra","Scorpio","Sagittarius","Capricorn","Aquarius","Pisces"];
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Shri Balaji Jyotish Karyalay | Astrology</title>
-<meta name="description" content="Kundli, Vivah Milan, Vastu, Career - Shri Balaji Jyotish Karyalay">
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>श्री बालाजी ज्योतिष कार्यालय</title>
+<meta name="description" content="श्री बालाजी ज्योतिष कार्यालय - राशिफल, कुंडली, ज्योतिष परामर्श" />
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-html{scroll-behavior:smooth}
-body{background:#070312;color:#fff;overflow-x:hidden}
-header{position:sticky;top:0;background:rgba(21,10,46,.95);backdrop-filter:blur(10px);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af37;z-index:50}
-.logo{color:#f5c542;font-weight:bold;font-size:19px}
-nav a{color:#fff;text-decoration:none;margin:0 9px;font-size:14px}
-nav a:hover{color:#f5c542}
-.lang{background:linear-gradient(45deg,#f5c542,#ffdf7e);color:#000;border:none;padding:8px 16px;border-radius:20px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:80px 20px 60px;background:radial-gradient(circle at 50% 0%,#5b2ea6 0%,#1a0b3d 45%,#070312 100%);position:relative}
-.om{font-size:70px;animation:float 3s ease-in-out infinite;text-shadow:0 0 30px #f5c542}
-@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-.hero h1{font-size:44px;line-height:1.2;margin:15px 0;background:linear-gradient(45deg,#fff,#f5c542,#fff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{color:#e8e0ff;max-width:720px;margin:auto;line-height:1.8;font-size:17px}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:14px 30px;border-radius:30px;text-decoration:none;font-weight:bold;margin:10px 6px;box-shadow:0 8px 25px rgba(37,211,102,.35)}
-.btn2{background:linear-gradient(45deg,#f5c542,#ffdf7e);color:#000;box-shadow:0 8px 25px rgba(245,197,66,.35)}
-.stats{display:flex;justify-content:center;gap:35px;flex-wrap:wrap;margin-top:35px}
-.stats div{text-align:center}
-.stats b{font-size:26px;color:#f5c542;display:block}
-.stats span{font-size:13px;color:#ccc}
-.section{max-width:1150px;margin:auto;padding:55px 20px}
-.section h2{text-align:center;font-size:32px;color:#f5c542;margin-bottom:10px}
-.sub{text-align:center;color:#ccc;margin-bottom:30px;line-height:1.7}
-.rashi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:14px}
-.rbox{background:linear-gradient(160deg,#1e1245,#12082e);border:1px solid #3a2a6a;border-radius:16px;padding:20px 10px;text-align:center;cursor:pointer;transition:.3s}
-.rbox:hover{transform:translateY(-6px);border-color:#f5c542}
-.rbox .icon{font-size:36px}
-.rbox b{display:block;margin-top:8px}
-.rbox span{font-size:12px;color:#bbb}
-#rashiResult{display:none;margin-top:22px;background:#1a1035;border:1px solid #f5c542;border-radius:16px;padding:26px;line-height:1.8;text-align:center}
-#rashiResult h3{color:#f5c542;font-size:24px;margin-bottom:10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
-.box{background:linear-gradient(160deg,#1e1245,#12082e);border:1px solid #3a2a6a;border-radius:18px;padding:28px;line-height:1.7;transition:.3s}
-.box:hover{transform:translateY(-6px);border-color:#f5c542}
-.box .icon{font-size:40px}
-.box h3{color:#f5c542;margin:10px 0}
-.box p{color:#ddd;font-size:14px}
-.price{font-size:24px;font-weight:bold;margin:12px 0}
-.review{background:#1a1035;border:1px solid #3a2a6a;border-radius:18px;padding:26px;line-height:1.8}
-.review .star{color:#f5c542;font-size:18px}
-.review b{color:#f5c542}
-.faq{background:#1a1035;border:1px solid #3a2a6a;border-radius:14px;padding:20px;margin-bottom:12px;line-height:1.8}
-.faq b{color:#f5c542}
-.cta{text-align:center;background:radial-gradient(circle at top,#3b1d7a,#12082e);border:1px solid #f5c542;border-radius:22px;padding:45px 20px}
-.cta h2{margin-bottom:12px}
-.wa{position:fixed;right:18px;bottom:18px;background:#25D366;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 10px 30px rgba(0,0,0,.5);z-index:99;animation:float 2.5s ease-in-out infinite}
-footer{text-align:center;padding:30px 20px;background:#150a2e;color:#ccc;line-height:1.9}
-footer a{color:#f5c542;text-decoration:none;margin:0 8px}
-@media(max-width:700px){nav{display:none}.hero h1{font-size:31px}.om{font-size:55px}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b0614;color:#fff;line-height:1.6}
+a{text-decoration:none;color:inherit}
+.top{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:rgba(11,6,20,.92);backdrop-filter:blur(10px);border-bottom:1px solid #ffffff22}
+.logo{font-weight:800;color:#f5c542}
+.lang button{border:1px solid #f5c542;background:transparent;color:#f5c542;padding:7px 14px;border-radius:999px;font-weight:700;cursor:pointer}
+.lang button.active{background:#f5c542;color:#1a1000}
+.hero{padding:64px 20px 48px;text-align:center;background:radial-gradient(circle at top,#5b21b6 0,#0b0614 62%)}
+.hero .om{font-size:54px;color:#f5c542}
+h1{font-size:clamp(30px,7vw,54px);line-height:1.15;margin:12px 0}
+.gold{color:#f5c542}
+.hero p{max-width:640px;margin:0 auto 26px;color:#e9e4ff}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{padding:13px 24px;border-radius:999px;font-weight:800;background:#f5c542;color:#1a1000}
+.btn.wa{background:#22c55e;color:#fff}
+.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff55}
+section{padding:44px 20px;max-width:1100px;margin:auto}
+h2{text-align:center;font-size:30px;margin-bottom:8px}
+.sub{text-align:center;color:#cfc7ee;margin-bottom:26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.card{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff22;border-radius:18px;padding:22px;text-align:center}
+.card .icon{font-size:34px}
+.card b{display:block;margin-top:8px}
+.rashi{cursor:pointer;transition:.2s}
+.rashi:hover{transform:translateY(-3px);border-color:#f5c542}
+#result{margin-top:20px;background:#1c1033;border:1px solid #f5c54266;border-radius:18px;padding:22px;display:none;text-align:center}
+footer{text-align:center;padding:34px 20px;color:#bdb3dd;border-top:1px solid #ffffff1f}
+.float{position:fixed;right:16px;bottom:16px;background:#22c55e;color:#fff;padding:14px 18px;border-radius:999px;font-weight:800;box-shadow:0 10px 30px #0008;z-index:20}
+.en{display:none}
+body.english .hi{display:none}
+body.english .en{display:block}
+body.english span.en,body.english a.en{display:inline-block}
 </style>
 </head>
 <body>
-
-<header>
-<div class="logo">🔱 Shri Balaji</div>
-<nav>
-<a href="/" data-hi="होम" data-en="Home">होम</a>
-<a href="/about" data-hi="हमारे बारे में" data-en="About">हमारे बारे में</a>
-<a href="/services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
-<a href="/contact" data-hi="संपर्क" data-en="Contact">संपर्क</a>
-<a href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</nav>
-<button class="lang" onclick="toggleLang()" id="langBtn">English</button>
+<header class="top">
+  <div class="logo">🔱 <span class="hi">श्री बालाजी ज्योतिष</span><span class="en">Shri Balaji Jyotish</span></div>
+  <div class="lang">
+    <button id="btnHi" class="active" onclick="setLang('hi')">हिन्दी</button>
+    <button id="btnEn" onclick="setLang('en')">English</button>
+  </div>
 </header>
 
-<section class="hero">
-<div class="om">🕉️</div>
-<h1 data-hi="श्री बालाजी ज्योतिष कार्यालय" data-en="Shri Balaji Jyotish Karyalay">श्री बालाजी ज्योतिष कार्यालय</h1>
-<p data-hi="डर नहीं, सही मार्गदर्शन। कुंडली, विवाह, करियर, वास्तु और जीवन की हर समस्या के लिए सेवा भाव से परामर्श।" data-en="No fear, only clear guidance. Consultation with a spirit of service for kundli, marriage, career, vastu and every problem of life.">डर नहीं, सही मार्गदर्शन। कुंडली, विवाह, करियर, वास्तु और जीवन की हर समस्या के लिए सेवा भाव से परामर्श।</p>
-<br>
-<a class="btn" href={`https://wa.me/91${phone}`} target="_blank" data-hi="💬 WhatsApp पर बात करें" data-en="💬 Chat on WhatsApp">💬 WhatsApp पर बात करें</a>
-<a class="btn btn2" href="/services" data-hi="सेवाएं देखें" data-en="View Services">सेवाएं देखें</a>
-
-<div class="stats">
-<div><b>10+</b><span data-hi="साल का अनुभव" data-en="Years Experience">साल का अनुभव</span></div>
-<div><b>5000+</b><span data-hi="संतुष्ट लोग" data-en="Happy People">संतुष्ट लोग</span></div>
-<div><b>15-20</b><span data-hi="रोज नए केस" data-en="Daily Cases">रोज नए केस</span></div>
-<div><b>4.9★</b><span data-hi="रेटिंग" data-en="Rating">रेटिंग</span></div>
+<div class="hero">
+  <div class="om">ॐ</div>
+  <h1><span class="hi">श्री बालाजी<br><span class="gold">ज्योतिष कार्यालय</span></span><span class="en">Shri Balaji<br><span class="gold">Jyotish Karyalaya</span></span></h1>
+  <p class="hi">राशिफल, कुंडली और सही ज्योतिष मार्गदर्शन। डर नहीं, साफ़ और सही सलाह।</p>
+  <p class="en">Daily horoscope, Kundli and clear astrology guidance. No fear, only clear advice.</p>
+  <div class="btns">
+    <a class="btn" href={`tel:${phone}`}>📞 <span class="hi">कॉल करें</span><span class="en">Call Now</span></a>
+    <a class="btn wa" href={`https://wa.me/91${phone}`} target="_blank">💬 WhatsApp</a>
+    <a class="btn ghost" href="#rashi"><span class="hi">आज का राशिफल</span><span class="en">Today Horoscope</span></a>
+  </div>
 </div>
+
+<section id="rashi">
+  <h2><span class="hi">आज का राशिफल</span><span class="en">Today Horoscope</span></h2>
+  <p class="sub"><span class="hi">अपनी राशि पर क्लिक करो</span><span class="en">Tap your zodiac sign</span></p>
+  <div class="grid">
+    {rashis.map((r,i)=>(
+      <div class="card rashi" onclick={`showRashi(${i})`}>
+        <div class="icon">✨</div><b class="hi">{r}</b><b class="en">{rashisEn[i]}</b>
+      </div>
+    ))}
+  </div>
+  <div id="result"></div>
 </section>
 
-<section class="section">
-<h2 data-hi="आज का राशिफल" data-en="Today's Horoscope">आज का राशिफल</h2>
-<p class="sub" data-hi="अपनी राशि पर क्लिक करो, आज का फल तुरंत देखो" data-en="Click your zodiac sign to see today's prediction">अपनी राशि पर क्लिक करो, आज का फल तुरंत देखो</p>
-
-<div class="rashi" id="rashiGrid"></div>
-<div id="rashiResult"></div>
-</section>
-
-<section class="section">
-<h2 data-hi="मुख्य सेवाएं" data-en="Main Services">मुख्य सेवाएं</h2>
-<p class="sub" data-hi="हर सेवा में कुंडली देखकर स्पष्ट सलाह और सरल उपाय" data-en="Clear advice and simple remedies in every service">हर सेवा में कुंडली देखकर स्पष्ट सलाह और सरल उपाय</p>
-
-<div class="grid">
-<div class="box"><div class="icon">🔮</div><h3 data-hi="कुंडली विश्लेषण" data-en="Kundli Analysis">कुंडली विश्लेषण</h3><p data-hi="पूरी जन्म कुंडली, दशा और भविष्य का मार्गदर्शन।" data-en="Complete birth chart, dasha and future guidance.">पूरी जन्म कुंडली, दशा और भविष्य का मार्गदर्शन।</p><div class="price">₹501</div><a class="btn" href="/services" data-hi="और जानें" data-en="Know More">और जानें</a></div>
-
-<div class="box"><div class="icon">💑</div><h3 data-hi="विवाह मिलान" data-en="Marriage Matching">विवाह मिलान</h3><p data-hi="36 गुण मिलान, मांगलिक दोष और शुभ मुहूर्त।" data-en="36 guna matching, Manglik dosha and auspicious muhurat.">36 गुण मिलान, मांगलिक दोष और शुभ मुहूर्त।</p><div class="price">₹1100</div><a class="btn" href="/services" data-hi="और जानें" data-en="Know More">और जानें</a></div>
-
-<div class="box"><div class="icon">🏠</div><h3 data-hi="वास्तु परामर्श" data-en="Vastu Consultation">वास्तु परामर्श</h3><p data-hi="घर और दुकान के लिए बिना तोड़-फोड़ उपाय।" data-en="Remedies for home and shop without demolition.">घर और दुकान के लिए बिना तोड़-फोड़ उपाय।</p><div class="price">₹2100</div><a class="btn" href="/services" data-hi="और जानें" data-en="Know More">और जानें</a></div>
-</div>
-</section>
-
-<section class="section">
-<h2 data-hi="लोग क्या कहते हैं" data-en="What People Say">लोग क्या कहते हैं</h2>
-<p class="sub" data-hi="सेवा ही धर्म है" data-en="Service is Dharma">सेवा ही धर्म है</p>
-<div class="grid">
-<div class="review"><div class="star">★★★★★</div><p data-hi="आचार्य जी ने डराया नहीं, साफ-साफ समझाया। उपाय भी बहुत सरल बताए।" data-en="Acharya ji did not scare me, explained everything clearly. Remedies were very simple.">आचार्य जी ने डराया नहीं, साफ-साफ समझाया। उपाय भी बहुत सरल बताए।</p><br><b>— रमेश, मेरठ</b></div>
-<div class="review"><div class="star">★★★★★</div><p data-hi="विवाह मिलान करवाया था, हर बात विस्तार से बताई। बहुत संतुष्ट हैं।" data-en="Got marriage matching done, everything was explained in detail. Very satisfied.">विवाह मिलान करवाया था, हर बात विस्तार से बताई। बहुत संतुष्ट हैं।</p><br><b>— प्रिया, सरधना</b></div>
-<div class="review"><div class="star">★★★★★</div><p data-hi="नौकरी को लेकर परेशान था, सही समय और उपाय बताया, काम बन गया।" data-en="I was worried about my job, he told the right time and remedy, it worked.">नौकरी को लेकर परेशान था, सही समय और उपाय बताया, काम बन गया।</p><br><b>— अमित, दिल्ली</b></div>
-</div>
-</section>
-
-<section class="section">
-<h2 data-hi="आम सवाल" data-en="Common Questions">आम सवाल</h2>
-<p class="sub"></p>
-<div class="faq"><b data-hi="परामर्श कैसे मिलेगा?" data-en="How will I get consultation?">परामर्श कैसे मिलेगा?</b><br><span data-hi="WhatsApp पर नाम, जन्म तिथि, समय और स्थान भेजो। समय तय करके फोन पर बात होगी।" data-en="Send name, date, time and place of birth on WhatsApp. Talk will happen on phone at fixed time.">WhatsApp पर नाम, जन्म तिथि, समय और स्थान भेजो। समय तय करके फोन पर बात होगी।</span></div>
-<div class="faq"><b data-hi="भुगतान कैसे करें?" data-en="How to pay?">भुगतान कैसे करें?</b><br><span data-hi="ऊपर Pay पेज पर जाकर QR स्कैन करो या UPI से भुगतान करो।" data-en="Go to Pay page above and scan QR or pay by UPI.">ऊपर Pay पेज पर जाकर QR स्कैन करो या UPI से भुगतान करो।</span></div>
-<div class="faq"><b data-hi="क्या उपाय महंगे होते हैं?" data-en="Are remedies expensive?">क्या उपाय महंगे होते हैं?</b><br><span data-hi="नहीं, ज्यादातर उपाय सरल और सात्विक होते हैं। डराकर पैसा नहीं लिया जाता।" data-en="No, most remedies are simple and pure. Money is not taken by scaring.">नहीं, ज्यादातर उपाय सरल और सात्विक होते हैं। डराकर पैसा नहीं लिया जाता।</span></div>
-</section>
-
-<section class="section">
-<div class="cta">
-<h2 data-hi="आज ही अपना मार्गदर्शन लो" data-en="Get Your Guidance Today">आज ही अपना मार्गदर्शन लो</h2>
-<p data-hi="एक मैसेज करो, बाकी मैं संभाल लूँगा।" data-en="Send one message, I will handle the rest.">एक मैसेज करो, बाकी मैं संभाल लूँगा।</p>
-<br>
-<a class="btn" href={`https://wa.me/91${phone}`} target="_blank">💬 WhatsApp: 8958892468</a>
-<a class="btn btn2" href={`tel:${phone}`} data-hi="📞 कॉल करें" data-en="📞 Call Now">📞 कॉल करें</a>
-</div>
-</section>
-
-<footer>
-<div>
-<a href="/">Home</a><a href="/about">About</a><a href="/services">Services</a><a href="/contact">Contact</a><a href="/pay">Pay</a>
-</div>
-<p data-hi="© श्री बालाजी ज्योतिष कार्यालय | पोहल्ली, सरधना रोड, मेरठ" data-en="© Shri Balaji Jyotish Karyalay | Pohalli, Sardhana Road, Meerut">© श्री बालाजी ज्योतिष कार्यालय | पोहल्ली, सरधना रोड, मेरठ</p>
-</footer>
-
-<a class="wa" href={`https://wa.me/91${phone}`} target="_blank">💬</a>
-
-<script>
-const rashis=[
-["♈","मेष","Aries","आज ऊर्जा अच्छी रहेगी। रुका काम आगे बढ़ेगा। धन में सावधानी रखो।","Energy will be good today. Stalled work will move. Be careful with money."],
-["♉","वृषभ","Taurus","परिवार में शांति रहेगी। पुराने मित्र से लाभ हो सकता है।","Peace in family. Benefit from an old friend is possible."],
-["♊","मिथुन","Gemini","बातचीत से काम बनेगा। यात्रा का योग है। स्वास्थ्य का ध्यान रखो।","Work will succeed through talks. Travel is possible. Take care of health."],
-["♋","कर्क","Cancer","मन थोड़ा भावुक रहेगा। माँ का आशीर्वाद लो, दिन अच्छा जाएगा।","Mind will be emotional. Take mother's blessings, day will go well."],
-["♌","सिंह","Leo","मान-सम्मान बढ़ेगा। नौकरी में अच्छी खबर मिल सकती है।","Respect will increase. Good news in job is possible."],
-["♍","कन्या","Virgo","मेहनत का फल मिलेगा। खर्च पर नियंत्रण रखो।","Hard work will pay off. Control your expenses."],
-["♎","तुला","Libra","साझेदारी में लाभ है। संबंधों में मिठास रहेगी।","Profit in partnership. Sweetness in relationships."],
-["♏","वृश्चिक","Scorpio","छुपी बात सामने आ सकती है। धैर्य से काम लो।","A hidden matter may come out. Work with patience."],
-["♐","धनु","Sagittarius","भाग्य साथ देगा। धार्मिक काम में मन लगेगा।","Luck will support you. Mind will go towards religious work."],
-["♑","मकर","Capricorn","काम का बोझ रहेगा पर सफलता मिलेगी। बुजुर्गों की सलाह मानो।","Work load will be there but success will come. Follow elders' advice."],
-["♒","कुंभ","Aquarius","नया विचार लाभ देगा। दोस्तों का साथ मिलेगा।","New idea will give profit. Friends will support you."],
-["♓","मीन","Pisces","मन शांत रहेगा। धन लाभ के योग हैं। दान करना शुभ रहेगा।","Mind will be peaceful. Chances of money gain. Donation will be auspicious."]
-];
-let lang = localStorage.getItem('lang') || 'hi';
-let selected = -1;
-
-function renderRashi(){
-  document.getElementById('rashiGrid').innerHTML = rashis.map((r,i)=>`
-    <div class="rbox" onclick="showRashi(${i})">
-      <div class="icon">${r[0]}</div>
-      <b>${lang==='hi'?r[1]:r[2]}</b>
-      <span>${lang==='hi'?r[2]:r[1]}</span>
-    </div>`).join('');
-  if(selected>=0) showRashi(selected);
-}
-function showRashi(i){
-  selected=i;
-  const r=rashis[i];
-  const box=document.getElementById('rashiResult');
-  box.style.display='block';
-  box.innerHTML=`<h3>${r[0]} ${lang==='hi'?r[1]:r[2]}</h3><p>${lang==='hi'?r[3]:r[4]}</p><br><a class="btn" href="https://wa.me/918958892468?text=${encodeURIComponent('मेरी राशि '+(lang==='hi'?r[1]:r[2])+' है, मुझे पूरा राशिफल चाहिए')}" target="_blank">${lang==='hi'?'पूरा राशिफल WhatsApp पर लो':'Get Full Horoscope on WhatsApp'}</a>`;
-}
-function applyLang(){
-  document.querySelectorAll('[data-hi]').forEach(el=>{
-    el.textContent = lang==='hi' ? el.dataset.hi : el.dataset.en;
-  });
-  document.getElementById('langBtn').textContent = lang==='hi' ? 'English' : 'हिन्दी';
-  document.documentElement.lang = lang;
-  renderRashi();
-}
-function toggleLang(){
-  lang = lang==='hi' ? 'en' : 'hi';
-  localStorage.setItem('lang', lang);
-  applyLang();
-}
-applyLang();
-</script>
-</body>
-</html>
+<section>
+  <h2><span class="hi">हमारी सेवाएँ</span><span class="en">Our Services</span></h2>
+  <p class="sub"><span class="hi">हर समस्या के लिए सही मार्गदर्शन</span><span class="en">Right guidance for every problem</span></p>
+  <div class="grid">
+    <div class="card"><div class="icon">🪐</div><b class="hi">कुंडली विश्लेषण</b><b class="en">Kundli Analysis</b></div>
+    <div class="card"><div class="icon">💍</div><b class="hi">विवाह मिलान</b><b class="en">Marriage Matching</b></div>
+    <div class="card"><div class="icon">💼</div><b class="hi
