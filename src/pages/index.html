@@ -6,17 +6,16 @@
 <title>Astro Acharya Akash</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#050a1f;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#07102e;border-bottom:1px solid #2a2a4a;position:sticky;top:0}
+body{background:#050b24;color:#fff}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#081233;position:sticky;top:0}
 .logo{color:#f5c542;font-size:22px;font-weight:bold}
-#langBtn{background:#f5c542;border:none;padding:12px 28px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
-section{padding:50px 20px;text-align:center}
-h2{color:#f5c542;font-size:36px;margin-bottom:30px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:auto}
-.rashi{background:#121c42;padding:22px;border-radius:18px;border:1px solid #2d3a6e;font-size:20px;font-weight:bold;cursor:pointer}
-.rashi:active{background:#f5c542;color:#000}
-p{color:#d0d6f0;font-size:18px;line-height:1.6;max-width:700px;margin:auto}
-.whatsapp{position:fixed;right:18px;bottom:25px;background:#25d366;color:#fff;padding:15px 25px;border-radius:35px;text-decoration:none;font-weight:bold;font-size:18px}
+#langBtn{background:#f5c542;border:0;padding:10px 22px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
+section{padding:30px 16px;text-align:center}
+h2{color:#f5c542;font-size:34px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:auto}
+.rashi{background:#101c4a;padding:22px 10px;border-radius:18px;font-size:19px;font-weight:bold;border:1px solid #26357a}
+.about{max-width:700px;margin:auto;line-height:1.7;color:#ddd}
+.wa{position:fixed;right:16px;bottom:20px;background:#25d366;color:#fff;text-decoration:none;padding:14px 22px;border-radius:30px;font-weight:bold}
 </style>
 </head>
 <body>
@@ -27,55 +26,45 @@ p{color:#d0d6f0;font-size:18px;line-height:1.6;max-width:700px;margin:auto}
 </header>
 
 <section>
-<h2 id="rashiTitle">Know Rashi By Name</h2>
-<div class="grid" id="rashiGrid"></div>
+<h2 data-en="Know Rashi By Name" data-hi="नाम से राशि जानो">Know Rashi By Name</h2>
+
+<div class="grid">
+<div class="rashi" data-en="♈ Aries" data-hi="♈ मेष">♈ Aries</div>
+<div class="rashi" data-en="♉ Taurus" data-hi="♉ वृषभ">♉ Taurus</div>
+<div class="rashi" data-en="♊ Gemini" data-hi="♊ मिथुन">♊ Gemini</div>
+<div class="rashi" data-en="♋ Cancer" data-hi="♋ कर्क">♋ Cancer</div>
+<div class="rashi" data-en="♌ Leo" data-hi="♌ सिंह">♌ Leo</div>
+<div class="rashi" data-en="♍ Virgo" data-hi="♍ कन्या">♍ Virgo</div>
+<div class="rashi" data-en="♎ Libra" data-hi="♎ तुला">♎ Libra</div>
+<div class="rashi" data-en="♏ Scorpio" data-hi="♏ वृश्चिक">♏ Scorpio</div>
+<div class="rashi" data-en="♐ Sagittarius" data-hi="♐ धनु">♐ Sagittarius</div>
+<div class="rashi" data-en="♑ Capricorn" data-hi="♑ मकर">♑ Capricorn</div>
+<div class="rashi" data-en="♒ Aquarius" data-hi="♒ कुंभ">♒ Aquarius</div>
+<div class="rashi" data-en="♓ Pisces" data-hi="♓ मीन">♓ Pisces</div>
+</div>
 </section>
 
 <section>
-<h2 id="aboutTitle">About Us</h2>
-<p id="aboutText">Our aim is to give clear advice with seva bhav, without creating fear. Get daily guidance with patience and responsibility.</p>
+<h2 data-en="About Us" data-hi="हमारे बारे में">About Us</h2>
+<p class="about" data-en="We provide true astrology guidance with seva and clear advice, without creating fear." data-hi="हम सेवा भाव से सच्चा ज्योतिष मार्गदर्शन देते हैं, बिना डर पैदा किए स्पष्ट सलाह देते हैं।">We provide true astrology guidance with seva and clear advice, without creating fear.</p>
 </section>
 
-<a class="whatsapp" href="https://wa.me/918958892468" target="_blank">💬 WhatsApp</a>
+<a class="wa" href="https://wa.me/918958892468" target="_blank">💬 WhatsApp</a>
 
 <script>
-let lang = "en";
-
-const data = {
-en:{
-btn:"हिंदी",
-rashiTitle:"Know Rashi By Name",
-aboutTitle:"About Us",
-aboutText:"Our aim is to give clear advice with seva bhav, without creating fear. Get daily guidance with patience and responsibility.",
-rashi:["♈ Aries","♉ Taurus","♊ Gemini","♋ Cancer","♌ Leo","♍ Virgo","♎ Libra","♏ Scorpio","♐ Sagittarius","♑ Capricorn","♒ Aquarius","♓ Pisces"]
-},
-hi:{
-btn:"English",
-rashiTitle:"नाम से राशि जानो",
-aboutTitle:"हमारे बारे में",
-aboutText:"हमारा उद्देश्य सेवा भाव से स्पष्ट मार्गदर्शन देना है, डर पैदा करना नहीं। धैर्य और जिम्मेदारी के साथ रोज़ परामर्श पाएं।",
-rashi:["♈ मेष","♉ वृषभ","♊ मिथुन","♋ कर्क","♌ सिंह","♍ कन्या","♎ तुला","♏ वृश्चिक","♐ धनु","♑ मकर","♒ कुंभ","♓ मीन"]
-}
-};
-
-function render(){
-document.getElementById("langBtn").innerText = data[lang].btn;
-document.getElementById("rashiTitle").innerText = data[lang].rashiTitle;
-document.getElementById("aboutTitle").innerText = data[lang].aboutTitle;
-document.getElementById("aboutText").innerText = data[lang].aboutText;
-
-let html="";
-data[lang].rashi.forEach(r=>{
-html += `<div class="rashi">${r}</div>`;
-});
-document.getElementById("rashiGrid").innerHTML = html;
-}
+let currentLang = "en";
 
 function toggleLang(){
-lang = lang === "en" ? "hi" : "en";
-render();
+  currentLang = currentLang === "en" ? "hi" : "en";
+
+  document.querySelectorAll("[data-en]").forEach(function(el){
+    el.textContent = el.getAttribute("data-" + currentLang);
+  });
+
+  document.getElementById("langBtn").textContent = currentLang === "en" ? "हिंदी" : "English";
+  document.documentElement.lang = currentLang;
 }
-render();
 </script>
+
 </body>
 </html>
