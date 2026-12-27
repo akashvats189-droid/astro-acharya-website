@@ -1,0 +1,79 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="आज का पंचांग | Shri Balaji Seva Dham">
+  <main class="wrap">
+    <h1>🕉️ आज का पंचांग</h1>
+    <p class="sub">Shri Balaji Seva Dham</p>
+
+    <div class="date-box">
+      <div id="todayDate">लोड हो रहा है...</div>
+      <div id="todayDay"></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><span>तिथि</span><strong id="tithi">-</strong></div>
+      <div class="card"><span>पक्ष</span><strong id="paksha">-</strong></div>
+      <div class="card"><span>नक्षत्र</span><strong id="nakshatra">-</strong></div>
+      <div class="card"><span>योग</span><strong id="yoga">-</strong></div>
+      <div class="card"><span>करण</span><strong id="karan">-</strong></div>
+      <div class="card"><span>वार</span><strong id="vaar">-</strong></div>
+      <div class="card"><span>सूर्योदय</span><strong>06:15 AM</strong></div>
+      <div class="card"><span>सूर्यास्त</span><strong>05:45 PM</strong></div>
+      <div class="card red"><span>राहु काल</span><strong id="rahu">-</strong></div>
+      <div class="card green"><span>शुभ मुहूर्त</span><strong>11:45 AM - 12:30 PM</strong></div>
+    </div>
+
+    <div class="note">
+      <h2>आज का शुभ विचार</h2>
+      <p>ॐ गं गणपतये नमः। दिन की शुरुआत भगवान के स्मरण से करें, सभी कार्य सिद्ध होंगे।</p>
+    </div>
+
+    <a class="btn" href="https://wa.me/918958892468" target="_blank">WhatsApp पर परामर्श लें</a>
+  </main>
+</Layout>
+
+<style>
+  .wrap{max-width:900px;margin:0 auto;padding:24px 16px 50px;text-align:center;font-family:system-ui,sans-serif}
+  h1{font-size:34px;color:#7c2d12;margin:10px 0 4px}
+  .sub{color:#b45309;font-weight:700;margin:0 0 20px}
+  .date-box{background:linear-gradient(135deg,#7c2d12,#ea580c);color:#fff;padding:20px;border-radius:18px;margin-bottom:20px}
+  #todayDate{font-size:22px;font-weight:800}
+  #todayDay{opacity:.9;margin-top:4px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+  .card{background:#fff7ed;border:1px solid #fed7aa;padding:18px 10px;border-radius:16px}
+  .card span{display:block;color:#9a3412;font-size:14px;margin-bottom:6px}
+  .card strong{font-size:18px;color:#431407}
+  .red{background:#fef2f2;border-color:#fecaca}
+  .green{background:#f0fdf4;border-color:#bbf7d0}
+  .note{background:#fffbeb;border:1px solid #fde68a;padding:20px;border-radius:16px;margin:22px 0}
+  .btn{display:inline-block;background:#16a34a;color:#fff;padding:14px 24px;border-radius:999px;text-decoration:none;font-weight:800}
+</style>
+
+<script>
+  const now = new Date();
+  const days = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+  const tithis = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा / अमावस्या"];
+  const nakshatras = ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाति","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
+  const yogas = ["विष्कम्भ","प्रीति","आयुष्मान","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","इन्द्र","वैधृति"];
+  const karans = ["बव","बालव","कौलव","तैतिल","गर","वणिज","विष्टि"];
+  const rahuKaal = ["04:30 PM - 06:00 PM","07:30 AM - 09:00 AM","03:00 PM - 04:30 PM","12:00 PM - 01:30 PM","01:30 PM - 03:00 PM","10:30 AM - 12:00 PM","09:00 AM - 10:30 AM"];
+
+  // चंद्रमा की आयु से अनुमानित तिथि
+  const synodic = 29.53058867;
+  const knownNewMoon = new Date("2000-01-06T18:14:00Z").getTime();
+  const age = ((now.getTime() - knownNewMoon) / 86400000) % synodic;
+  const tithiIndex = Math.floor(age / (synodic / 30));
+
+  document.getElementById("todayDate").textContent =
+    now.toLocaleDateString("hi-IN", { day:"numeric", month:"long", year:"numeric" });
+  document.getElementById("todayDay").textContent = days[now.getDay()];
+  document.getElementById("vaar").textContent = days[now.getDay()];
+  document.getElementById("paksha").textContent = tithiIndex < 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष";
+  document.getElementById("tithi").textContent = tithis[tithiIndex % 15];
+  document.getElementById("nakshatra").textContent = nakshatras[Math.floor(age * 27 / synodic) % 27];
+  document.getElementById("yoga").textContent = yogas[(now.getDate() + now.getMonth()) % 27];
+  document.getElementById("karan").textContent = karans[tithiIndex % 7];
+  document.getElementById("rahu").textContent = rahuKaal[now.getDay()];
+</script>
