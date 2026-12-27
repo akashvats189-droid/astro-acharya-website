@@ -1,65 +1,102 @@
 ---
 ---
-<!DOCTYPE html><html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Astro Acharya Akash</title>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shri Balaji Seva Dham</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,sans-serif}body{background:#050a24;color:#fff;padding-bottom:78px}
-header{position:sticky;top:0;background:#0a1236;padding:16px;display:flex;justify-content:space-between;align-items:center;z-index:20}
-.logo{color:#ffc93c;font-weight:800;font-size:20px}.lang{background:#ffc93c;border:0;padding:12px 22px;border-radius:30px;font-weight:800}
-.hero{text-align:center;padding:48px 18px}.hero h1{color:#ffc93c;font-size:38px;line-height:1.25}.hero p{margin:20px 0;color:#e6e9ff;line-height:1.6}
-.btn{display:inline-block;background:#ffc93c;color:#111;padding:16px 28px;border-radius:35px;text-decoration:none;font-weight:800}
-h2{text-align:center;color:#ffc93c;font-size:34px;margin:38px 12px 22px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0 16px;max-width:900px;margin:auto}
-.card{background:#16215c;border:1px solid #2b3a8a;border-radius:22px;padding:26px 12px;text-align:center;cursor:pointer}
-.card b{font-size:20px}.card p{color:#dbe1ff;margin-top:10px;line-height:1.5}.card.active{border-color:#ffc93c}
-#result{margin:20px 16px;background:#16215c;border-radius:20px;padding:22px;line-height:1.7;max-width:868px}
-@media(min-width:900px){#result{margin:20px auto}}
-.about,.contact{text-align:center;padding:0 22px;line-height:1.8;color:#e6e9ff}
-.wa{position:fixed;right:16px;bottom:92px;background:#22c55e;color:#fff;padding:14px 20px;border-radius:30px;text-decoration:none;font-weight:800;z-index:30}
-.bottom{position:fixed;left:0;right:0;bottom:0;background:#0a1236;border-top:1px solid #2b3a8a;display:flex;z-index:40}
-.bottom a{flex:1;text-align:center;color:#fff;text-decoration:none;padding:10px 2px;font-size:12px}
-.bottom a span{display:block;font-size:20px}.bottom a.active{color:#ffc93c}
-footer{text-align:center;padding:30px;color:#aab}
-</style></head><body>
-<header><div class="logo">✨ Astro Acharya Akash</div><button class="lang" id="langBtn">English</button></header>
-<section class="hero"><h1 data-hi="श्री बालाजी ज्योतिष कार्यालय" data-en="Shri Balaji Jyotish Karyalaya">श्री बालाजी ज्योतिष कार्यालय</h1>
-<p data-hi="सेवा भाव से सच्चा मार्गदर्शन, बिना डर पैदा किए स्पष्ट सलाह।" data-en="True guidance with seva, clear advice without fear.">सेवा भाव से सच्चा मार्गदर्शन, बिना डर पैदा किए स्पष्ट सलाह।</p>
-<a class="btn" href="https://wa.me/918958892468" data-hi="व्हाट्सएप पर बात करें" data-en="Chat on WhatsApp">व्हाट्सएप पर बात करें</a></section>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0f0a1f;color:#fff}
+header{position:sticky;top:0;background:#1a1033;padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:10}
+.logo{color:#f5c542;font-weight:bold;font-size:18px}
+nav{display:flex;gap:12px;flex-wrap:wrap}
+nav a{color:#fff;text-decoration:none;font-size:14px}
+button{background:#f5c542;border:0;padding:8px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
+section{padding:50px 20px;max-width:1000px;margin:auto;text-align:center}
+h1{font-size:34px;color:#f5c542;margin:15px 0}
+h2{color:#f5c542;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:14px;margin-top:20px}
+.card{background:#1e1540;padding:20px;border-radius:16px;border:1px solid #f5c54233}
+.card b{color:#f5c542;display:block;margin-bottom:8px}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;margin:8px;font-weight:bold}
+.call{background:#f5c542;color:#000}
+footer{text-align:center;padding:25px;background:#1a1033}
+</style>
+</head>
+<body>
+<header>
+<div class="logo" data-hi="श्री बालाजी सेवा धाम" data-en="Shri Balaji Seva Dham">श्री बालाजी सेवा धाम</div>
+<nav>
+<a href="#home" data-hi="होम" data-en="Home">होम</a>
+<a href="#rashi" data-hi="राशिफल" data-en="Horoscope">राशिफल</a>
+<a href="#seva" data-hi="सेवाएँ" data-en="Services">सेवाएँ</a>
+<a href="#about" data-hi="हमारे बारे में" data-en="About">हमारे बारे में</a>
+<a href="#contact" data-hi="संपर्क" data-en="Contact">संपर्क</a>
+</nav>
+<button id="langBtn">English</button>
+</header>
 
+<section id="home">
+<p data-hi="🙏 जय श्री बालाजी 🙏" data-en="🙏 Jai Shri Balaji 🙏">🙏 जय श्री बालाजी 🙏</p>
+<h1 data-hi="सच्चा ज्योतिष, स्पष्ट मार्गदर्शन" data-en="True Astrology, Clear Guidance">सच्चा ज्योतिष, स्पष्ट मार्गदर्शन</h1>
+<p data-hi="कुंडली, राशिफल, वास्तु और जीवन की हर समस्या का समाधान सेवा भाव से।" data-en="Kundli, Horoscope, Vastu and solution for every life problem with seva.">कुंडली, राशिफल, वास्तु और जीवन की हर समस्या का समाधान सेवा भाव से।</p>
+<a class="btn" href="https://wa.me/918958892468" data-hi="WhatsApp पर बात करें" data-en="Chat on WhatsApp">WhatsApp पर बात करें</a>
+<a class="btn call" href="tel:8958892468" data-hi="कॉल करें: 8958892468" data-en="Call: 8958892468">कॉल करें: 8958892468</a>
+</section>
+
+<section id="rashi">
+<h2 data-hi="आज का राशिफल" data-en="Today's Horoscope">आज का राशिफल</h2>
+<div class="grid" id="rashiGrid"></div>
+</section>
+
+<section id="seva">
 <h2 data-hi="हमारी सेवाएँ" data-en="Our Services">हमारी सेवाएँ</h2>
 <div class="grid">
-<a class="card" href="/services" style="color:#fff;text-decoration:none"><b data-hi="🔮 कुंडली विश्लेषण" data-en="🔮 Kundli Analysis">🔮 कुंडली विश्लेषण</b><p data-hi="जन्म कुंडली की पूरी जानकारी" data-en="Complete birth chart details">जन्म कुंडली की पूरी जानकारी</p></a>
-<a class="card" href="/services" style="color:#fff;text-decoration:none"><b data-hi="💍 विवाह मिलान" data-en="💍 Marriage Matching">💍 विवाह मिलान</b><p data-hi="गुण मिलान और दोष विचार" data-en="Guna matching and dosha check">गुण मिलान और दोष विचार</p></a>
-<a class="card" href="/services" style="color:#fff;text-decoration:none"><b data-hi="💼 करियर मार्गदर्शन" data-en="💼 Career Guidance">💼 करियर मार्गदर्शन</b><p data-hi="नौकरी और व्यवसाय सलाह" data-en="Job and business advice">नौकरी और व्यवसाय सलाह</p></a>
-<a class="card" href="/services" style="color:#fff;text-decoration:none"><b data-hi="🪔 उपाय और पूजा" data-en="🪔 Remedies & Puja">🪔 उपाय और पूजा</b><p data-hi="सरल और सच्चे उपाय" data-en="Simple and true remedies">सरल और सच्चे उपाय</p></a>
+<div class="card"><b data-hi="जन्म कुंडली" data-en="Birth Kundli">जन्म कुंडली</b><p data-hi="पूरी कुंडली विश्लेषण" data-en="Complete kundli analysis">पूरी कुंडली विश्लेषण</p></div>
+<div class="card"><b data-hi="विवाह मिलान" data-en="Marriage Matching">विवाह मिलान</b><p data-hi="गुण मिलान व दोष जाँच" data-en="Guna matching & dosha check">गुण मिलान व दोष जाँच</p></div>
+<div class="card"><b data-hi="वास्तु सलाह" data-en="Vastu Advice">वास्तु सलाह</b><p data-hi="घर व दुकान वास्तु" data-en="Home & shop vastu">घर व दुकान वास्तु</p></div>
+<div class="card"><b data-hi="कालसर्प / मांगलिक" data-en="Kaal Sarp / Manglik">कालसर्प / मांगलिक</b><p data-hi="दोष निवारण उपाय" data-en="Dosha remedies">दोष निवारण उपाय</p></div>
 </div>
+</section>
 
-<h2 data-hi="नाम से राशि जानो" data-en="Know Your Rashi">नाम से राशि जानो</h2>
-<div class="grid" id="grid"></div><div id="result"></div>
-
+<section id="about">
 <h2 data-hi="हमारे बारे में" data-en="About Us">हमारे बारे में</h2>
-<p class="about" data-hi="आचार्य आकाश शर्मा जी सेवा भाव से ज्योतिष मार्गदर्शन देते हैं। यहाँ डर नहीं, सही रास्ता बताया जाता है।" data-en="Acharya Akash Sharma gives astrology guidance with seva. No fear, only the right path.">आचार्य आकाश शर्मा जी सेवा भाव से ज्योतिष मार्गदर्शन देते हैं। यहाँ डर नहीं, सही रास्ता बताया जाता है।</p>
-<p style="text-align:center;margin-top:18px"><a class="btn" href="/about" data-hi="पूरा परिचय देखें" data-en="View Full About">पूरा परिचय देखें</a></p>
+<p data-hi="श्री बालाजी ज्योतिष कार्यालय में सेवा भाव से मार्गदर्शन दिया जाता है। डर नहीं, स्पष्ट और सच्ची सलाह ही हमारा उद्देश्य है।" data-en="At Shri Balaji Jyotish Karyalaya, guidance is given with seva. No fear, only clear and true advice.">श्री बालाजी ज्योतिष कार्यालय में सेवा भाव से मार्गदर्शन दिया जाता है। डर नहीं, स्पष्ट और सच्ची सलाह ही हमारा उद्देश्य है।</p>
+</section>
 
+<section id="contact">
 <h2 data-hi="संपर्क करें" data-en="Contact Us">संपर्क करें</h2>
-<div class="contact"><p>📞 8958892468</p><br><a class="btn" href="tel:+918958892468" data-hi="अभी कॉल करें" data-en="Call Now">अभी कॉल करें</a>
-<br><br><a class="btn" href="/pay" data-hi="दक्षिणा / पेमेंट" data-en="Dakshina / Payment">दक्षिणा / पेमेंट</a></div>
-<footer>© Astro Acharya Akash</footer>
-<a class="wa" href="https://wa.me/918958892468">💬 WhatsApp</a>
+<p data-hi="मोबाइल / WhatsApp: 8958892468" data-en="Mobile / WhatsApp: 8958892468">मोबाइल / WhatsApp: 8958892468</p>
+<a class="btn" href="https://wa.me/918958892468" data-hi="अभी संदेश भेजें" data-en="Send Message Now">अभी संदेश भेजें</a>
+</section>
 
-<nav class="bottom">
-<a href="/" class="active"><span>🏠</span><i data-hi="होम" data-en="Home">होम</i></a>
-<a href="/services"><span>🔮</span><i data-hi="सेवाएँ" data-en="Services">सेवाएँ</i></a>
-<a href="/about"><span>🙏</span><i data-hi="परिचय" data-en="About">परिचय</i></a>
-<a href="/pay"><span>💳</span><i data-hi="दक्षिणा" data-en="Pay">दक्षिणा</i></a>
-<a href="/contact"><span>📞</span><i data-hi="संपर्क" data-en="Contact">संपर्क</i></a>
-</nav>
+<footer><p data-hi="© श्री बालाजी सेवा धाम" data-en="© Shri Balaji Seva Dham">© श्री बालाजी सेवा धाम</p></footer>
+
 <script>
-let lang=localStorage.getItem('lang')||'hi',sel=0;
-const R=[['♈️','मेष','Aries','आज ऊर्जा अच्छी रहेगी।','Good energy today.'],['♉️','वृषभ','Taurus','धन में सोचकर कदम लें।','Be careful with money.'],['♊️','मिथुन','Gemini','बातचीत से लाभ होगा।','Communication helps.'],['♋️','कर्क','Cancer','परिवार का सहयोग मिलेगा।','Family support.'],['♌️','सिंह','Leo','सम्मान मिलेगा।','You will get respect.'],['♍️','कन्या','Virgo','सावधानी से सफलता मिलेगी।','Care brings success.'],['♎️','तुला','Libra','संबंध मधुर होंगे।','Relations improve.'],['♏️','वृश्चिक','Scorpio','गुप्त लाभ के योग हैं।','Hidden gain possible.'],['♐️','धनु','Sagittarius','नए काम का योग है।','New work possible.'],['♑️','मकर','Capricorn','मेहनत का फल मिलेगा।','Hard work pays.'],['♒️','कुंभ','Aquarius','मित्र मदद करेंगे।','Friends will help.'],['♓️','मीन','Pisces','मन शांत रहेगा।','Mind stays calm.']];
-function render(){document.querySelectorAll('[data-hi]').forEach(e=>e.textContent=lang=='hi'?e.dataset.hi:e.dataset.en);
-document.getElementById('langBtn').textContent=lang=='hi'?'English':'हिंदी';
-document.getElementById('grid').innerHTML=R.map((r,i)=>`<div class="card ${i==sel?'active':''}" onclick="sel=${i};render()"><b>${r[0]} ${lang=='hi'?r[1]:r[2]}</b></div>`).join('');
-let r=R[sel];document.getElementById('result').innerHTML=`<b style="color:#ffc93c;font-size:22px">${r[0]} ${lang=='hi'?r[1]:r[2]}</b><p>${lang=='hi'?r[3]:r[4]}</p>`;}
-document.getElementById('langBtn').onclick=()=>{lang=lang=='hi'?'en':'hi';localStorage.setItem('lang',lang);render()};render();
-</script></body></html>
+const rashis=[
+["मेष","Aries","आज ऊर्जा अच्छी रहेगी","Good energy today"],
+["वृषभ","Taurus","धन लाभ के योग","Chances of financial gain"],
+["मिथुन","Gemini","काम में सफलता","Success in work"],
+["कर्क","Cancer","परिवार में सुख","Happiness in family"],
+["सिंह","Leo","मान-सम्मान बढ़ेगा","Respect will increase"],
+["कन्या","Virgo","स्वास्थ्य का ध्यान रखें","Take care of health"],
+["तुला","Libra","साझेदारी में लाभ","Profit in partnership"],
+["वृश्चिक","Scorpio","धैर्य से काम लें","Work with patience"],
+["धनु","Sagittarius","यात्रा के योग","Travel is possible"],
+["मकर","Capricorn","मेहनत रंग लाएगी","Hard work will pay"],
+["कुंभ","Aquarius","नया अवसर मिलेगा","New opportunity ahead"],
+["मीन","Pisces","मन शांत रहेगा","Mind will stay calm"]
+];
+let lang=localStorage.getItem('lang')||'hi';
+function render(){
+ document.querySelectorAll('[data-hi]').forEach(el=>{el.textContent=el.dataset[lang]});
+ document.getElementById('langBtn').textContent=lang==='hi'?'English':'हिंदी';
+ document.getElementById('rashiGrid').innerHTML=rashis.map(r=>`<div class="card"><b>${lang==='hi'?r[0]:r[1]}</b><p>${lang==='hi'?r[2]:r[3]}</p></div>`).join('');
+ localStorage.setItem('lang',lang);
+}
+document.getElementById('langBtn').onclick=()=>{lang=lang==='hi'?'en':'hi';render()};
+render();
+</script>
+</body>
+</html>
