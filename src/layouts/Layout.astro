@@ -1,54 +1,54 @@
 ---
 const { title = "श्री बालाजी ज्योतिष कार्यालय" } = Astro.props;
-const phone = "8958892468";
-const whatsapp = "918958892468";
+const path = Astro.url.pathname;
 ---
-
 <!doctype html>
 <html lang="hi">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title}</title>
-    <style>
-      * { margin:0; padding:0; box-sizing:border-box; }
-      body { font-family: system-ui, sans-serif; background:#fffaf0; color:#222; }
-      header { background:#7c1d1d; color:#fff; padding:14px 16px; position:sticky; top:0; z-index:10; }
-      .logo { font-size:20px; font-weight:700; text-align:center; }
-      nav { display:flex; justify-content:center; gap:18px; flex-wrap:wrap; margin-top:10px; }
-      nav a { color:#fff; text-decoration:none; font-weight:600; font-size:15px; }
-      main { max-width:1100px; margin:auto; padding:20px 16px 90px; }
-      footer { background:#7c1d1d; color:#fff; text-align:center; padding:20px 16px; }
-      footer a { color:#ffd966; text-decoration:none; font-weight:700; }
-      .call-btn {
-        position:fixed; right:16px; bottom:16px; z-index:20;
-        background:#25D366; color:#fff; text-decoration:none;
-        padding:14px 18px; border-radius:50px; font-weight:700;
-        box-shadow:0 4px 14px rgba(0,0,0,.25);
-      }
-    </style>
-  </head>
-  <body>
-    <header>
-      <div class="logo">श्री बालाजी ज्योतिष कार्यालय</div>
-      <nav>
-        <a href="/">होम</a>
-        <a href="/sevayein">सेवाएं</a>
-        <a href="/parichay">परिचय</a>
-        <a href="/dakshina">दक्षिणा</a>
-        <a href="/sampark">सम्पर्क</a>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{title}</title>
+  <style is:global>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:system-ui,sans-serif;background:#0f0a1e;color:#fff;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    header{position:sticky;top:0;z-index:50;background:rgba(15,10,30,.95);backdrop-filter:blur(10px);border-bottom:1px solid #d4af3740}
+    .nav{max-width:1100px;margin:auto;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .logo{font-weight:800;color:#f5c542;font-size:18px}
+    .links{display:flex;gap:8px;flex-wrap:wrap}
+    .links a{padding:8px 14px;border-radius:999px;font-size:15px}
+    .links a:hover,.links a.active{background:#d4af37;color:#000;font-weight:700}
+    main{max-width:1100px;margin:auto;padding:24px 16px 90px}
+    footer{text-align:center;padding:24px 16px 100px;color:#ccc;border-top:1px solid #ffffff20}
+    .callbar{position:fixed;bottom:0;left:0;right:0;display:flex;z-index:60}
+    .callbar a{flex:1;text-align:center;padding:16px;font-weight:800}
+    .call{background:#d4af37;color:#000}
+    .wa{background:#25D366;color:#fff}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="logo" href="/">🔱 श्री बालाजी सेवा धाम</a>
+      <nav class="links">
+        <a href="/" class={path==="/" ? "active" : ""}>होम</a>
+        <a href="/services" class={path==="/services" ? "active" : ""}>सेवाएं</a>
+        <a href="/about" class={path==="/about" ? "active" : ""}>परिचय</a>
+        <a href="/dakshina" class={path==="/dakshina" ? "active" : ""}>दक्षिणा</a>
+        <a href="/contact" class={path==="/contact" ? "active" : ""}>सम्पर्क</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <main>
-      <slot />
-    </main>
+  <main>
+    <slot />
+  </main>
 
-    <footer>
-      <p>सम्पर्क करें: <a href={`tel:${phone}`}>{phone}</a></p>
-      <p>© श्री बालाजी ज्योतिष कार्यालय</p>
-    </footer>
+  <footer>श्री बालाजी ज्योतिष कार्यालय<br/>सेवा ही धर्म है</footer>
 
-    <a class="call-btn" href={`https://wa.me/${whatsapp}`} target="_blank">WhatsApp करें</a>
-  </body>
+  <div class="callbar">
+    <a class="call" href="tel:+918958892468">📞 कॉल करें</a>
+    <a class="wa" href="https://wa.me/918958892468" target="_blank">WhatsApp</a>
+  </div>
+</body>
 </html>
