@@ -1,77 +1,44 @@
 ---
-import Layout from '../layouts/Layout.astro';
+const title = "आज का पंचांग | श्री बालाजी सेवा धाम";
 ---
-
-<Layout title="Aaj Ka Panchang | Shri Balaji Seva Dham">
-  <main class="wrap">
-    <h1>🕉️ Aaj Ka Panchang</h1>
-    <p class="date" id="todayDate">Loading...</p>
-
-    <div class="top">
-      <div id="sunriseBox"></div>
-      <div id="locationBox">Meerut, Uttar Pradesh</div>
-    </div>
-
-    <div class="grid">
-      <div class="card"><span>तिथि</span><strong id="tithi">-</strong></div>
-      <div class="card"><span>पक्ष</span><strong id="paksha">-</strong></div>
-      <div class="card"><span>नक्षत्र</span><strong id="nakshatra">-</strong></div>
-      <div class="card"><span>योग</span><strong id="yoga">-</strong></div>
-      <div class="card"><span>करण</span><strong id="karana">-</strong></div>
-      <div class="card"><span>वार</span><strong id="vaar">-</strong></div>
-      <div class="card"><span>सूर्योदय</span><strong id="sunrise">-</strong></div>
-      <div class="card"><span>सूर्यास्त</span><strong id="sunset">-</strong></div>
-      <div class="card"><span>राहुकाल</span><strong id="rahukaal">-</strong></div>
-      <div class="card"><span>शुभ मुहूर्त</span><strong id="shubh">-</strong></div>
-    </div>
-
-    <div class="note">
-      <h2>आज का विशेष</h2>
-      <p id="special">भगवान श्री बालाजी की कृपा से आपका दिन शुभ हो। किसी भी समस्या के लिए संपर्क करें।</p>
-      <a class="btn" href="https://wa.me/918958892468" target="_blank">WhatsApp पर संपर्क करें</a>
-    </div>
-  </main>
-</Layout>
-
+<html lang="hi">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
 <style>
-  .wrap{max-width:1000px;margin:0 auto;padding:24px 16px 50px;text-align:center}
-  h1{font-size:34px;margin:10px 0 6px}
-  .date{font-size:18px;opacity:.85;margin-bottom:20px}
-  .top{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:20px;font-weight:600}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px}
-  .card{background:#1a120b;border:1px solid #d4af37;border-radius:16px;padding:18px 10px}
-  .card span{display:block;color:#d4af37;font-size:15px;margin-bottom:8px}
-  .card strong{font-size:19px;color:#fff}
-  .note{margin-top:28px;background:#fff8e6;color:#222;border-radius:16px;padding:22px}
-  .btn{display:inline-block;margin-top:14px;background:#25D366;color:#fff;padding:12px 20px;border-radius:30px;text-decoration:none;font-weight:700}
+body{margin:0;font-family:system-ui,sans-serif;background:#fff8ec;color:#3b1d00}
+.wrap{max-width:760px;margin:auto;padding:24px 16px 48px}
+.card{background:#fff;border:1px solid #f0d9a8;border-radius:18px;padding:24px;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+h1{color:#b45309;margin:0 0 8px}
+.row{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #f5e6c8}
+a{color:#b45309;font-weight:700}
 </style>
-
+</head>
+<body>
+<div class="wrap">
+<p><a href="/">← होम</a></p>
+<div class="card">
+<h1>आज का पंचांग</h1>
+<p id="date"></p>
+<div class="row"><span>वार</span><b id="vaar"></b></div>
+<div class="row"><span>तिथि (अनुमानित)</span><b id="tithi"></b></div>
+<div class="row"><span>पक्ष</span><b id="paksha"></b></div>
+<p>सटीक पंचांग और कुंडली के लिए संपर्क करें: <a href="tel:8958892468">8958892468</a></p>
+</div>
+</div>
 <script>
-  const now = new Date();
-  const vaarList = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
-  const tithiList = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा/अमावस्या"];
-  const nakList = ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
-  const yogaList = ["विष्कुम्भ","प्रीति","आयुष्मान","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","ऐन्द्र","वैधृति"];
-  const karanaList = ["बव","बालव","कौलव","तैतिल","गरज","वणिज","विष्टि"];
-
-  // Approx calculation for daily display
-  const start = new Date(2026,0,1);
-  const diffDays = Math.floor((now - start) / 86400000);
-  const tithiIndex = Math.abs(diffDays) % 30;
-  const paksha = tithiIndex < 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष";
-
-  document.getElementById('todayDate').textContent = now.toLocaleDateString('hi-IN',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  document.getElementById('vaar').textContent = vaarList[now.getDay()];
-  document.getElementById('tithi').textContent = tithiList[tithiIndex % 15];
-  document.getElementById('paksha').textContent = paksha;
-  document.getElementById('nakshatra').textContent = nakList[Math.abs(diffDays) % 27];
-  document.getElementById('yoga').textContent = yogaList[Math.abs(diffDays) % 27];
-  document.getElementById('karana').textContent = karanaList[Math.abs(diffDays) % 7];
-  document.getElementById('sunrise').textContent = "सुबह 7:05";
-  document.getElementById('sunset').textContent = "शाम 5:35";
-  document.getElementById('sunriseBox').textContent = "🌅 सूर्योदय: सुबह 7:05";
-
-  const rahu = ["शाम 4:30 - 6:00","सुबह 7:30 - 9:00","दोपहर 3:00 - 4:30","दोपहर 12:00 - 1:30","दोपहर 1:30 - 3:00","सुबह 10:30 - 12:00","सुबह 9:00 - 10:30"];
-  document.getElementById('rahukaal').textContent = rahu[now.getDay()];
-  document.getElementById('shubh').textContent = "अभिजीत: 12:00 - 12:45";
+const now=new Date();
+const vaar=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const tithi=["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा/अमावस्या"];
+const synodic=29.53058867;
+const known=new Date(Date.UTC(2000,0,6,18,14));
+const age=((now-known)/86400000)%synodic;
+const idx=Math.floor(age/(synodic/30))%15;
+document.getElementById("date").textContent=now.toLocaleDateString("hi-IN",{day:"numeric",month:"long",year:"numeric"});
+document.getElementById("vaar").textContent=vaar[now.getDay()];
+document.getElementById("tithi").textContent=tithi[idx];
+document.getElementById("paksha").textContent=age<synodic/2?"शुक्ल पक्ष":"कृष्ण पक्ष";
 </script>
+</body>
+</html>
