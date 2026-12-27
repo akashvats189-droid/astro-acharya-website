@@ -1,117 +1,81 @@
 <!DOCTYPE html>
-<html lang="hi">
-<head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>श्री बालाजी ज्योतिष कार्यालय | Astro Acharya Akash</title>
+<title>Astro Acharya Akash</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,Arial,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#050a1f;color:#fff}
-header{position:sticky;top:0;z-index:10;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#050a1f;border-bottom:1px solid #c9a22755}
-.logo{color:#f5c542;font-weight:800;font-size:20px}
-#langBtn{background:#f5c542;border:0;padding:10px 22px;border-radius:30px;font-weight:700;cursor:pointer}
-.hero{min-height:92vh;display:flex;flex-direction:column;justify-content:center;padding:40px 22px;background:radial-gradient(circle at 85% 20%,#c9a22744,transparent 35%),linear-gradient(180deg,#071233,#050a1f 70%)}
-.jai{color:#f5c542;font-weight:700;letter-spacing:1px;margin-bottom:14px}
-h1{font-size:44px;line-height:1.15;color:#f5c542;text-shadow:0 2px 20px #000;margin-bottom:18px}
-.hero p{font-size:19px;line-height:1.6;color:#e8ecff;max-width:650px}
-.btns{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
-.btn{text-decoration:none;padding:15px 24px;border-radius:40px;font-weight:800}
-.call{background:linear-gradient(90deg,#ffe08a,#f5b921);color:#111}
-.wa{background:#22c55e;color:#fff}
-section{padding:55px 20px;max-width:1100px;margin:auto}
-h2{color:#f5c542;font-size:32px;margin-bottom:22px;text-align:center}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.card{background:#0b1538;border:1px solid #c9a22744;border-radius:18px;padding:22px}
-.card h3{color:#f5c542;margin-bottom:10px}
-.card p{color:#dbe2ff;line-height:1.6}
-.rashi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
-.rashi div{background:#0b1538;border:1px solid #ffffff22;padding:16px;border-radius:14px;text-align:center;font-weight:700}
-.about{text-align:center;color:#dbe2ff;line-height:1.8;font-size:18px}
-footer{text-align:center;padding:30px 20px 90px;color:#aab4d6;border-top:1px solid #ffffff22}
-.float{position:fixed;right:16px;bottom:16px;background:#22c55e;color:#fff;text-decoration:none;padding:14px 22px;border-radius:40px;font-weight:800;box-shadow:0 8px 25px #0008;z-index:20}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;background:#07102e;border-bottom:1px solid #2a2a4a;position:sticky;top:0}
+.logo{color:#f5c542;font-size:22px;font-weight:bold}
+#langBtn{background:#f5c542;border:none;padding:12px 28px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
+section{padding:50px 20px;text-align:center}
+h2{color:#f5c542;font-size:36px;margin-bottom:30px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:700px;margin:auto}
+.rashi{background:#121c42;padding:22px;border-radius:18px;border:1px solid #2d3a6e;font-size:20px;font-weight:bold;cursor:pointer}
+.rashi:active{background:#f5c542;color:#000}
+p{color:#d0d6f0;font-size:18px;line-height:1.6;max-width:700px;margin:auto}
+.whatsapp{position:fixed;right:18px;bottom:25px;background:#25d366;color:#fff;padding:15px 25px;border-radius:35px;text-decoration:none;font-weight:bold;font-size:18px}
 </style>
 </head>
 <body>
+
 <header>
 <div class="logo">✨ Astro Acharya Akash</div>
-<button id="langBtn" onclick="toggleLang()">English</button>
+<button id="langBtn" onclick="toggleLang()">हिंदी</button>
 </header>
 
-<div class="hero">
-<div class="jai" data-hi="॥ जय श्री बालाजी ॥" data-en="॥ Jai Shri Balaji ॥">॥ जय श्री बालाजी ॥</div>
-<h1 data-hi="श्री बालाजी ज्योतिष कार्यालय" data-en="Shri Balaji Jyotish Karyalay">श्री बालाजी ज्योतिष कार्यालय</h1>
-<p data-hi="वैदिक ज्योतिष द्वारा सही मार्गदर्शन, कुंडली विश्लेषण, वास्तु और सरल उपाय। सेवा भाव से, बिना डराए स्पष्ट सलाह।" data-en="Right guidance through Vedic Astrology, Kundli analysis, Vastu and simple remedies. With seva bhav, clear advice without fear.">वैदिक ज्योतिष द्वारा सही मार्गदर्शन, कुंडली विश्लेषण, वास्तु और सरल उपाय। सेवा भाव से, बिना डराए स्पष्ट सलाह।</p>
-<div class="btns">
-<a class="btn call" href="tel:+918958892468" data-hi="📞 कॉल करें: 8958892468" data-en="📞 Call: 8958892468">📞 कॉल करें: 8958892468</a>
-<a class="btn wa" href="https://wa.me/918958892468" target="_blank">WhatsApp</a>
-</div>
-</div>
-
 <section>
-<h2 data-hi="हमारी सेवाएं" data-en="Our Services">हमारी सेवाएं</h2>
-<div class="grid">
-<div class="card"><h3 data-hi="कुंडली विश्लेषण" data-en="Kundli Analysis">कुंडली विश्लेषण</h3><p data-hi="जन्म कुंडली देखकर करियर, विवाह, धन और स्वास्थ्य पर स्पष्ट मार्गदर्शन।" data-en="Clear guidance on career, marriage, money and health from your birth chart.">जन्म कुंडली देखकर करियर, विवाह, धन और स्वास्थ्य पर स्पष्ट मार्गदर्शन।</p></div>
-<div class="card"><h3 data-hi="वास्तु सलाह" data-en="Vastu Advice">वास्तु सलाह</h3><p data-hi="घर और दुकान के लिए सरल वास्तु उपाय, बिना तोड़-फोड़ के।" data-en="Simple Vastu remedies for home and shop, without demolition.">घर और दुकान के लिए सरल वास्तु उपाय, बिना तोड़-फोड़ के।</p></div>
-<div class="card"><h3 data-hi="विवाह मिलान" data-en="Marriage Matching">विवाह मिलान</h3><p data-hi="गुण मिलान और मांगलिक दोष की सही जांच।" data-en="Proper Guna matching and Manglik dosha checking.">गुण मिलान और मांगलिक दोष की सही जांच।</p></div>
-<div class="card"><h3 data-hi="सरल उपाय" data-en="Simple Remedies">सरल उपाय</h3><p data-hi="डराए बिना, सेवा भाव से आसान और सात्विक उपाय।" data-en="Easy and satvik remedies, without fear, with seva bhav.">डराए बिना, सेवा भाव से आसान और सात्विक उपाय।</p></div>
-</div>
+<h2 id="rashiTitle">Know Rashi By Name</h2>
+<div class="grid" id="rashiGrid"></div>
 </section>
 
 <section>
-<h2 data-hi="नाम से राशि जानो" data-en="Know Rashi By Name">नाम से राशि जानो</h2>
-<div class="rashi">
-<div>♈ मेष</div><div>♉ वृषभ</div><div>♊ मिथुन</div><div>♋ कर्क</div><div>♌ सिंह</div><div>♍ कन्या</div>
-<div>♎ तुला</div><div>♏ वृश्चिक</div><div>♐ धनु</div><div>♑ मकर</div><div>♒ कुंभ</div><div>♓ मीन</div>
-</div>
+<h2 id="aboutTitle">About Us</h2>
+<p id="aboutText">Our aim is to give clear advice with seva bhav, without creating fear. Get daily guidance with patience and responsibility.</p>
 </section>
 
-<section>
-<h2 data-hi="हमारे बारे में" data-en="About Us">हमारे बारे में</h2>
-<p class="about" data-hi="सेवा भाव से, बिना डराए स्पष्ट सलाह देना ही हमारा उद्देश्य है। रोज़ नए जातकों को धैर्य और जिम्मेदारी से मार्गदर्शन दिया जाता है।" data-en="Our aim is to give clear advice with seva bhav, without creating fear. Guidance is given daily with patience and responsibility.">सेवा भाव से, बिना डराए स्पष्ट सलाह देना ही हमारा उद्देश्य है। रोज़ नए जातकों को धैर्य और जिम्मेदारी से मार्गदर्शन दिया जाता है।</p>
-<div class="btns" style="justify-content:center">
-<a class="btn call" href="tel:+918958892468" data-hi="📞 अभी कॉल करें" data-en="📞 Call Now">📞 अभी कॉल करें</a>
-<a class="btn wa" href="https://wa.me/918958892468" target="_blank">WhatsApp</a>
-</div>
-</section>
-
-<footer>
-<p data-hi="श्री बालाजी ज्योतिष कार्यालय | Astro Acharya Akash" data-en="Shri Balaji Jyotish Karyalay | Astro Acharya Akash">श्री बालाजी ज्योतिष कार्यालय | Astro Acharya Akash</p>
-<p>📞 8958892468</p>
-</footer>
-
-<a class="float" href="https://wa.me/918958892468" target="_blank">💬 WhatsApp</a>
+<a class="whatsapp" href="https://wa.me/918958892468" target="_blank">💬 WhatsApp</a>
 
 <script>
-let currentLang='hi';
-function toggleLang(){
-  currentLang = currentLang==='hi' ? 'en' : 'hi';
-  document.querySelectorAll('[data-hi]').forEach(el=>{
-    el.textContent = el.getAttribute('data-'+currentLang);
-  });
-  document.getElementById('langBtn').textContent = currentLang==='hi' ? 'English' : 'हिंदी';
-  document.documentElement.lang = currentLang;
+let lang = "en";
+
+const data = {
+en:{
+btn:"हिंदी",
+rashiTitle:"Know Rashi By Name",
+aboutTitle:"About Us",
+aboutText:"Our aim is to give clear advice with seva bhav, without creating fear. Get daily guidance with patience and responsibility.",
+rashi:["♈ Aries","♉ Taurus","♊ Gemini","♋ Cancer","♌ Leo","♍ Virgo","♎ Libra","♏ Scorpio","♐ Sagittarius","♑ Capricorn","♒ Aquarius","♓ Pisces"]
+},
+hi:{
+btn:"English",
+rashiTitle:"नाम से राशि जानो",
+aboutTitle:"हमारे बारे में",
+aboutText:"हमारा उद्देश्य सेवा भाव से स्पष्ट मार्गदर्शन देना है, डर पैदा करना नहीं। धैर्य और जिम्मेदारी के साथ रोज़ परामर्श पाएं।",
+rashi:["♈ मेष","♉ वृषभ","♊ मिथुन","♋ कर्क","♌ सिंह","♍ कन्या","♎ तुला","♏ वृश्चिक","♐ धनु","♑ मकर","♒ कुंभ","♓ मीन"]
 }
+};
+
+function render(){
+document.getElementById("langBtn").innerText = data[lang].btn;
+document.getElementById("rashiTitle").innerText = data[lang].rashiTitle;
+document.getElementById("aboutTitle").innerText = data[lang].aboutTitle;
+document.getElementById("aboutText").innerText = data[lang].aboutText;
+
+let html="";
+data[lang].rashi.forEach(r=>{
+html += `<div class="rashi">${r}</div>`;
+});
+document.getElementById("rashiGrid").innerHTML = html;
+}
+
+function toggleLang(){
+lang = lang === "en" ? "hi" : "en";
+render();
+}
+render();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){if(navigator.userActivation&&navigator.userActivation.isActive)parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script></body>
+</body>
 </html>
