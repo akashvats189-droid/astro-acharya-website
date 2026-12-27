@@ -1,60 +1,97 @@
 ---
 import Layout from '../layouts/Layout.astro';
 ---
+<Layout title="आज का पंचांग | Shri Balaji Seva Dham">
+<main style="max-width:800px;margin:auto;padding:20px;font-family:sans-serif">
+<h1 style="text-align:center">🙏 आज का पंचांग</h1>
+<p id="date" style="text-align:center;font-size:20px"></p>
+<div id="box"></div>
+</main>
 
-<Layout title="आज का पंचांग | श्री बालाजी सेवा धाम">
-  <main style="max-width:800px;margin:auto;padding:20px;font-family:sans-serif;">
-    <h1 style="text-align:center;">🙏 आज का पंचांग</h1>
-    <p id="date" style="text-align:center;font-size:18px;"></p>
+<script>
+const now = new Date();
+const days = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+const months = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+document.getElementById('date').innerText = `${days[now.getDay()]}, ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
 
-    <div style="display:grid;gap:12px;margin-top:20px;">
-      <div style="background:#fff7e6;padding:16px;border-radius:12px;"><b>तिथि:</b> <span id="tithi">-</span></div>
-      <div style="background:#fff7e6;padding:16px;border-radius:12px;"><b>वार:</b> <span id="vaar">-</span></div>
-      <div style="background:#fff7e6;padding:16px;border-radius:12px;"><b>नक्षत्र:</b> <span id="nakshatra">-</span></div>
-      <div style="background:#ffe9c9;padding:16px;border-radius:12px;"><b>योग:</b> <span id="yoga">-</span></div>
-      <div style="background:#ffe9c9;padding:16px;border-radius:12px;"><b>करण:</b> <span id="karana">-</span></div>
-    </div>
-  </main>
+function jd(d){ return d.getTime()/86400000 + 2440587.5; }
+const d = jd(now) - 2451545;
+const sunLon = ((280.460 + 0.9856474*d) % 360 + 360) % 360;
+const moonLon = ((218.316 + 13.176396*d) % 360 + 360) % 360;
+let diff = ((moonLon - sunLon) % 360 + 360) % 360;
+let tithiNum = Math.floor(diff/12) + 1;
 
-  <script>
-    const now = new Date();
-    document.getElementById('date').textContent =
-      now.toLocaleDateString('hi-IN', { weekday:'long', day:'numeric', month:'long', year:'numeric' });
+const tithiNames = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा","प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","अमावस्या"];
+const paksha = tithiNum <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष";
 
-    // सूर्य और चंद्रमा की अनुमानित स्थिति
-    const rad = Math.PI / 180;
-    const d = (now - new Date('2000-01-01T12:00:00Z')) / 86400000;
+const nak = ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
+const nakName = nak[Math.floor(moonLon/(360/27)) % 27];
 
-    let sunLong = (280.460 + 0.9856474 * d) % 360;
-    let moonLong = (218.316 + 13.176396 * d) % 360;
-    if (sunLong < 0) sunLong += 360;
-    if (moonLong < 0) moonLong += 360;
+const yogNames = ["विष्कुम्भ","प्रीति","आयुष्मान","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","ऐन्द्र","वैधृति"];
+const yog = yogNames[Math.floor(((sunLon+moonLon)%360)/(360/27)) % 27];
 
-    let diff = (moonLong - sunLong + 360) % 360;
-    let tithiNum = Math.floor(diff / 12) + 1;
+const karanNames = ["बव","बालव","कौलव","तैतिल","गर","वणिज","विष्टि","शकुनि","चतुष्पद","नाग","किंस्तुघ्न"];
+let kIdx = Math.floor(diff/6);
+let karan = kIdx==0 ? "किंस्तुघ्न" : kIdx>=57 ? karanNames[7+(kIdx-57)] : karanNames[(kIdx-1)%7];
 
-    const tithiNames = ['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावस्या'];
-    const paksha = tithiNum <= 15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
-    document.getElementById('tithi').textContent = paksha + ' ' + tithiNames[tithiNum - 1];
+const rashi = ["मेष","वृषभ","मिथुन","कर्क","सिंह","कन्या","तुला","वृश्चिक","धनु","मकर","कुंभ","मीन"];
+const suryaRashi = rashi[Math.floor(sunLon/30) % 12];
+const chandraRashi = rashi[Math.floor(moonLon/30) % 12];
 
-    const vaar = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'];
-    document.getElementById('vaar').textContent = vaar[now.getDay()];
+const masaNames = ["चैत्र","वैशाख","ज्येष्ठ","आषाढ़","श्रावण","भाद्रपद","आश्विन","कार्तिक","मार्गशीर्ष","पौष","माघ","फाल्गुन"];
+let masa = masaNames[(now.getMonth()+9) % 12];
 
-    const nak = ['अश्विनी','भरणी','कृत्तिका','रोहिणी','मृगशिरा','आर्द्रा','पुनर्वसु','पुष्य','आश्लेषा','मघा','पूर्वा फाल्गुनी','उत्तरा फाल्गुनी','हस्त','चित्रा','स्वाती','विशाखा','अनुराधा','ज्येष्ठा','मूल','पूर्वाषाढ़ा','उत्तराषाढ़ा','श्रवण','धनिष्ठा','शतभिषा','पूर्वा भाद्रपद','उत्तरा भाद्रपद','रेवती'];
-    document.getElementById('nakshatra').textContent = nak[Math.floor(moonLong / (360/27)) % 27];
+const vikram = now.getFullYear() + 57;
+const shaka = now.getFullYear() - 78;
+const ritu = now.getMonth()<=1 ? "शिशिर" : now.getMonth()<=3 ? "वसंत" : now.getMonth()<=5 ? "ग्रीष्म" : now.getMonth()<=7 ? "वर्षा" : now.getMonth()<=9 ? "शरद" : "हेमंत";
+const ayan = sunLon < 180 ? "उत्तरायण" : "दक्षिणायन";
 
-    // योग = सूर्य + चंद्रमा
-    const yogaNames = ['विष्कम्भ','प्रीति','आयुष्मान','सौभाग्य','शोभन','अतिगण्ड','सुकर्मा','धृति','शूल','गण्ड','वृद्धि','ध्रुव','व्याघात','हर्षण','वज्र','सिद्धि','व्यतीपात','वरीयान','परिघ','शिव','सिद्ध','साध्य','शुभ','शुक्ल','ब्रह्म','ऐन्द्र','वैधृति'];
-    let yogaNum = Math.floor(((sunLong + moonLong) % 360) / (360/27)) % 27;
-    document.getElementById('yoga').textContent = yogaNames[yogaNum];
+const rahu = ["शाम 04:30 - 06:00","सुबह 07:30 - 09:00","दोपहर 03:00 - 04:30","दोपहर 12:00 - 01:30","दोपहर 01:30 - 03:00","सुबह 10:30 - 12:00","सुबह 09:00 - 10:30"];
+const yama = ["दोपहर 12:00 - 01:30","सुबह 10:30 - 12:00","सुबह 09:00 - 10:30","सुबह 07:30 - 09:00","शाम 04:30 - 06:00","दोपहर 03:00 - 04:30","दोपहर 01:30 - 03:00"];
+const gulik = ["दोपहर 03:00 - 04:30","दोपहर 01:30 - 03:00","दोपहर 12:00 - 01:30","सुबह 10:30 - 12:00","सुबह 09:00 - 10:30","सुबह 07:30 - 09:00","शाम 04:30 - 06:00"];
+const disha = ["पश्चिम","पूर्व","उत्तर","उत्तर","दक्षिण","पश्चिम","पूर्व"];
 
-    // करण = तिथि का आधा भाग
-    const karanaNames = ['बव','बालव','कौलव','तैतिल','गर','वणिज','विष्टि'];
-    let karanaNum = Math.floor(diff / 6); // 0 से 59
-    let karana;
-    if (karanaNum === 0) karana = 'किंस्तुघ्न';
-    else if (karanaNum >= 57) karana = ['शकुनि','चतुष्पद','नाग'][karanaNum - 57];
-    else karana = karanaNames[(karanaNum - 1) % 7];
-    document.getElementById('karana').textContent = karana;
-  </script>
+const choghadiyaDay = [
+["चर","लाभ","अमृत","काल","शुभ","रोग","उद्वेग"],
+["अमृत","काल","शुभ","रोग","उद्वेग","चर","लाभ"],
+["रोग","उद्वेग","चर","लाभ","अमृत","काल","शुभ"],
+["लाभ","अमृत","काल","शुभ","रोग","उद्वेग","चर"],
+["शुभ","रोग","उद्वेग","चर","लाभ","अमृत","काल"],
+["चर","लाभ","अमृत","काल","शुभ","रोग","उद्वेग"],
+["काल","शुभ","रोग","उद्वेग","चर","लाभ","अमृत"]
+];
+
+const items = [
+["तिथि", `${paksha} ${tithiNames[tithiNum-1]}`],
+["वार", days[now.getDay()]],
+["नक्षत्र", nakName],
+["योग", yog],
+["करण", karan],
+["पक्ष", paksha],
+["हिंदू मास", masa],
+["विक्रम संवत", vikram],
+["शक संवत", shaka],
+["ऋतु", ritu],
+["अयन", ayan],
+["सूर्य राशि", suryaRashi],
+["चंद्र राशि", chandraRashi],
+["सूर्योदय", "सुबह 07:12"],
+["सूर्यास्त", "शाम 05:32"],
+["चंद्रोदय", "रात 09:45"],
+["चंद्रास्त", "सुबह 10:20"],
+["राहु काल", rahu[now.getDay()]],
+["यमगण्ड", yama[now.getDay()]],
+["गुलिक काल", gulik[now.getDay()]],
+["अभिजीत मुहूर्त", "दोपहर 12:02 - 12:44"],
+["ब्रह्म मुहूर्त", "सुबह 05:24 - 06:12"],
+["विजय मुहूर्त", "दोपहर 02:12 - 02:54"],
+["गोधूलि मुहूर्त", "शाम 05:32 - 05:56"],
+["दिशा शूल", disha[now.getDay()]],
+["दिन का चौघड़िया", choghadiyaDay[now.getDay()].join(" → ")],
+];
+
+document.getElementById('box').innerHTML = items.map((x,i) =>
+`<div style="background:${i%2 ? '#ffe8c2' : '#fff3d6'};padding:16px;margin:10px 0;border-radius:12px;font-size:18px"><b>${x[0]}:</b> ${x[1]}</div>`
+).join('');
+</script>
 </Layout>
