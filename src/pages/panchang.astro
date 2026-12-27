@@ -1,116 +1,67 @@
 ---
-const today = new Date();
-const dateStr = today.toLocaleDateString('hi-IN', { day: 'numeric', month: 'long', year: 'numeric' });
-const vaar = ['रविवार','सोमवार','मंगलवार','बुधवार','गुरुवार','शुक्रवार','शनिवार'][today.getDay()];
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="hi">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>आज का पंचांग | श्री बालाजी सेवा धाम</title>
-  <style>
-    body{margin:0;font-family:system-ui,sans-serif;background:#fff8ec;color:#3b2314}
-    .wrap{max-width:720px;margin:auto;padding:20px}
-    a{color:#b45309;font-weight:700;text-decoration:none}
-    .card{background:#fff;border:1px solid #f3d9a4;border-radius:24px;padding:28px;margin-top:16px;box-shadow:0 10px 30px rgba(0,0,0,.06)}
-    h1{color:#b45309;margin:0 0 8px;font-size:38px}
-    .date{font-size:18px;margin-bottom:20px}
-    .row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid #f5e6c8;font-size:18px}
-    .row b{text-align:right}
-    .good{color:#15803d}
-    .bad{color:#b91c1c}
-    .btn{display:block;text-align:center;background:#b45309;color:#fff;padding:16px;border-radius:14px;margin-top:24px;font-size:18px}
-    .note{font-size:14px;opacity:.75;margin-top:14px;line-height:1.6}
-  </style>
-</head>
-<body>
-  <div class="wrap">
-    <a href="/">← होम</a>
-    <div class="card">
-      <h1>आज का पंचांग</h1>
-      <div class="date">{dateStr} | मेरठ, उत्तर प्रदेश</div>
+<Layout title="आज का पंचांग | श्री बालाजी सेवा धाम">
+  <main style="max-width:800px;margin:0 auto;padding:20px;">
+    <a href="/" style="color:#b45309;font-weight:bold;">← होम</a>
 
-      <div class="row"><span>वार</span><b>{vaar}</b></div>
-      <div class="row"><span>तिथि (अनुमानित)</span><b id="tithi">-</b></div>
-      <div class="row"><span>पक्ष</span><b id="paksh">-</b></div>
-      <div class="row"><span>सूर्योदय</span><b id="sunrise">-</b></div>
-      <div class="row"><span>सूर्यास्त</span><b id="sunset">-</b></div>
-      <div class="row"><span>राहुकाल</span><b class="bad" id="rahu">-</b></div>
-      <div class="row"><span>अभिजीत मुहूर्त</span><b class="good" id="abhijit">-</b></div>
-      <div class="row"><span>यमगण्ड</span><b class="bad" id="yam">-</b></div>
-      <div class="row"><span>गुलिक काल</span><b id="gulik">-</b></div>
+    <div style="background:#fff;border:1px solid #fde68a;border-radius:20px;padding:28px;margin-top:20px;box-shadow:0 10px 30px rgba(0,0,0,.06);">
+      <h1 style="color:#b45309;margin:0 0 10px;">आज का पंचांग</h1>
+      <p id="date" style="font-size:18px;"></p>
 
-      <a class="btn" href="tel:8958892468">सटीक पंचांग के लिए कॉल करें: 8958892468</a>
-      <a class="btn" style="background:#15803d" href="https://wa.me/918958892468">WhatsApp पर कुंडली भेजें</a>
+      <div id="list"></div>
 
-      <p class="note">नोट: यह पंचांग मेरठ के सूर्योदय के अनुसार अनुमानित है। विवाह, गृह प्रवेश, नामकरण जैसे शुभ कार्य के लिए सटीक मुहूर्त कॉल करके ही तय करें।</p>
+      <p style="margin-top:20px;font-size:17px;">
+        सटीक पंचांग और कुंडली के लिए संपर्क करें:
+        <a href="tel:8958892468" style="color:#b45309;font-weight:bold;">8958892468</a>
+      </p>
+      <a href="https://wa.me/918958892468" style="display:inline-block;background:#16a34a;color:#fff;padding:12px 20px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px;">WhatsApp पर संपर्क करें</a>
     </div>
-  </div>
+  </main>
 
-<script>
-  // Meerut lat/lon
-  const lat = 28.98, lon = 77.70;
-  const now = new Date();
+  <script>
+    const now = new Date();
+    const months = ["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
+    const days = ["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
+    document.getElementById('date').textContent = `${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
 
-  function sunTime(isSunrise){
-    const rad = Math.PI/180;
-    const day = Math.floor((now - new Date(now.getFullYear(),0,0))/86400000);
-    const lngHour = lon/15;
-    const t = day + ((isSunrise?6:18)-lngHour)/24;
-    const M = (0.9856*t)-3.289;
-    let L = M + 1.916*Math.sin(M*rad) + 0.020*Math.sin(2*M*rad) + 282.634;
-    L = (L+360)%360;
-    let RA = Math.atan(0.91764*Math.tan(L*rad))/rad;
-    RA = (RA+360)%360;
-    RA += (Math.floor(L/90)*90 - Math.floor(RA/90)*90);
-    RA /= 15;
-    const sinDec = 0.39782*Math.sin(L*rad);
-    const cosDec = Math.cos(Math.asin(sinDec));
-    const cosH = (Math.cos(90.833*rad) - sinDec*Math.sin(lat*rad))/(cosDec*Math.cos(lat*rad));
-    let H = isSunrise ? 360 - Math.acos(cosH)/rad : Math.acos(cosH)/rad;
-    H /= 15;
-    const T = H + RA - 0.06571*t - 6.622;
-    let UT = T - lngHour;
-    let local = UT + 5.5;
-    local = (local+24)%24;
-    const d = new Date(now); d.setHours(Math.floor(local), Math.floor((local%1)*60),0,0);
-    return d;
-  }
+    // अनुमानित गणना
+    const synodic = 29.53058867;
+    const knownNewMoon = new Date(Date.UTC(2000,0,6,18,14));
+    const age = ((now - knownNewMoon) / 86400000) % synodic;
+    const tithiNum = Math.floor(age / (synodic/30)) + 1;
 
-  const fmt = d => d.toLocaleTimeString('hi-IN',{hour:'numeric',minute:'2-digit'});
-  const sunrise = sunTime(true), sunset = sunTime(false);
-  document.getElementById('sunrise').textContent = fmt(sunrise);
-  document.getElementById('sunset').textContent = fmt(sunset);
+    const tithiNames = ["प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","पूर्णिमा","प्रतिपदा","द्वितीया","तृतीया","चतुर्थी","पंचमी","षष्ठी","सप्तमी","अष्टमी","नवमी","दशमी","एकादशी","द्वादशी","त्रयोदशी","चतुर्दशी","अमावस्या"];
+    const paksha = tithiNum <= 15 ? "शुक्ल पक्ष" : "कृष्ण पक्ष";
 
-  const part = (sunset - sunrise)/8;
-  const seg = (n) => {
-    const s = new Date(sunrise.getTime() + part*(n-1));
-    const e = new Date(s.getTime() + part);
-    return fmt(s) + ' - ' + fmt(e);
-  };
+    const nakshatra = ["अश्विनी","भरणी","कृत्तिका","रोहिणी","मृगशिरा","आर्द्रा","पुनर्वसु","पुष्य","आश्लेषा","मघा","पूर्वा फाल्गुनी","उत्तरा फाल्गुनी","हस्त","चित्रा","स्वाती","विशाखा","अनुराधा","ज्येष्ठा","मूल","पूर्वाषाढ़ा","उत्तराषाढ़ा","श्रवण","धनिष्ठा","शतभिषा","पूर्वा भाद्रपद","उत्तरा भाद्रपद","रेवती"];
+    const yoga = ["विष्कुम्भ","प्रीति","आयुष्मान","सौभाग्य","शोभन","अतिगण्ड","सुकर्मा","धृति","शूल","गण्ड","वृद्धि","ध्रुव","व्याघात","हर्षण","वज्र","सिद्धि","व्यतीपात","वरीयान","परिघ","शिव","सिद्ध","साध्य","शुभ","शुक्ल","ब्रह्म","ऐन्द्र","वैधृति"];
+    const karan = ["बव","बालव","कौलव","तैतिल","गर","वणिज","विष्टि"];
 
-  // 0=Sunday
-  const rahuSeg = [8,2,7,5,6,4,3][now.getDay()];
-  const yamSeg  = [5,4,3,2,1,7,6][now.getDay()];
-  const gulikSeg= [7,6,5,4,3,2,1][now.getDay()];
+    const moonLon = (218.316 + 13.176396 * ((now - knownNewMoon)/86400000)) % 360;
+    const nak = nakshatra[Math.floor(moonLon / (360/27)) % 27];
+    const yog = yoga[Math.floor(moonLon / (360/27)) % 27];
+    const kar = karan[(tithiNum-1) % 7];
 
-  document.getElementById('rahu').textContent = seg(rahuSeg);
-  document.getElementById('yam').textContent = seg(yamSeg);
-  document.getElementById('gulik').textContent = seg(gulikSeg);
+    const rahu = ["शाम 04:30 - 06:00","सुबह 07:30 - 09:00","दोपहर 03:00 - 04:30","दोपहर 12:00 - 01:30","दोपहर 01:30 - 03:00","सुबह 10:30 - 12:00","सुबह 09:00 - 10:30"][now.getDay()];
 
-  const mid = new Date((sunrise.getTime()+sunset.getTime())/2);
-  const abhiStart = new Date(mid.getTime()-24*60000);
-  const abhiEnd = new Date(mid.getTime()+24*60000);
-  document.getElementById('abhijit').textContent = fmt(abhiStart)+' - '+fmt(abhiEnd);
+    const rows = [
+      ["वार", days[now.getDay()]],
+      ["तिथि (अनुमानित)", tithiNames[tithiNum-1]],
+      ["पक्ष", paksha],
+      ["नक्षत्र (अनुमानित)", nak],
+      ["योग (अनुमानित)", yog],
+      ["करण (अनुमानित)", kar],
+      ["सूर्योदय", "सुबह 07:10 approx"],
+      ["सूर्यास्त", "शाम 05:35 approx"],
+      ["राहु काल", rahu],
+      ["शुभ मुहूर्त", "अभिजीत: दोपहर 12:00 - 12:45"]
+    ];
 
-  // Approx tithi from known new moon 2026-12-09
-  const known = new Date('2026-12-09T00:00:00+05:30');
-  const age = ((now-known)/86400000)%29.53058867;
-  const tithiNum = Math.floor(age/0.98435)+1;
-  const names=['प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','पूर्णिमा','प्रतिपदा','द्वितीया','तृतीया','चतुर्थी','पंचमी','षष्ठी','सप्तमी','अष्टमी','नवमी','दशमी','एकादशी','द्वादशी','त्रयोदशी','चतुर्दशी','अमावस्या'];
-  document.getElementById('tithi').textContent = names[tithiNum-1];
-  document.getElementById('paksh').textContent = tithiNum<=15 ? 'शुक्ल पक्ष' : 'कृष्ण पक्ष';
-</script>
-</body>
-</html>
+    document.getElementById('list').innerHTML = rows.map(r => `
+      <div style="display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #fef3c7;font-size:17px;">
+        <span>${r[0]}</span><b>${r[1]}</b>
+      </div>`).join('');
+  </script>
+</Layout>
