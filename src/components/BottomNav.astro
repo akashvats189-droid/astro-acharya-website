@@ -1,28 +1,13 @@
 ---
-const current = Astro.url.pathname;
+const phone = "8958892468";
 ---
 
 <nav class="bottom-nav">
-  <a href="/" class={current === "/" ? "active" : ""}>
-    <span>🏠</span>
-    <small>होम</small>
-  </a>
-  <a href="/sevayen" class={current.startsWith("/sevayen") ? "active" : ""}>
-    <span>🪔</span>
-    <small>सेवाएं</small>
-  </a>
-  <a href="/parichay" class={current.startsWith("/parichay") ? "active" : ""}>
-    <span>🙏</span>
-    <small>परिचय</small>
-  </a>
-  <a href="/dakshina" class={current.startsWith("/dakshina") ? "active" : ""}>
-    <span>💰</span>
-    <small>दक्षिणा</small>
-  </a>
-  <a href="/sampark" class={current.startsWith("/sampark") ? "active" : ""}>
-    <span>📞</span>
-    <small>सम्पर्क</small>
-  </a>
+  <a href="/">🏠<span>होम</span></a>
+  <a href="/seva">🙏<span>सेवा</span></a>
+  <a href={`tel:${phone}`}>📞<span>कॉल</span></a>
+  <a href={`https://wa.me/91${phone}`} target="_blank">💬<span>WhatsApp</span></a>
+  <a href="/sampark">📍<span>संपर्क</span></a>
 </nav>
 
 <style>
@@ -33,25 +18,24 @@ const current = Astro.url.pathname;
     bottom: 0;
     z-index: 999;
     display: flex;
-    background: #fff7e6;
-    border-top: 2px solid #d97706;
-    padding: 6px 0 calc(6px + env(safe-area-inset-bottom));
+    justify-content: space-around;
+    background: #fff;
+    border-top: 1px solid #eee;
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
   }
   .bottom-nav a {
-    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 2px;
     text-decoration: none;
-    color: #444;
+    color: #222;
     font-size: 20px;
   }
-  .bottom-nav small {
-    font-size: 12px;
-    font-weight: 600;
+  .bottom-nav span {
+    font-size: 11px;
   }
-  .bottom-nav a.active {
-    color: #b45309;
+  @media (min-width: 768px) {
+    .bottom-nav { display: none; }
   }
 </style>
