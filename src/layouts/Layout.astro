@@ -1,5 +1,6 @@
 ---
-const { title = "श्री बालाजी ज्योतिष कार्यालय" } = Astro.props;
+const phone = "8958892468";
+const { title = "श्री बालाजी सेवा धाम" } = Astro.props;
 ---
 <!DOCTYPE html>
 <html lang="hi">
@@ -8,28 +9,32 @@ const { title = "श्री बालाजी ज्योतिष कार
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>{title}</title>
   <style>
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family: sans-serif; background:#fff8ec; color:#222; }
+    * { margin:0; padding:0; box-sizing:border-box; font-family: Arial, sans-serif; }
+    body { background:#fff8ec; color:#222; }
     header { background:#7a1f1f; color:white; padding:15px; text-align:center; }
-    header h1 { font-size:22px; }
-    nav { background:#a52a2a; display:flex; justify-content:center; flex-wrap:wrap; }
-    nav a { color:white; text-decoration:none; padding:12px 15px; font-weight:bold; }
+    header h1 { font-size:24px; }
+    nav { background:#a52a2a; display:flex; justify-content:center; gap:15px; flex-wrap:wrap; padding:10px; }
+    nav a { color:white; text-decoration:none; font-weight:bold; }
     main { max-width:900px; margin:auto; padding:20px; }
-    footer { background:#7a1f1f; color:white; text-align:center; padding:20px; margin-top:30px; }
-    footer a { color:#ffd700; text-decoration:none; }
+    section { background:white; padding:20px; margin-bottom:20px; border-radius:10px; }
+    h2 { color:#7a1f1f; margin-bottom:10px; }
+    .btn { display:inline-block; background:#25D366; color:white; padding:12px 20px; border-radius:8px; text-decoration:none; font-weight:bold; margin:5px; }
+    .call { background:#7a1f1f; }
+    footer { background:#222; color:white; text-align:center; padding:15px; }
   </style>
 </head>
 <body>
   <header>
-    <h1>श्री बालाजी ज्योतिष कार्यालय</h1>
+    <h1>श्री बालाजी सेवा धाम</h1>
+    <p>श्री बालाजी ज्योतिष कार्यालय</p>
   </header>
 
   <nav>
-    <a href="/">होम</a>
-    <a href="/services">सेवाएं</a>
-    <a href="/about">परिचय</a>
-    <a href="/dakshina">दक्षिणा</a>
-    <a href="/contact">सम्पर्क</a>
+    <a href="#home">होम</a>
+    <a href="#seva">सेवाएं</a>
+    <a href="#parichay">परिचय</a>
+    <a href="#dakshina">दक्षिणा</a>
+    <a href="#sampark">सम्पर्क</a>
   </nav>
 
   <main>
@@ -37,8 +42,48 @@ const { title = "श्री बालाजी ज्योतिष कार
   </main>
 
   <footer>
-    <p>सम्पर्क: <a href="tel:8958892468">8958892468</a></p>
-    <p><a href="https://wa.me/918958892468">WhatsApp करें</a></p>
+    <p>सम्पर्क: {phone}</p>
   </footer>
 </body>
 </html>
+---
+import Layout from "../layouts/Layout.astro";
+const phone = "8958892468";
+---
+<Layout title="श्री बालाजी सेवा धाम">
+
+  <section id="home">
+    <h2>होम</h2>
+    <p>श्री बालाजी सेवा धाम में आपका स्वागत है। यहाँ ज्योतिष सम्बन्धी मार्गदर्शन सेवा भाव से दिया जाता है।</p>
+    <br>
+    <a class="btn call" href={`tel:${phone}`}>कॉल करें</a>
+    <a class="btn" href={`https://wa.me/91${phone}`}>WhatsApp करें</a>
+  </section>
+
+  <section id="seva">
+    <h2>सेवाएं</h2>
+    <p>• कुण्डली विश्लेषण</p>
+    <p>• विवाह सम्बन्धी मार्गदर्शन</p>
+    <p>• व्यापार और नौकरी सम्बन्धी मार्गदर्शन</p>
+    <p>• ग्रह शान्ति उपाय</p>
+  </section>
+
+  <section id="parichay">
+    <h2>परिचय</h2>
+    <p>हमारा उद्देश्य डराना नहीं, सही और स्पष्ट मार्गदर्शन देना है। सेवा भाव से प्रतिदिन परामर्श उपलब्ध है।</p>
+  </section>
+
+  <section id="dakshina">
+    <h2>दक्षिणा</h2>
+    <p>दक्षिणा के लिए कृपया सम्पर्क करें।</p>
+  </section>
+
+  <section id="sampark">
+    <h2>सम्पर्क</h2>
+    <p>मोबाइल: {phone}</p>
+    <br>
+    <a class="btn call" href={`tel:${phone}`}>कॉल करें</a>
+    <a class="btn" href={`https://wa.me/91${phone}`}>WhatsApp करें</a>
+  </section>
+
+</Layout>
