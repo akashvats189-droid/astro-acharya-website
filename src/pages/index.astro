@@ -178,3 +178,10 @@ resize();addEventListener('resize',resize);
 (function draw(){x.clearRect(0,0,W,H);x.fillStyle='#fde68a';S.forEach(p=>{x.globalAlpha=.35+Math.random()*.65;x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fill();p.y+=p.s;if(p.y>H)p.y=0;});requestAnimationFrame(draw);})();
 </script>
 </body></html>
+<nav style="position:fixed;left:10px;right:10px;bottom:10px;z-index:99;display:flex;justify-content:space-around;background:#120826ee;backdrop-filter:blur(12px);border:1px solid #f5c54266;border-radius:20px;padding:10px 4px;box-shadow:0 15px 40px #000b">
+<a href="/" style="text-align:center;color:#f5c542;font-size:12px;font-weight:700">🏠<br>होम</a>
+<a href="/services" style="text-align:center;color:#fff;font-size:12px;font-weight:700">🔮<br>सेवाएँ</a>
+<a href="/about" style="text-align:center;color:#fff;font-size:12px;font-weight:700">🙏<br>परिचय</a>
+<a href="/pay" style="text-align:center;color:#fff;font-size:12px;font-weight:700">💳<br>दक्षिणा</a>
+<a href="/contact" style="text-align:center;color:#fff;font-size:12px;font-weight:700">📞<br>संपर्क</a>
+</nav>
