@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,64 +7,85 @@
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#050b24;color:#fff}
-header{display:flex;justify-content:space-between;align-items:center;padding:16px;background:#081233;position:sticky;top:0}
-.logo{color:#f5c542;font-size:22px;font-weight:bold}
-#langBtn{background:#f5c542;border:0;padding:10px 22px;border-radius:30px;font-weight:bold;font-size:16px;cursor:pointer}
-section{padding:30px 16px;text-align:center}
-h2{color:#f5c542;font-size:34px;margin-bottom:24px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:700px;margin:auto}
-.rashi{background:#101c4a;padding:22px 10px;border-radius:18px;font-size:19px;font-weight:bold;border:1px solid #26357a}
-.about{max-width:700px;margin:auto;line-height:1.7;color:#ddd}
-.wa{position:fixed;right:16px;bottom:20px;background:#25d366;color:#fff;text-decoration:none;padding:14px 22px;border-radius:30px;font-weight:bold}
+header{display:flex;justify-content:space-between;align-items:center;padding:15px;background:#081233;position:sticky;top:0;z-index:10}
+.logo{color:#f5c542;font-size:20px;font-weight:bold}
+#langBtn{background:#f5c542;border:0;padding:10px 20px;border-radius:30px;font-weight:bold;cursor:pointer}
+section{padding:35px 16px;text-align:center}
+h1{color:#f5c542;font-size:36px;margin:15px 0}
+h2{color:#f5c542;font-size:32px;margin-bottom:22px}
+p{color:#ddd;line-height:1.7;max-width:700px;margin:auto}
+.btn{display:inline-block;background:#f5c542;color:#000;padding:14px 28px;border-radius:30px;text-decoration:none;font-weight:bold;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:750px;margin:auto}
+.card{background:#101c4a;padding:24px 12px;border-radius:18px;font-size:18px;font-weight:bold;border:1px solid #26357a}
+.card small{display:block;font-size:14px;color:#ccc;margin-top:8px;font-weight:normal;line-height:1.5}
+.wa{position:fixed;right:15px;bottom:18px;background:#25d366;color:#fff;text-decoration:none;padding:14px 22px;border-radius:30px;font-weight:bold;z-index:10}
+footer{background:#081233;padding:25px;text-align:center;color:#aaa}
 </style>
 </head>
 <body>
 
 <header>
 <div class="logo">✨ Astro Acharya Akash</div>
-<button id="langBtn" onclick="toggleLang()">हिंदी</button>
+<button id="langBtn" onclick="toggleLang()">English</button>
 </header>
 
 <section>
-<h2 data-en="Know Rashi By Name" data-hi="नाम से राशि जानो">Know Rashi By Name</h2>
+<h1 data-hi="श्री बालाजी ज्योतिष कार्यालय" data-en="Shri Balaji Jyotish Karyalaya">श्री बालाजी ज्योतिष कार्यालय</h1>
+<p data-hi="सेवा भाव से सच्चा मार्गदर्शन, बिना डर पैदा किए स्पष्ट सलाह।" data-en="True guidance with seva, clear advice without creating fear.">सेवा भाव से सच्चा मार्गदर्शन, बिना डर पैदा किए स्पष्ट सलाह।</p>
+<a class="btn" href="https://wa.me/918958892468" target="_blank" data-hi="व्हाट्सएप पर बात करें" data-en="Chat on WhatsApp">व्हाट्सएप पर बात करें</a>
+</section>
 
+<section>
+<h2 data-hi="हमारी सेवाएँ" data-en="Our Services">हमारी सेवाएँ</h2>
 <div class="grid">
-<div class="rashi" data-en="♈ Aries" data-hi="♈ मेष">♈ Aries</div>
-<div class="rashi" data-en="♉ Taurus" data-hi="♉ वृषभ">♉ Taurus</div>
-<div class="rashi" data-en="♊ Gemini" data-hi="♊ मिथुन">♊ Gemini</div>
-<div class="rashi" data-en="♋ Cancer" data-hi="♋ कर्क">♋ Cancer</div>
-<div class="rashi" data-en="♌ Leo" data-hi="♌ सिंह">♌ Leo</div>
-<div class="rashi" data-en="♍ Virgo" data-hi="♍ कन्या">♍ Virgo</div>
-<div class="rashi" data-en="♎ Libra" data-hi="♎ तुला">♎ Libra</div>
-<div class="rashi" data-en="♏ Scorpio" data-hi="♏ वृश्चिक">♏ Scorpio</div>
-<div class="rashi" data-en="♐ Sagittarius" data-hi="♐ धनु">♐ Sagittarius</div>
-<div class="rashi" data-en="♑ Capricorn" data-hi="♑ मकर">♑ Capricorn</div>
-<div class="rashi" data-en="♒ Aquarius" data-hi="♒ कुंभ">♒ Aquarius</div>
-<div class="rashi" data-en="♓ Pisces" data-hi="♓ मीन">♓ Pisces</div>
+<div class="card"><span data-hi="🔮 कुंडली विश्लेषण" data-en="🔮 Kundli Analysis">🔮 कुंडली विश्लेषण</span><small data-hi="जन्म कुंडली की पूरी जानकारी" data-en="Complete birth chart reading">जन्म कुंडली की पूरी जानकारी</small></div>
+<div class="card"><span data-hi="💍 विवाह मिलान" data-en="💍 Marriage Matching">💍 विवाह मिलान</span><small data-hi="गुण मिलान और दोष विचार" data-en="Gun Milan and dosha check">गुण मिलान और दोष विचार</small></div>
+<div class="card"><span data-hi="💼 करियर मार्गदर्शन" data-en="💼 Career Guidance">💼 करियर मार्गदर्शन</span><small data-hi="नौकरी और व्यवसाय सलाह" data-en="Job and business advice">नौकरी और व्यवसाय सलाह</small></div>
+<div class="card"><span data-hi="🪔 उपाय और पूजा" data-en="🪔 Remedies & Puja">🪔 उपाय और पूजा</span><small data-hi="सरल और सच्चे उपाय" data-en="Simple and true remedies">सरल और सच्चे उपाय</small></div>
 </div>
 </section>
 
 <section>
-<h2 data-en="About Us" data-hi="हमारे बारे में">About Us</h2>
-<p class="about" data-en="We provide true astrology guidance with seva and clear advice, without creating fear." data-hi="हम सेवा भाव से सच्चा ज्योतिष मार्गदर्शन देते हैं, बिना डर पैदा किए स्पष्ट सलाह देते हैं।">We provide true astrology guidance with seva and clear advice, without creating fear.</p>
+<h2 data-hi="नाम से राशि जानो" data-en="Know Rashi By Name">नाम से राशि जानो</h2>
+<div class="grid">
+<div class="card" data-hi="♈ मेष" data-en="♈ Aries">♈ मेष</div>
+<div class="card" data-hi="♉ वृषभ" data-en="♉ Taurus">♉ वृषभ</div>
+<div class="card" data-hi="♊ मिथुन" data-en="♊ Gemini">♊ मिथुन</div>
+<div class="card" data-hi="♋ कर्क" data-en="♋ Cancer">♋ कर्क</div>
+<div class="card" data-hi="♌ सिंह" data-en="♌ Leo">♌ सिंह</div>
+<div class="card" data-hi="♍ कन्या" data-en="♍ Virgo">♍ कन्या</div>
+<div class="card" data-hi="♎ तुला" data-en="♎ Libra">♎ तुला</div>
+<div class="card" data-hi="♏ वृश्चिक" data-en="♏ Scorpio">♏ वृश्चिक</div>
+<div class="card" data-hi="♐ धनु" data-en="♐ Sagittarius">♐ धनु</div>
+<div class="card" data-hi="♑ मकर" data-en="♑ Capricorn">♑ मकर</div>
+<div class="card" data-hi="♒ कुंभ" data-en="♒ Aquarius">♒ कुंभ</div>
+<div class="card" data-hi="♓ मीन" data-en="♓ Pisces">♓ मीन</div>
+</div>
 </section>
 
+<section>
+<h2 data-hi="हमारे बारे में" data-en="About Us">हमारे बारे में</h2>
+<p data-hi="आचार्य आकाश शर्मा जी सेवा भाव से ज्योतिष मार्गदर्शन देते हैं। यहाँ डर नहीं, सही रास्ता बताया जाता है।" data-en="Acharya Akash Sharma provides astrology guidance with seva. Here you get the right path, not fear.">आचार्य आकाश शर्मा जी सेवा भाव से ज्योतिष मार्गदर्शन देते हैं। यहाँ डर नहीं, सही रास्ता बताया जाता है।</p>
+</section>
+
+<section>
+<h2 data-hi="संपर्क करें" data-en="Contact Us">संपर्क करें</h2>
+<p>📞 8958892468</p>
+<a class="btn" href="tel:8958892468" data-hi="अभी कॉल करें" data-en="Call Now">अभी कॉल करें</a>
+</section>
+
+<footer>© Astro Acharya Akash</footer>
 <a class="wa" href="https://wa.me/918958892468" target="_blank">💬 WhatsApp</a>
 
 <script>
-let currentLang = "en";
-
+let lang = "hi";
 function toggleLang(){
-  currentLang = currentLang === "en" ? "hi" : "en";
-
-  document.querySelectorAll("[data-en]").forEach(function(el){
-    el.textContent = el.getAttribute("data-" + currentLang);
+  lang = lang === "hi" ? "en" : "hi";
+  document.querySelectorAll("[data-hi]").forEach(el=>{
+    el.textContent = el.getAttribute("data-" + lang);
   });
-
-  document.getElementById("langBtn").textContent = currentLang === "en" ? "हिंदी" : "English";
-  document.documentElement.lang = currentLang;
+  document.getElementById("langBtn").textContent = lang === "hi" ? "English" : "हिंदी";
 }
 </script>
-
 </body>
 </html>
