@@ -1,41 +1,29 @@
 ---
-const phone = "8958892468";
+const { phone = "8958892468" } = Astro.props;
 ---
 
 <nav class="bottom-nav">
-  <a href="/">🏠<span>होम</span></a>
-  <a href="/seva">🙏<span>सेवा</span></a>
-  <a href={`tel:${phone}`}>📞<span>कॉल</span></a>
-  <a href={`https://wa.me/91${phone}`} target="_blank">💬<span>WhatsApp</span></a>
-  <a href="/sampark">📍<span>संपर्क</span></a>
+  <a href="/">होम</a>
+  <a href={`tel:${phone}`}>कॉल करें</a>
+  <a href={`https://wa.me/91${phone}`} target="_blank">WhatsApp</a>
 </nav>
 
 <style>
   .bottom-nav {
     position: fixed;
+    bottom: 0;
     left: 0;
     right: 0;
-    bottom: 0;
-    z-index: 999;
     display: flex;
     justify-content: space-around;
     background: #fff;
-    border-top: 1px solid #eee;
-    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+    border-top: 1px solid #ddd;
+    padding: 12px 0;
+    z-index: 999;
   }
   .bottom-nav a {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 2px;
     text-decoration: none;
-    color: #222;
-    font-size: 20px;
-  }
-  .bottom-nav span {
-    font-size: 11px;
-  }
-  @media (min-width: 768px) {
-    .bottom-nav { display: none; }
+    color: #111;
+    font-weight: 600;
   }
 </style>
