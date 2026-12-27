@@ -1,15 +1,8 @@
 ---
-const phone = "8958892468";
-const { title = "श्री बालाजी सेवा धाम" } = Astro.props;
----
----
 import BottomNav from '../components/BottomNav.astro';
 
-interface Props {
-  title?: string;
-}
-
-const { title = "श्री बालाजी ज्योतिष कार्यालय" } = Astro.props;
+const phone = "8958892468";
+const { title = "श्री बालाजी सेवा धाम" } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,25 +10,10 @@ const { title = "श्री बालाजी ज्योतिष कार
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{title}</title>
   </head>
   <body>
     <slot />
-    <BottomNav />
-
-    <style is:global>
-      * {
-        box-sizing: border-box;
-      }
-      html, body {
-        margin: 0;
-        padding: 0;
-        font-family: system-ui, sans-serif;
-      }
-      body {
-        padding-bottom: 75px;
-      }
-    </style>
+    <BottomNav phone={phone} />
   </body>
 </html>
