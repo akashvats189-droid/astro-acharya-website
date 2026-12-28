@@ -1,84 +1,41 @@
----
-const phone = "8958892468";
-const path = Astro.url.pathname;
----
-
-<nav class="bottom-nav">
-  <a href="/" class={path === "/" ? "active" : ""}>
-    <span>🏠</span>
-    <small>Home</small>
-  </a>
-
-  <a href="/services" class={path === "/services" ? "active" : ""}>
-    <span>🔮</span>
-    <small>Services</small>
-  </a>
-
-  <a href={`https://wa.me/91${phone}`} target="_blank" class="center-btn">
-    <span>💬</span>
-    <small>WhatsApp</small>
-  </a>
-
-  <a href="/pay" class={path === "/pay" ? "active" : ""}>
-    <span>🙏</span>
-    <small>Dakshina</small>
-  </a>
-
-  <a href="/contact" class={path === "/contact" ? "active" : ""}>
-    <span>📞</span>
-    <small>Contact</small>
-  </a>
-</nav>
-
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>दक्षिणा | श्री बालाजी सेवा धाम</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
-  .bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    height: 68px;
-    background: #ffffff;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
-    z-index: 9999;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
-
-  .bottom-nav a {
-    flex: 1;
-    text-align: center;
-    text-decoration: none;
-    color: #555;
-    font-family: Arial, sans-serif;
-    padding: 6px 0;
-  }
-
-  .bottom-nav a span {
-    display: block;
-    font-size: 22px;
-    line-height: 1;
-  }
-
-  .bottom-nav a small {
-    display: block;
-    font-size: 11px;
-    margin-top: 4px;
-    font-weight: 600;
-  }
-
-  .bottom-nav a.active {
-    color: #e91e63;
-  }
-
-  .bottom-nav a.center-btn {
-    color: #25D366;
-  }
-
-  @media (min-width: 768px) {
-    .bottom-nav {
-      display: none;
-    }
-  }
-</style>
+*{box-sizing:border-box}body{margin:0;font-family:'Noto Sans Devanagari',sans-serif;background:#fff7ed;color:#431407}
+header{background:linear-gradient(135deg,#9a3412,#f97316);color:#fff;padding:18px;text-align:center}
+nav a{color:#fff;margin:0 8px;text-decoration:none;font-weight:600}
+main{max-width:520px;margin:24px auto;padding:16px}.card{background:#fff;border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.12)}
+label{font-weight:700;display:block;margin-top:16px}input{width:100%;padding:14px;border:1px solid #fed7aa;border-radius:12px;font-size:17px;font-family:inherit}
+.amounts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}.amounts button{padding:12px;border:1px solid #fdba74;background:#fff7ed;border-radius:12px;font-weight:700}
+.pay{width:100%;margin-top:22px;padding:16px;border:0;border-radius:14px;background:#ea580c;color:#fff;font-size:18px;font-weight:800}
+.wa{display:block;text-align:center;margin-top:14px;padding:14px;border-radius:14px;background:#22c55e;color:#fff;text-decoration:none;font-weight:700}
+</style></head><body>
+<header><div style="font-size:22px;font-weight:800">🙏 श्री बालाजी सेवा धाम</div>
+<nav><a href="/">Home</a><a href="/services">Services</a><a href="/about">About</a><a href="/pay">Dakshina</a><a href="/contact">Contact</a></nav></header>
+<main><div class="card"><h1>दक्षिणा भेजें 🙏</h1>
+<label>आपका नाम</label><input id="name" placeholder="नाम लिखें">
+<label>मोबाइल नंबर</label><input id="phone" type="tel" placeholder="10 अंकों का नंबर">
+<label>राशि (₹)</label><input id="amount" type="number" value="501">
+<div class="amounts"><button onclick="setAmt(251)">₹251</button><button onclick="setAmt(501)">₹501</button><button onclick="setAmt(1100)">₹1100</button><button onclick="setAmt(2100)">₹2100</button></div>
+<button class="pay" onclick="payNow()">अभी पेमेंट करें</button>
+<a class="wa" href="https://wa.me/918958892468">WhatsApp पर स्क्रीनशॉट भेजें</a>
+<p style="text-align:center">कॉल: <a href="tel:+918958892468">8958892468</a></p>
+</div></main>
+<script is:inline>
+function setAmt(v){document.getElementById('amount').value=v}
+function payNow(){
+ const name=document.getElementById('name').value.trim();
+ const phone=document.getElementById('phone').value.trim();
+ const amount=Number(document.getElementById('amount').value);
+ if(!name||phone.length<10||!amount){alert('नाम, सही मोबाइल नंबर और राशि भरें');return}
+ const razorpayKey='rzp_test_XXXXXXXXXXXXXX';
+ if(razorpayKey.includes('XXXX')){alert('पहले Razorpay Key ID डालनी है');return}
+ new Razorpay({key:razorpayKey,amount:amount*100,currency:'INR',name:'Shri Balaji Seva Dham',description:'Dakshina',prefill:{name:name,contact:phone},theme:{color:'#ea580c'},handler:function(r){alert('पेमेंट सफल 🙏 '+r.razorpay_payment_id)}}).open();
+}
+</script></body></html>
