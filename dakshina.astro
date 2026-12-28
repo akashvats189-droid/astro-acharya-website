@@ -1,0 +1,40 @@
+---
+import Layout from "../layouts/Layout.astro";
+const phone = "8958892468";
+---
+
+<Layout title="दक्षिणा | श्री बालाजी सेवा धाम">
+  <section class="dakshina">
+    <h1>🙏 दक्षिणा 🙏</h1>
+    <p class="sub">श्री बालाजी सेवा धाम</p>
+    <p class="text">
+      ज्योतिष परामर्श, पूजा-पाठ एवं धार्मिक अनुष्ठान हेतु<br />
+      अपनी श्रद्धा अनुसार दक्षिणा अर्पित करें।
+    </p>
+
+    <div class="amounts">
+      <a href={`https://wa.me/91${phone}?text=Namaste,%20main%20Rs.101%20dakshina%20dena%20chahta%20hu`}>₹101</a>
+      <a href={`https://wa.me/91${phone}?text=Namaste,%20main%20Rs.251%20dakshina%20dena%20chahta%20hu`}>₹251</a>
+      <a href={`https://wa.me/91${phone}?text=Namaste,%20main%20Rs.501%20dakshina%20dena%20chahta%20hu`}>₹501</a>
+      <a href={`https://wa.me/91${phone}?text=Namaste,%20main%20Rs.1100%20dakshina%20dena%20chahta%20hu`}>₹1100</a>
+    </div>
+
+    <a class="wa-btn" href={`https://wa.me/91${phone}`}>WhatsApp पर संपर्क करें</a>
+    <a class="call-btn" href={`tel:+91${phone}`}>कॉल करें: {phone}</a>
+
+    <p class="note">दक्षिणा भेजने के बाद स्क्रीनशॉट WhatsApp पर भेज दें।</p>
+  </section>
+
+  <style>
+    .dakshina{max-width:600px;margin:0 auto;padding:40px 20px 110px;text-align:center;font-family:sans-serif}
+    h1{font-size:36px;color:#e65100;margin:0}
+    .sub{font-size:20px;font-weight:bold;color:#333;margin:8px 0}
+    .text{color:#555;line-height:1.7;font-size:17px}
+    .amounts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:28px 0}
+    .amounts a{background:#fff3e0;border:2px solid #ff7a00;color:#e65100;text-decoration:none;font-size:24px;font-weight:bold;padding:18px;border-radius:16px}
+    .wa-btn,.call-btn{display:block;text-decoration:none;color:#fff;font-weight:bold;font-size:18px;padding:16px;border-radius:14px;margin:12px 0}
+    .wa-btn{background:#25D366}
+    .call-btn{background:linear-gradient(90deg,#ff7a00,#e91e63)}
+    .note{color:#777;margin-top:20px}
+  </style>
+</Layout>
