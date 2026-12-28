@@ -1,6 +1,7 @@
 ---
 const phone = "8958892468";
 const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श्री बालाजी, मुझे ज्योतिष परामर्श चाहिए")}`;
+const calendly = "https://calendly.com/akashvats189/30min";
 ---
 
 <html lang="hi">
@@ -23,6 +24,7 @@ const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श
     .btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;margin:6px}
     .btn-call{background:#fff;color:#7c2d12}
     .btn-wa{background:#22c55e;color:#fff}
+    .btn-book{background:#1c1917;color:#fff;box-shadow:0 4px 15px rgba(0,0,0,.35)}
     section{max-width:1100px;margin:auto;padding:55px 20px}
     h2{text-align:center;font-size:32px;color:#7c2d12;margin-bottom:10px}
     .sub{text-align:center;color:#57534e;margin-bottom:32px}
@@ -33,7 +35,7 @@ const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श
     .card p{color:#57534e;line-height:1.6}
     .rashi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
     .rashi div{background:#fff;border:2px solid #fed7aa;padding:18px 10px;border-radius:16px;text-align:center;font-weight:700;color:#7c2d12}
-    .about{background:#fff;border-radius:24px;padding:34px;line-height:1.8;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .about{background:#fff;border-radius:24px;padding:34px;line-height:1.8;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
     footer{background:#431407;color:#fff;text-align:center;padding:34px 20px;line-height:1.8}
     footer a{color:#fdba74;text-decoration:none;font-weight:700}
     .float-wa{position:fixed;right:18px;bottom:18px;background:#22c55e;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.3);z-index:20}
@@ -60,6 +62,7 @@ const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श
 <div class="hero">
   <h1>जय श्री बालाजी 🙏<br/>सच्चा ज्योतिष, सही मार्गदर्शन</h1>
   <p>कुंडली विश्लेषण, राशिफल, वास्तु, विवाह, करियर, व्यापार और जीवन की समस्याओं के लिए सरल व स्पष्ट परामर्श। डर नहीं, सेवा और सही दिशा।</p>
+  <a class="btn btn-book" href={calendly} target="_blank">📅 परामर्श बुक करें - Google Meet</a>
   <a class="btn btn-call" href={`tel:+91${phone}`}>📞 कॉल करें: {phone}</a>
   <a class="btn btn-wa" href={whatsapp} target="_blank">💬 WhatsApp पर बात करें</a>
 </div>
@@ -94,12 +97,14 @@ const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श
     <p>श्री बालाजी सेवा धाम में हर व्यक्ति को धैर्य और जिम्मेदारी के साथ सुना जाता है। हमारा प्रयास है कि आपको डराया न जाए, बल्कि आपकी कुंडली के अनुसार साफ, सरल और सही मार्गदर्शन दिया जाए।</p>
     <br/>
     <p><b>परामर्श के लिए संपर्क करें:</b> <a href={`tel:+91${phone}`}>{phone}</a></p>
+    <br/>
+    <a class="btn btn-book" href={calendly} target="_blank">📅 ऑनलाइन परामर्श बुक करें</a>
   </div>
 </section>
 
 <footer>
   <p><b>श्री बालाजी सेवा धाम</b></p>
-  <p>📞 <a href={`tel:+91${phone}`}>{phone}</a> | 💬 <a href={whatsapp} target="_blank">WhatsApp</a></p>
+  <p>📞 <a href={`tel:+91${phone}`}>{phone}</a> | 💬 <a href={whatsapp} target="_blank">WhatsApp</a> | 📅 <a href={calendly} target="_blank">परामर्श बुक करें</a></p>
   <p>© 2026 श्री बालाजी सेवा धाम | सर्वाधिकार सुरक्षित</p>
 </footer>
 
