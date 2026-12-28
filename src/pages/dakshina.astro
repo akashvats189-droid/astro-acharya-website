@@ -3,30 +3,77 @@ import Layout from '../layouts/Layout.astro';
 ---
 
 <Layout title="दक्षिणा | श्री बालाजी सेवा धाम">
-  <main style="max-width:800px;margin:0 auto;padding:40px 20px 100px;text-align:center;background:#FFF8E7;min-height:100vh;">
-    
-    <h1 style="color:#D35400;font-size:36px;margin-bottom:20px;">🙏 दक्षिणा 🙏</h1>
-    
-    <p style="font-size:19px;line-height:1.7;color:#333;">
-      परामर्श हेतु दक्षिणा आप अपनी श्रद्धा अनुसार दे सकते हैं।<br>
-      भुगतान के बाद स्क्रीनशॉट WhatsApp पर भेज दें।
-    </p>
+  <main style="max-width:600px;margin:0 auto;padding:30px 16px;text-align:center;font-family:sans-serif;">
+    <h1 style="color:#b91c1c;">🙏 दक्षिणा 🙏</h1>
+    <p>आपकी सेवा ही हमारा धर्म है।<br>दक्षिणा अपनी इच्छा अनुसार दें।</p>
 
-    <div style="border:2px solid #F39C12;border-radius:20px;padding:35px 20px;margin:35px 0;background:#FFFDF5;">
-      <h2 style="font-size:28px;margin-bottom:15px;">UPI से भुगतान करें</h2>
-      <p style="font-size:26px;font-weight:bold;letter-spacing:1px;margin:20px 0;">8958892468</p>
+    <div style="background:#fff7ed;border:2px solid #f59e0b;border-radius:16px;padding:20px;margin:20px 0;">
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:15px;">
+        <button class="amt" data-amt="51">₹51</button>
+        <button class="amt" data-amt="101">₹101</button>
+        <button class="amt" data-amt="251">₹251</button>
+        <button class="amt" data-amt="501">₹501</button>
+      </div>
+
+      <img id="qr" width="260" height="260" alt="UPI QR Code" style="border-radius:12px;background:white;padding:10px;" />
       
-      <a href="upi://pay?pa=8958892468@paytm&pn=Shri%20Balaji%20Seva%20Dham&cu=INR" 
-         style="display:inline-block;background:#E65100;color:white;padding:15px 35px;border-radius:12px;text-decoration:none;font-size:18px;font-weight:bold;">
-        UPI ऐप से पे करें
+      <p style="font-weight:bold;margin:15px 0 5px;">QR Scan करके पेमेंट करें</p>
+      <p id="showAmt" style="color:#b91c1c;font-size:20px;font-weight:bold;">₹101</p>
+
+      <div style="background:white;border:1px dashed #999;border-radius:10px;padding:12px;margin:15px 0;word-break:break-all;">
+        8958892468@paytm
+      </div>
+
+      <button id="copyBtn" style="background:#b91c1c;color:white;border:none;padding:14px 20px;border-radius:10px;font-size:16px;width:100%;cursor:pointer;">
+        📋 UPI ID Copy करें
+      </button>
+
+      <a id="payBtn" href="#" style="display:block;background:#16a34a;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;margin-top:10px;">
+        📱 UPI App से पेमेंट करें
+      </a>
+
+      <a href="https://wa.me/918958892468?text=Jai%20Shri%20Balaji%2C%20maine%20dakshina%20bhej%20di%20hai." target="_blank" style="display:block;background:#25D366;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;margin-top:10px;">
+        💬 WhatsApp पर Screenshot भेजें
       </a>
     </div>
 
-    <a href="https://wa.me/918958892468?text=🙏%20गुरुदेव,%20मैंने%20दक्षिणा%20भेज%20दी%20है।%20स्क्रीनशॉट%20भेज%20रहा%20हूँ।" 
-       target="_blank"
-       style="display:block;background:#1DA851;color:white;padding:20px;border-radius:15px;text-decoration:none;font-size:20px;font-weight:bold;line-height:1.5;">
-      WhatsApp पर<br>स्क्रीनशॉट भेजें
-    </a>
-
+    <p style="font-size:14px;color:#555;">पेमेंट के बाद Screenshot WhatsApp पर जरूर भेजें।</p>
   </main>
+
+  <style>
+    .amt{background:white;border:2px solid #f59e0b;padding:10px 18px;border-radius:20px;font-size:16px;cursor:pointer;font-weight:bold;}
+    .amt.active{background:#b91c1c;color:white;border-color:#b91c1c;}
+  </style>
+
+  <script>
+    const upiId = "8958892468@paytm";
+    let amount = "101";
+    const qr = document.getElementById('qr');
+    const payBtn = document.getElementById('payBtn');
+    const showAmt = document.getElementById('showAmt');
+
+    function updateQR() {
+      const upiLink = `upi://pay?pa=${upiId}&pn=Shri%20Balaji%20Seva%20Dham&am=${amount}&cu=INR&tn=Dakshina`;
+      qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(upiLink)}`;
+      payBtn.href = upiLink;
+      showAmt.textContent = "₹" + amount;
+    }
+
+    document.querySelectorAll('.amt').forEach(btn => {
+      if (btn.dataset.amt === "101") btn.classList.add('active');
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.amt').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        amount = btn.dataset.amt;
+        updateQR();
+      });
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(upiId);
+      alert("UPI ID Copy हो गई: " + upiId);
+    });
+
+    updateQR();
+  </script>
 </Layout>
