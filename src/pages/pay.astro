@@ -1,29 +1,84 @@
 ---
-import Layout from "../layouts/Layout.astro";
 const phone = "8958892468";
+const path = Astro.url.pathname;
 ---
 
-<Layout title="दक्षिणा | श्री बालाजी सेवा धाम">
-  <section style="padding:30px 16px 110px; text-align:center; font-family:sans-serif;">
-    <h1 style="color:#e65100;">🙏 दक्षिणा / सेवा शुल्क</h1>
-    <p style="font-size:17px; line-height:1.6;">
-      ज्योतिष परामर्श, कुंडली विश्लेषण और उपाय हेतु<br>
-      आप अपनी श्रद्धा अनुसार दक्षिणा दे सकते हैं।
-    </p>
+<nav class="bottom-nav">
+  <a href="/" class={path === "/" ? "active" : ""}>
+    <span>🏠</span>
+    <small>Home</small>
+  </a>
 
-    <div style="background:#fff3e0; border:2px solid #ff9800; border-radius:16px; padding:20px; margin:25px auto; max-width:420px;">
-      <h2>UPI से भुगतान करें</h2>
-      <p style="font-size:20px; font-weight:bold;">8958892468@upi</p>
-      <p>PhonePe / Google Pay / Paytm</p>
-    </div>
+  <a href="/services" class={path === "/services" ? "active" : ""}>
+    <span>🔮</span>
+    <small>Services</small>
+  </a>
 
-    <a href={`https://wa.me/91${phone}?text=नमस्ते,%20मैंने%20दक्षिणा%20भेज%20दी%20है`}
-       style="display:inline-block; background:#25D366; color:white; padding:14px 28px; border-radius:30px; text-decoration:none; font-size:18px; font-weight:bold;">
-      WhatsApp पर स्क्रीनशॉट भेजें
-    </a>
+  <a href={`https://wa.me/91${phone}`} target="_blank" class="center-btn">
+    <span>💬</span>
+    <small>WhatsApp</small>
+  </a>
 
-    <p style="margin-top:20px;">
-      कॉल करें: <a href={`tel:${phone}`}>{phone}</a>
-    </p>
-  </section>
-</Layout>
+  <a href="/pay" class={path === "/pay" ? "active" : ""}>
+    <span>🙏</span>
+    <small>Dakshina</small>
+  </a>
+
+  <a href="/contact" class={path === "/contact" ? "active" : ""}>
+    <span>📞</span>
+    <small>Contact</small>
+  </a>
+</nav>
+
+<style>
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 68px;
+    background: #ffffff;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 -4px 20px rgba(0,0,0,0.12);
+    z-index: 9999;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .bottom-nav a {
+    flex: 1;
+    text-align: center;
+    text-decoration: none;
+    color: #555;
+    font-family: Arial, sans-serif;
+    padding: 6px 0;
+  }
+
+  .bottom-nav a span {
+    display: block;
+    font-size: 22px;
+    line-height: 1;
+  }
+
+  .bottom-nav a small {
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+    font-weight: 600;
+  }
+
+  .bottom-nav a.active {
+    color: #e91e63;
+  }
+
+  .bottom-nav a.center-btn {
+    color: #25D366;
+  }
+
+  @media (min-width: 768px) {
+    .bottom-nav {
+      display: none;
+    }
+  }
+</style>
