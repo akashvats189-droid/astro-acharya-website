@@ -1,183 +1,118 @@
-React, { useState } from "react";
+---
+const phone = "8958892468";
+const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श्री बालाजी 🙏 मुझे परामर्श लेना है")}`;
+---
 
-const SERVICES = [
-  {
-    id: "karmkand",
-    title: "वैदिक कर्मकांड एवं पूजन",
-    desc: "गृह प्रवेश, विवाह संस्कार, शांति पूजन, नवग्रह जप और अन्य धार्मिक अनुष्ठान विधिपूर्वक।",
-  },
-  {
-    id: "healing",
-    title: "मैग्नीफाइड हीलिंग एवं रेकी",
-    desc: "मानसिक शांति, सकारात्मक ऊर्जा और आंतरिक संतुलन के लिए वैकल्पिक हीलिंग सत्र।",
-  },
-  {
-    id: "muhurat",
-    title: "शुभ मुहूर्त विचार",
-    desc: "विवाह, नामकरण, वाहन, भूमि पूजन और नए व्यवसाय की शुरुआत हेतु श्रेष्ठ व शुभ मुहूर्त।",
-  },
-];
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>संपर्क करें | श्री बालाजी सेवा धाम</title>
+  <meta name="description" content="श्री बालाजी सेवा धाम से संपर्क करें। ज्योतिष परामर्श, कुंडली, पूजन और कर्मकांड के लिए कॉल या WhatsApp करें।" />
+</head>
+<body>
 
-export default function AstroServicesSection() {
-  const [selectedService, setSelectedService] = useState(SERVICES[0].title);
-  const [name, setName] = useState("");
-  const [mode, setMode] = useState("ऑनलाइन / कॉल");
+  <header class="header">
+    <a href="/" class="logo">🙏 श्री बालाजी सेवा धाम</a>
+    <nav>
+      <a href="/">Home</a>
+      <a href="/services">Services</a>
+      <a href="/about">About</a>
+      <a href="/dakshina">Dakshina</a>
+      <a href="/contact" class="active">Contact</a>
+    </nav>
+  </header>
 
-  const handleSelectService = (serviceTitle: string) => {
-    setSelectedService(serviceTitle);
-    const el = document.getElementById("booking");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
+  <main>
+    <section class="hero">
+      <p class="tag">जय श्री बालाजी</p>
+      <h1>संपर्क करें</h1>
+      <p>कुंडली, ज्योतिष परामर्श, पूजन या कर्मकांड के लिए सीधे संपर्क करें।</p>
+    </section>
 
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    const message = encodeURIComponent(
-      `नमस्ते आचार्य जी,\nमेरा नाम: ${name}\nसेवा: ${selectedService}\nमाध्यम: ${mode}\nकृपया परामर्श का समय बताएं।`
-    );
-    // अपना असली WhatsApp नंबर यहाँ बदलें (91 के बाद 10 अंक)
-    window.open(`https://wa.me/91XXXXXXXXXX?text=${message}`, "_blank");
-  };
+    <section class="cards">
+      <a class="card" href={`tel:+91${phone}`}>
+        <span>📞</span>
+        <h2>कॉल करें</h2>
+        <p>{phone}</p>
+        <b>अभी कॉल करें →</b>
+      </a>
 
-  return (
-    <div className="bg-[#FFFDF5] text-[#2D1F14]">
-      {/* 1. सेवा कार्ड्स सेक्शन */}
-      <section className="max-w-4xl mx-auto px-4 py-10 space-y-6">
-        {SERVICES.map((service) => (
-          <div
-            key={service.id}
-            id={service.id}
-            className="scroll-mt-[88px] rounded-2xl bg-[#FFFBF0] border border-[#F3E5C3] p-6 shadow-sm transition-transform active:scale-[0.99]"
-          >
-            <h2 className="text-xl font-bold text-[#2D1F14] mb-2">
-              {service.title}
-            </h2>
-            <p className="text-sm leading-relaxed text-[#5C4632] mb-5">
-              {service.desc}
-            </p>
-            <button
-              type="button"
-              onClick={() => handleSelectService(service.title)}
-              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#B45309] hover:text-[#92400E]"
-            >
-              परामर्श लें <span aria-hidden="true">→</span>
-            </button>
-          </div>
-        ))}
-      </section>
+      <a class="card green" href={whatsapp} target="_blank">
+        <span>💬</span>
+        <h2>WhatsApp</h2>
+        <p>मैसेज करके समय लें</p>
+        <b>WhatsApp खोलें →</b>
+      </a>
 
-      {/* 2. त्वरित परामर्श / बुकिंग फ़ॉर्म */}
-      <section
-        id="booking"
-        className="scroll-mt-[88px] max-w-4xl mx-auto px-4 py-10"
-      >
-        <div className="rounded-2xl bg-white border border-[#F3E5C3] p-6 shadow-sm">
-          <h3 className="text-lg font-bold text-[#2D1F14] mb-4">
-            त्वरित परामर्श अनुरोध
-          </h3>
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label className="block text-sm font-medium text-[#5C4632] mb-1">
-                आपका नाम
-              </label>
-              <input
-                type="text"
-                required
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                placeholder="पूरा नाम लिखें"
-                className="w-full rounded-xl border border-[#E6D5B8] bg-[#FFFDF5] px-4 py-2.5 text-sm focus:border-[#B45309] focus:outline-none"
-              />
-            </div>
+      <div class="card">
+        <span>🕉️</span>
+        <h2>परामर्श</h2>
+        <p>जन्म तिथि, समय और स्थान भेजें</p>
+        <b>सेवा भाव से मार्गदर्शन</b>
+      </div>
+    </section>
 
-            <div>
-              <label className="block text-sm font-medium text-[#5C4632] mb-1">
-                सेवा चुनें
-              </label>
-              <select
-                value={selectedService}
-                onChange={(e) => setSelectedService(e.target.value)}
-                className="w-full rounded-xl border border-[#E6D5B8] bg-[#FFFDF5] px-4 py-2.5 text-sm focus:border-[#B45309] focus:outline-none"
-              >
-                {SERVICES.map((s) => (
-                  <option key={s.id} value={s.title}>
-                    {s.title}
-                  </option>
-                ))}
-                <option value="कुंडली / वास्तु / रत्न परामर्श">
-                  कुंडली / वास्तु / रत्न परामर्श
-                </option>
-              </select>
-            </div>
+    <section class="form-box" id="booking">
+      <h2>परामर्श के लिए जानकारी भेजें</h2>
+      <form id="contactForm">
+        <input id="name" type="text" placeholder="आपका नाम" required />
+        <input id="mobile" type="tel" placeholder="मोबाइल नंबर" required />
+        <input id="dob" type="text" placeholder="जन्म तिथि / समय / स्थान" />
+        <textarea id="msg" placeholder="अपनी समस्या या प्रश्न लिखें"></textarea>
+        <button type="submit">WhatsApp पर भेजें</button>
+      </form>
+    </section>
+  </main>
 
-            <div>
-              <label className="block text-sm font-medium text-[#5C4632] mb-1">
-                परामर्श का माध्यम
-              </label>
-              <select
-                value={mode}
-                onChange={(e) => setMode(e.target.value)}
-                className="w-full rounded-xl border border-[#E6D5B8] bg-[#FFFDF5] px-4 py-2.5 text-sm focus:border-[#B45309] focus:outline-none"
-              >
-                <option value="ऑनलाइन / कॉल">ऑनलाइन / कॉल</option>
-                <option value="मेरठ कार्यालय">मेरठ कार्यालय</option>
-                <option value="ग्रेटर नोएडा वेस्ट (मासिक)">
-                  ग्रेटर नोएडा वेस्ट (मासिक)
-                </option>
-              </select>
-            </div>
+  <footer>
+    <p>🙏 श्री बालाजी सेवा धाम</p>
+    <p><a href={`tel:+91${phone}`}>{phone}</a> | <a href={whatsapp} target="_blank">WhatsApp</a></p>
+  </footer>
 
-            <button
-              type="submit"
-              className="w-full rounded-xl bg-[#B45309] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#92400E] transition-colors"
-            >
-              WhatsApp पर अनुरोध भेजें
-            </button>
-          </form>
-        </div>
-      </section>
+  <a class="float-wa" href={whatsapp} target="_blank">💬</a>
 
-      {/* 3. फ़ुटर व संपर्क सेक्शन */}
-      <footer
-        id="contact"
-        className="border-t border-[#F3E5C3] bg-[#FFF8E7] px-4 py-10 mt-6"
-      >
-        <div className="max-w-4xl mx-auto space-y-6">
-          <div>
-            <h3 className="text-xl font-bold text-[#2D1F14]">Astro आचार्य</h3>
-            <p className="text-sm font-medium text-[#B45309]">
-              श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम
-            </p>
-            <p className="text-xs text-[#6B543E] mt-1">
-              आचार्य आकाश शास्त्री (साहित्य आचार्य)
-            </p>
-          </div>
+  <script define:vars={{ phone }}>
+    const form = document.getElementById("contactForm");
+    form?.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value;
+      const mobile = document.getElementById("mobile").value;
+      const dob = document.getElementById("dob").value;
+      const msg = document.getElementById("msg").value;
+      const text = `जय श्री बालाजी 🙏\nनाम: ${name}\nमोबाइल: ${mobile}\nजन्म विवरण: ${dob}\nप्रश्न: ${msg}`;
+      window.open(`https://wa.me/91${phone}?text=${encodeURIComponent(text)}`, "_blank");
+    });
+  </script>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl bg-[#FFFDF5] border border-[#F3E5C3] p-4">
-              <h4 className="text-sm font-bold text-[#2D1F14] mb-1">
-                मुख्य कार्यालय — मेरठ
-              </h4>
-              <p className="text-xs text-[#5C4632] leading-relaxed">
-                ग्राम पंचायत पोहल्ली, सरधना रोड, मेरठ, उत्तर प्रदेश
-              </p>
-            </div>
-            <div className="rounded-xl bg-[#FFFDF5] border border-[#F3E5C3] p-4">
-              <h4 className="text-sm font-bold text-[#2D1F14] mb-1">
-                मासिक परामर्श — ग्रेटर नोएडा वेस्ट
-              </h4>
-              <p className="text-xs text-[#5C4632] leading-relaxed">
-                सेक्टर 12 (प्रत्येक माह के अंतिम शनिवार)
-              </p>
-            </div>
-          </div>
-
-          <p className="text-[11px] text-[#7A624B] pt-4 border-t border-[#EEDDB5]">
-            नोट: ज्योतिष, वास्तु, रत्न परामर्श और हीलिंग सत्र पारंपरिक मार्गदर्शन के उद्देश्य से हैं।
-          </p>
-        </div>
-      </footer>
-    </div>
-  );
-}
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:system-ui,sans-serif;background:#fff8ec;color:#2b1600}
+    a{text-decoration:none;color:inherit}
+    .header{position:sticky;top:0;background:#3b1200;color:#fff;padding:16px 5%;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;z-index:10}
+    .logo{font-weight:800;font-size:20px;color:#ffd166}
+    nav{display:flex;gap:18px;flex-wrap:wrap}
+    nav a{color:#fff;font-weight:600}
+    nav a.active{color:#ffd166}
+    .hero{text-align:center;padding:70px 20px 40px;background:linear-gradient(135deg,#5c1a00,#b34700);color:#fff}
+    .tag{color:#ffd166;font-weight:700;letter-spacing:1px}
+    .hero h1{font-size:48px;margin:10px 0}
+    .cards{max-width:1100px;margin:40px auto;padding:0 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+    .card{background:#fff;padding:30px;border-radius:20px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.08);border:1px solid #ffe1b3}
+    .card span{font-size:42px}
+    .card h2{margin:12px 0 8px}
+    .card b{display:block;margin-top:16px;color:#b34700}
+    .green b{color:#128c4a}
+    .form-box{max-width:700px;margin:20px auto 60px;background:#fff;padding:32px 24px;border-radius:24px;box-shadow:0 10px 30px rgba(0,0,0,.08)}
+    .form-box h2{text-align:center;margin-bottom:20px}
+    form{display:grid;gap:14px}
+    input,textarea{width:100%;padding:15px;border:1px solid #ddd;border-radius:12px;font-size:16px}
+    textarea{min-height:110px}
+    button{background:#128c4a;color:#fff;border:0;padding:16px;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+    footer{background:#2b0d00;color:#fff;text-align:center;padding:32px 20px}
+    footer a{color:#ffd166}
+    .float-wa{position:fixed;right:18px;bottom:18px;width:60px;height:60px;background:#25d366;color:#fff;border-radius:50%;display:grid;place-items:center;font-size:30px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  </style>
+</body>
+</html>
