@@ -13,30 +13,27 @@ import Layout from '../layouts/Layout.astro';
         <button class="amt" data-amt="101">₹101</button>
         <button class="amt" data-amt="251">₹251</button>
         <button class="amt" data-amt="501">₹501</button>
+        <button class="amt" data-amt="1100">₹1100</button>
+      </div>
+
+      <div style="background:white;border:2px solid #f59e0b;border-radius:12px;padding:15px;margin-bottom:15px;">
+        <p style="margin:0 0 10px;font-weight:bold;">अपनी राशि खुद लिखें</p>
+        <div style="display:flex;gap:8px;">
+          <input id="customAmt" type="number" placeholder="जैसे 201" min="1" style="flex:1;padding:12px;font-size:18px;border:1px solid #ccc;border-radius:8px;text-align:center;" />
+          <button id="addBtn" style="background:#b91c1c;color:white;border:none;padding:12px 18px;border-radius:8px;font-size:16px;cursor:pointer;font-weight:bold;">राशि जोड़ें</button>
+        </div>
       </div>
 
       <img id="qr" width="260" height="260" alt="UPI QR Code" style="border-radius:12px;background:white;padding:10px;" />
-      
       <p style="font-weight:bold;margin:15px 0 5px;">QR Scan करके पेमेंट करें</p>
-      <p id="showAmt" style="color:#b91c1c;font-size:20px;font-weight:bold;">₹101</p>
+      <p id="showAmt" style="color:#b91c1c;font-size:24px;font-weight:bold;margin:5px 0;">₹101</p>
 
-      <div style="background:white;border:1px dashed #999;border-radius:10px;padding:12px;margin:15px 0;word-break:break-all;">
-        8958892468@paytm
-      </div>
+      <div style="background:white;border:1px dashed #999;border-radius:10px;padding:12px;margin:15px 0;">8958892468@paytm</div>
 
-      <button id="copyBtn" style="background:#b91c1c;color:white;border:none;padding:14px 20px;border-radius:10px;font-size:16px;width:100%;cursor:pointer;">
-        📋 UPI ID Copy करें
-      </button>
-
-      <a id="payBtn" href="#" style="display:block;background:#16a34a;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;margin-top:10px;">
-        📱 UPI App से पेमेंट करें
-      </a>
-
-      <a href="https://wa.me/918958892468?text=Jai%20Shri%20Balaji%2C%20maine%20dakshina%20bhej%20di%20hai." target="_blank" style="display:block;background:#25D366;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;margin-top:10px;">
-        💬 WhatsApp पर Screenshot भेजें
-      </a>
+      <button id="copyBtn" style="background:#b91c1c;color:white;border:none;padding:14px 20px;border-radius:10px;font-size:16px;width:100%;cursor:pointer;">📋 UPI ID Copy करें</button>
+      <a id="payBtn" href="#" style="display:block;background:#16a34a;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;margin-top:10px;">📱 UPI App से पेमेंट करें</a>
+      <a id="waBtn" href="#" target="_blank" style="display:block;background:#25D366;color:white;text-decoration:none;padding:14px 20px;border-radius:10px;font-size:16px;margin-top:10px;">💬 WhatsApp पर Screenshot भेजें</a>
     </div>
-
     <p style="font-size:14px;color:#555;">पेमेंट के बाद Screenshot WhatsApp पर जरूर भेजें।</p>
   </main>
 
@@ -50,12 +47,15 @@ import Layout from '../layouts/Layout.astro';
     let amount = "101";
     const qr = document.getElementById('qr');
     const payBtn = document.getElementById('payBtn');
+    const waBtn = document.getElementById('waBtn');
     const showAmt = document.getElementById('showAmt');
+    const customAmt = document.getElementById('customAmt');
 
     function updateQR() {
       const upiLink = `upi://pay?pa=${upiId}&pn=Shri%20Balaji%20Seva%20Dham&am=${amount}&cu=INR&tn=Dakshina`;
       qr.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(upiLink)}`;
       payBtn.href = upiLink;
+      waBtn.href = `https://wa.me/918958892468?text=${encodeURIComponent('Jai Shri Balaji, maine Rs.' + amount + ' dakshina bhej di hai.')}`;
       showAmt.textContent = "₹" + amount;
     }
 
@@ -65,8 +65,26 @@ import Layout from '../layouts/Layout.astro';
         document.querySelectorAll('.amt').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         amount = btn.dataset.amt;
+        customAmt.value = "";
         updateQR();
       });
+    });
+
+    document.getElementById('addBtn').addEventListener('click', () => {
+      const val = parseInt(customAmt.value);
+      if (!val || val < 1) { alert("पहले सही राशि लिखो, जैसे 201"); return; }
+      document.querySelectorAll('.amt').forEach(b => b.classList.remove('active'));
+      amount = String(val);
+      updateQR();
+    });
+
+    customAmt.addEventListener('input', () => {
+      const val = parseInt(customAmt.value);
+      if (val && val > 0) {
+        document.querySelectorAll('.amt').forEach(b => b.classList.remove('active'));
+        amount = String(val);
+        updateQR();
+      }
     });
 
     document.getElementById('copyBtn').addEventListener('click', async () => {
