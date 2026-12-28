@@ -1,7 +1,6 @@
 ---
 import BottomNav from '../components/BottomNav.astro';
 
-const phone = "8958892468";
 const { title = "श्री बालाजी सेवा धाम" } = Astro.props;
 ---
 
@@ -15,13 +14,17 @@ const { title = "श्री बालाजी सेवा धाम" } = Ast
   </head>
   <body>
     <slot />
-    <BottomNav phone={phone} />
+    <BottomNav />
   </body>
 </html>
 
-<style>
+<style is:global>
+    * { box-sizing: border-box; }
   body {
     margin: 0;
-    padding-bottom: 70px;
+    padding-bottom: 78px;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    background: #fffaf5;
+    color: #222;
   }
 </style>
