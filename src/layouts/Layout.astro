@@ -1,6 +1,3 @@
-<meta charset="UTF-8" />
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap" rel="stylesheet">
 ---
 import BottomNav from '../components/BottomNav.astro';
 
@@ -13,7 +10,12 @@ const { title = "श्री बालाजी सेवा धाम" } = Ast
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body>
     <slot />
@@ -22,12 +24,35 @@ const { title = "श्री बालाजी सेवा धाम" } = Ast
 </html>
 
 <style is:global>
-    * { box-sizing: border-box; }
+    * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     margin: 0;
+    padding: 0;
     padding-bottom: 78px;
-    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-    background: #fffaf5;
-    color: #222;
+    font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
+    background: #fff8ee;
+    color: #2b1608;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  img {
+    max-width: 100%;
+    display: block;
+  }
+
+  button, input, select, textarea {
+    font-family: 'Noto Sans Devanagari', sans-serif;
   }
 </style>
