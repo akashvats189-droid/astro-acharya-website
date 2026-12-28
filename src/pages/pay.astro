@@ -34,7 +34,7 @@ function payNow(){
  const phone=document.getElementById('phone').value.trim();
  const amount=Number(document.getElementById('amount').value);
  if(!name||phone.length<10||!amount){alert('नाम, सही मोबाइल नंबर और राशि भरें');return}
- const razorpayKey='rzp_test_XXXXXXXXXXXXXX';
+ const razorpayKey='RAZORPAY_KEY_SECRET';
  if(razorpayKey.includes('XXXX')){alert('पहले Razorpay Key ID डालनी है');return}
  new Razorpay({key:razorpayKey,amount:amount*100,currency:'INR',name:'Shri Balaji Seva Dham',description:'Dakshina',prefill:{name:name,contact:phone},theme:{color:'#ea580c'},handler:function(r){alert('पेमेंट सफल 🙏 '+r.razorpay_payment_id)}}).open();
 }
