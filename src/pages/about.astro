@@ -65,7 +65,7 @@ footer{text-align:center;padding:25px;background:#150a2e;color:#ccc}
 
 <div style="text-align:center;margin-top:35px">
 <a class="btn" href={`https://wa.me/91${phone}`} target="_blank" data-hi="WhatsApp पर बात करें" data-en="Chat on WhatsApp">WhatsApp पर बात करें</a>
-<a class="btn btn2" href={`tel:${phone}`} data-hi="कॉल करें: 8958892468" data-en="Call: 8958892468">कॉल करें: 8958892468</a>
+<a class="btn btn2" href={`tel:+91${phone}`} data-hi="कॉल करें: 8958892468" data-en="Call: 8958892468">कॉल करें: 8958892468</a>
 </div>
 </section>
 
@@ -73,7 +73,7 @@ footer{text-align:center;padding:25px;background:#150a2e;color:#ccc}
 <p data-hi="© श्री बालाजी ज्योतिष कार्यालय | सेवा ही धर्म है" data-en="© Shri Balaji Jyotish Karyalay | Service is Dharma">© श्री बालाजी ज्योतिष कार्यालय | सेवा ही धर्म है</p>
 </footer>
 
-<script>
+<script is:inline>
 let lang = localStorage.getItem('lang') || 'hi';
 function applyLang(){
   document.querySelectorAll('[data-hi]').forEach(el=>{
