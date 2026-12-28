@@ -1,65 +1,77 @@
 ---
-interface Props {
-  icon: string;
-  title: string;
-  description: string;
-}
+const phone = "8958892468";
 
-const { icon, title, description } = Astro.props;
+const services = [
+  { icon: "🔮", title: "कुंडली विश्लेषण", desc: "जन्म कुंडली, दशा और ग्रहों का स्पष्ट फलादेश।" },
+  { icon: "💍", title: "विवाह मिलान", desc: "गुण मिलान और मांगलिक दोष की सही जांच।" },
+  { icon: "🏠", title: "वास्तु परामर्श", desc: "घर और दुकान के वास्तु दोष का सरल उपाय।" },
+  { icon: "🪔", title: "वैदिक कर्मकांड", desc: "गृह प्रवेश, शांति पूजन, नवग्रह जप विधिपूर्वक।" },
+  { icon: "📿", title: "जप एवं उपाय", desc: "ग्रह शांति के लिए सरल और सात्विक उपाय।" },
+  { icon: "👶", title: "नामकरण संस्कार", desc: "राशि अनुसार शुभ नाम और संस्कार मार्गदर्शन।" },
+];
 ---
 
-<div class="service-card">
-  <div class="service-icon">{icon}</div>
-  <h3>{title}</h3>
-  <p>{description}</p>
-  <a href="/contact" class="learn-more">Learn More →</a>
-</div>
+<section class="services">
+  <h2>हमारी सेवाएं</h2>
+  <p class="sub">जिस सेवा की जरूरत हो, उस पर दबाकर सीधे WhatsApp करें</p>
+
+  <div class="grid">
+    {services.map((s) => (
+      <a
+        class="card"
+        href={`https://wa.me/91${phone}?text=${encodeURIComponent("जय श्री बालाजी, मुझे " + s.title + " के बारे में जानकारी चाहिए।")}`}
+        target="_blank"
+      >
+        <span class="icon">{s.icon}</span>
+        <h3>{s.title}</h3>
+        <p>{s.desc}</p>
+      </a>
+    ))}
+  </div>
+</section>
 
 <style>
-  .service-card {
-    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
-    padding: 2rem;
-    border-radius: 10px;
-    border: 1px solid #667eea;
-    transition: transform 0.3s, box-shadow 0.3s;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  .services {
+    padding: 36px 16px 90px;
+    max-width: 1000px;
+    margin: 0 auto;
     text-align: center;
   }
-
-  .service-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
-    border-color: #764ba2;
+  h2 {
+    margin: 0;
+    font-size: 28px;
+    color: #4e2600;
   }
-
-  .service-icon {
-    font-size: 3.5rem;
-    margin-bottom: 1rem;
+  .sub {
+    color: #666;
+    margin: 8px 0 22px;
   }
-
-  .service-card h3 {
-    color: #667eea;
-    font-size: 1.3rem;
-    margin-bottom: 0.5rem;
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
   }
-
-  .service-card p {
-    color: #bbb;
-    line-height: 1.6;
-    margin-bottom: 1.5rem;
-    flex-grow: 1;
-  }
-
-  .learn-more {
-    color: #764ba2;
+  .card {
+    display: block;
     text-decoration: none;
-    font-weight: 600;
-    transition: color 0.3s;
+    background: #fff;
+    border: 1px solid #f0d9c8;
+    border-radius: 16px;
+    padding: 20px 14px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.05);
   }
-
-  .learn-more:hover {
-    color: #667eea;
+  .icon {
+    font-size: 34px;
+  }
+  .card h3 {
+    margin: 10px 0 6px;
+    color: #b34700;
+    font-size: 17px;
+  }
+  .card p {
+    margin: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
   }
 </style>
