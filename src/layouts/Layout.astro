@@ -1,21 +1,40 @@
 ---
 import BottomNav from '../components/BottomNav.astro';
 
-const { title = "श्री बालाजी सेवा धाम" } = Astro.props;
----
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
 
+const {
+  title = "श्री बालाजी सेवा धाम | आचार्य आकाश शास्त्री",
+  description = "ज्योतिष, वास्तु, राशि रत्न परामर्श एवं सेवा धाम — मेरठ व ग्रेटर नोएडा वेस्ट।",
+  image = "/og-image.jpg",
+} = Astro.props;
+
+const baseSite = Astro.site ?? new URL("https://www.shribalajisevadham.com");
+const canonicalUrl = new URL(Astro.url.pathname, baseSite).href;
+const imageUrl = new URL(image, baseSite).href;
+---
 <!doctype html>
 <html lang="hi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <slot />
@@ -24,35 +43,25 @@ const { title = "श्री बालाजी सेवा धाम" } = Ast
 </html>
 
 <style is:global>
-    * {
-    box-sizing: border-box;
-  }
-
+  * { box-sizing: border-box; }
   html {
     scroll-behavior: smooth;
+    background-color: #3a0d07;
   }
-
   body {
     margin: 0;
     padding: 0;
-    padding-bottom: 78px;
     font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
-    background: #fff8ee;
+    background: #fdf3e4;
     color: #2b1608;
     -webkit-font-smoothing: antialiased;
   }
-
-  a {
-    text-decoration: none;
-    color: inherit;
+  @media (max-width: 767px) {
+    body {
+      padding-bottom: calc(78px + env(safe-area-inset-bottom));
+    }
   }
-
-  img {
-    max-width: 100%;
-    display: block;
-  }
-
-  button, input, select, textarea {
-    font-family: 'Noto Sans Devanagari', sans-serif;
-  }
+  a { text-decoration: none; color: inherit; }
+  img { max-width: 100%; display: block; }
+  button, input, select, textarea { font-family: 'Noto Sans Devanagari', sans-serif; }
 </style>
