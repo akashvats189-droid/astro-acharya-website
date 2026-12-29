@@ -1,114 +1,819 @@
 ---
 const phone = "8958892468";
-const whatsapp = `https://wa.me/91${phone}?text=${encodeURIComponent("जय श्री बालाजी, मुझे ज्योतिष परामर्श चाहिए")}`;
+const siteUrl = "https://www.shribalajisevadham.com";
 const calendly = "https://calendly.com/akashvats189/30min";
+const youtubeUrl = "https://www.youtube.com/@shribalajijyotishkaryaly6073";
+const instagramUrl = "https://www.instagram.com/shri_balaji_seva_dham_/";
+
+const makeWa = (msg: string) =>
+  `https://wa.me/91${phone}?text=${encodeURIComponent(msg)}`;
+
+const whatsapp = makeWa("जय श्री बालाजी, मुझे ज्योतिष परामर्श चाहिए");
+
+const services = [
+  {
+    icon: "🔮",
+    title: "जन्म कुंडली विश्लेषण",
+    desc: "जन्म कुंडली में ग्रह, भाव, दशा और योग का स्पष्ट वैदिक विश्लेषण व सही मार्गदर्शन।"
+  },
+  {
+    icon: "💑",
+    title: "विवाह एवं गुण मिलान",
+    desc: "अष्टकूट गुण मिलान, मांगलिक दोष विचार और सुखी दांपत्य जीवन हेतु सटीक परामर्श।"
+  },
+  {
+    icon: "💼",
+    title: "करियर व व्यापार",
+    desc: "नौकरी, पदोन्नति, व्यापार विस्तार, धन योग और शुभ समय चयन के लिए मार्गदर्शन।"
+  },
+  {
+    icon: "🏠",
+    title: "वास्तु परामर्श",
+    desc: "घर, प्लॉट, दुकान और कार्यालय के वास्तु दोष का बिना तोड़-फोड़ सरल समाधान।"
+  },
+  {
+    icon: "💎",
+    title: "राशि रत्न परामर्श",
+    desc: "कुंडली व ग्रह बल के अनुसार उपयुक्त एवं प्रभावी रत्न (पन्ना, पुखराज आदि) का चयन।"
+  },
+  {
+    icon: "✨",
+    title: "मैग्नीफाइड हीलिंग",
+    desc: "ऊर्जा संतुलन, मानसिक शांति और सकारात्मक जीवन प्रवाह हेतु आध्यात्मिक हीलिंग।"
+  },
+  {
+    icon: "🙌",
+    title: "रेकी हीलिंग",
+    desc: "तनाव मुक्ति, आंतरिक संतुलन और सकारात्मक ऊर्जा जागरण के लिए रेकी परामर्श।"
+  },
+  {
+    icon: "🪔",
+    title: "उपाय व ग्रह शांति",
+    desc: "कालसर्प, पितृ दोष, नवग्रह शांति और जीवन की बाधाओं हेतु सरल वैदिक उपाय।"
+  }
+];
+
+const rashis = [
+  { symbol: "♈", name: "मेष", en: "Aries" },
+  { symbol: "♉", name: "वृषभ", en: "Taurus" },
+  { symbol: "♊", name: "मिथुन", en: "Gemini" },
+  { symbol: "♋", name: "कर्क", en: "Cancer" },
+  { symbol: "♌", name: "सिंह", en: "Leo" },
+  { symbol: "♍", name: "कन्या", en: "Virgo" },
+  { symbol: "♎", name: "तुला", en: "Libra" },
+  { symbol: "♏", name: "वृश्चिक", en: "Scorpio" },
+  { symbol: "♐", name: "धनु", en: "Sagittarius" },
+  { symbol: "♑", name: "मकर", en: "Capricorn" },
+  { symbol: "♒", name: "कुंभ", en: "Aquarius" },
+  { symbol: "♓", name: "मीन", en: "Pisces" }
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम",
+  alternateName: "astro आचार्य",
+  url: siteUrl,
+  telephone: `+91${phone}`,
+  description:
+    "आचार्य आकाश शास्त्री (साहित्य आचार्य) द्वारा 15 वर्षों से निरंतर वैदिक ज्योतिष, कुंडली विश्लेषण, वास्तु, राशि रत्न, मैग्नीफाइड हीलिंग एवं रेकी परामर्श।",
+  founder: {
+    "@type": "Person",
+    name: "आचार्य आकाश शास्त्री",
+    jobTitle: "साहित्य आचार्य एवं ज्योतिष आचार्य"
+  },
+  address: [
+    {
+      "@type": "PostalAddress",
+      streetAddress: "सरधना रोड, पोहल्ली",
+      addressLocality: "मेरठ",
+      addressRegion: "उत्तर प्रदेश",
+      addressCountry: "IN"
+    },
+    {
+      "@type": "PostalAddress",
+      streetAddress: "Plot No. 297, Sec 12",
+      addressLocality: "Greater Noida West",
+      addressRegion: "उत्तर प्रदेश",
+      addressCountry: "IN"
+    }
+  ],
+  sameAs: [youtubeUrl, instagramUrl]
+};
 ---
 
+<!DOCTYPE html>
 <html lang="hi">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>श्री बालाजी सेवा धाम | ज्योतिष कार्यालय</title>
-  <meta name="description" content="श्री बालाजी सेवा धाम - कुंडली, राशिफल, वास्तु, उपाय और ज्योतिष परामर्श सेवा" />
+  <title>श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम | आचार्य आकाश शास्त्री</title>
+  <meta name="description" content="आचार्य आकाश शास्त्री (साहित्य आचार्य) द्वारा 15 वर्षों से निरंतर ज्योतिष, कुंडली विश्लेषण, विवाह मिलान, वास्तु, राशि रत्न, मैग्नीफाइड हीलिंग और रेकी परामर्श। मेरठ, ग्रेटर नोएडा वेस्ट व ऑनलाइन उपलब्ध।" />
+  <link rel="canonical" href={`${siteUrl}/`} />
+
+  <!-- WhatsApp & Social Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम | astro आचार्य" />
+  <meta property="og:description" content="डर नहीं, सेवा और सही दिशा — आचार्य आकाश शास्त्री द्वारा वैदिक ज्योतिष, वास्तु, राशि रत्न, मैग्नीफाइड हीलिंग व रेकी परामर्श।" />
+  <meta property="og:url" content={`${siteUrl}/`} />
+  <meta name="theme-color" content="#6b1d0e" />
+
+  <!-- Devanagari Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi:ital@0;1&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+
   <style>
-    *{margin:0;padding:0;box-sizing:border-box;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-    body{background:#fff7ed;color:#1c1917}
-    header{position:sticky;top:0;background:#7c2d12;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;z-index:10;box-shadow:0 4px 20px rgba(0,0,0,.2)}
-    .logo{font-size:20px;font-weight:800;line-height:1.2}
-    .logo small{display:block;font-size:12px;font-weight:500;opacity:.9}
-    nav{display:flex;gap:16px}
-    nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
-    .hero{background:linear-gradient(135deg,#7c2d12,#ea580c,#f59e0b);color:#fff;text-align:center;padding:70px 20px}
-    .hero h1{font-size:42px;line-height:1.15;margin-bottom:14px}
-    .hero p{font-size:18px;max-width:700px;margin:0 auto 26px;line-height:1.6}
-    .btn{display:inline-block;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;margin:6px}
-    .btn-call{background:#fff;color:#7c2d12}
-    .btn-wa{background:#22c55e;color:#fff}
-    .btn-book{background:#1c1917;color:#fff;box-shadow:0 4px 15px rgba(0,0,0,.35)}
-    section{max-width:1100px;margin:auto;padding:55px 20px}
-    h2{text-align:center;font-size:32px;color:#7c2d12;margin-bottom:10px}
-    .sub{text-align:center;color:#57534e;margin-bottom:32px}
-    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
-    .card{background:#fff;padding:26px;border-radius:20px;box-shadow:0 10px 30px rgba(124,45,18,.12);text-align:center}
-    .card .icon{font-size:42px;margin-bottom:12px}
-    .card h3{color:#9a3412;margin-bottom:10px;font-size:20px}
-    .card p{color:#57534e;line-height:1.6}
-    .rashi{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:14px}
-    .rashi div{background:#fff;border:2px solid #fed7aa;padding:18px 10px;border-radius:16px;text-align:center;font-weight:700;color:#7c2d12}
-    .about{background:#fff;border-radius:24px;padding:34px;line-height:1.8;box-shadow:0 10px 30px rgba(0,0,0,.08);text-align:center}
-    footer{background:#431407;color:#fff;text-align:center;padding:34px 20px;line-height:1.8}
-    footer a{color:#fdba74;text-decoration:none;font-weight:700}
-    .float-wa{position:fixed;right:18px;bottom:18px;background:#22c55e;color:#fff;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:30px;text-decoration:none;box-shadow:0 10px 25px rgba(0,0,0,.3);z-index:20}
-    @media(max-width:700px){
-      header{flex-direction:column;gap:10px}
-      nav{flex-wrap:wrap;justify-content:center}
-      .hero h1{font-size:32px}
+    :root {
+      --maroon: #4a120a;
+      --maroon-deep: #320b05;
+      --saffron: #b45309;
+      --saffron-bright: #ea580c;
+      --gold: #f59e0b;
+      --gold-soft: #fde68a;
+      --cream: #fffaf3;
+      --cream-card: #ffffff;
+      --border-warm: #f3d6b6;
+      --text-main: #1c1917;
+      --text-muted: #57534e;
+      --wa-green: #16a34a;
+      --wa-green-dark: #15803d;
+      --shadow-soft: 0 10px 30px rgba(74, 18, 10, 0.08);
+      --shadow-hover: 0 16px 38px rgba(180, 83, 9, 0.16);
     }
-  </style>
-</head>
-<body>
 
-<header>
-  <div class="logo">🙏 श्री बालाजी सेवा धाम <small>ज्योतिष कार्यालय</small></div>
-  <nav>
-    <a href="/">Home</a>
-    <a href="/services">Services</a>
-    <a href="/about">About</a>
-    <a href="/dakshina">Dakshina</a>
-    <a href="/contact">Contact</a>
-  </nav>
-</header>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-<div class="hero">
-  <h1>जय श्री बालाजी 🙏<br/>सच्चा ज्योतिष, सही मार्गदर्शन</h1>
-  <p>कुंडली विश्लेषण, राशिफल, वास्तु, विवाह, करियर, व्यापार और जीवन की समस्याओं के लिए सरल व स्पष्ट परामर्श। डर नहीं, सेवा और सही दिशा।</p>
-  <a class="btn btn-book" href={calendly} target="_blank">📅 परामर्श बुक करें - Google Meet</a>
-  <a class="btn btn-call" href={`tel:+91${phone}`}>📞 कॉल करें: {phone}</a>
-  <a class="btn btn-wa" href={whatsapp} target="_blank">💬 WhatsApp पर बात करें</a>
-</div>
+    html { scroll-behavior: smooth; }
 
-<section>
-  <h2>हमारी सेवाएं</h2>
-  <p class="sub">आपकी समस्या के अनुसार सही उपाय और मार्गदर्शन</p>
-  <div class="grid">
-    <div class="card"><div class="icon">🔮</div><h3>कुंडली विश्लेषण</h3><p>जन्म कुंडली देखकर ग्रह, दशा और भविष्य का स्पष्ट विश्लेषण।</p></div>
-    <div class="card"><div class="icon">💑</div><h3>विवाह मिलान</h3><p>गुण मिलान, मांगलिक दोष और विवाह संबंधी परामर्श।</p></div>
-    <div class="card"><div class="icon">💼</div><h3>करियर व व्यापार</h3><p>नौकरी, व्यापार, धन और तरक्की के लिए ज्योतिष उपाय।</p></div>
-    <div class="card"><div class="icon">🏠</div><h3>वास्तु परामर्श</h3><p>घर, दुकान और कार्यालय के वास्तु दोष का सरल समाधान।</p></div>
-    <div class="card"><div class="icon">🪔</div><h3>उपाय व पूजा</h3><p>ग्रह शांति, कालसर्प, पितृ दोष आदि के लिए उपाय।</p></div>
-    <div class="card"><div class="icon">📅</div><h3>दैनिक राशिफल</h3><p>रोज का राशिफल और शुभ मुहूर्त की जानकारी।</p></div>
-  </div>
-</section>
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background: var(--cream);
+      color: var(--text-main);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
 
-<section>
-  <h2>12 राशियां</h2>
-  <p class="sub">अपनी राशि चुनें</p>
-  <div class="rashi">
-    <div>♈<br/>मेष</div><div>♉<br/>वृषभ</div><div>♊<br/>मिथुन</div><div>♋<br/>कर्क</div>
-    <div>♌<br/>सिंह</div><div>♍<br/>कन्या</div><div>♎<br/>तुला</div><div>♏<br/>वृश्चिक</div>
-    <div>♐<br/>धनु</div><div>♑<br/>मकर</div><div>♒<br/>कुंभ</div><div>♓<br/>मीन</div>
-  </div>
-</section>
+    h1, h2, .brand-title {
+      font-family: 'Tiro Devanagari Hindi', 'Noto Sans Devanagari', serif;
+    }
 
-<section>
-  <h2>हमारे बारे में</h2>
-  <p class="sub">सेवा ही हमारा उद्देश्य है</p>
-  <div class="about">
-    <p>श्री बालाजी सेवा धाम में हर व्यक्ति को धैर्य और जिम्मेदारी के साथ सुना जाता है। हमारा प्रयास है कि आपको डराया न जाए, बल्कि आपकी कुंडली के अनुसार साफ, सरल और सही मार्गदर्शन दिया जाए।</p>
-    <br/>
-    <p><b>परामर्श के लिए संपर्क करें:</b> <a href={`tel:+91${phone}`}>{phone}</a></p>
-    <br/>
-    <a class="btn btn-book" href={calendly} target="_blank">📅 ऑनलाइन परामर्श बुक करें</a>
-  </div>
-</section>
+    a { color: inherit; }
 
-<footer>
-  <p><b>श्री बालाजी सेवा धाम</b></p>
-  <p>📞 <a href={`tel:+91${phone}`}>{phone}</a> | 💬 <a href={whatsapp} target="_blank">WhatsApp</a> | 📅 <a href={calendly} target="_blank">परामर्श बुक करें</a></p>
-  <p>© 2026 श्री बालाजी सेवा धाम | सर्वाधिकार सुरक्षित</p>
-</footer>
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(74, 18, 10, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.22);
+    }
 
-<a class="float-wa" href={whatsapp} target="_blank" aria-label="WhatsApp">💬</a>
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
 
-</body>
-</html>
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      border: 2px solid var(--gold-soft);
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #fff7ed;
+    }
+
+    .brand-sub {
+      display: block;
+      font-family: 'Noto Sans Devanagari', sans-serif;
+      font-size: 11.5px;
+      color: var(--gold-soft);
+      font-weight: 500;
+      letter-spacing: 0.2px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: 1px solid rgba(253, 230, 138, 0.45);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 20px;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    nav a {
+      color: #ffedd5;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    nav a:hover, nav a.active {
+      background: rgba(245, 158, 11, 0.22);
+      color: #fff;
+    }
+
+    nav a.nav-cta {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      color: #fff;
+      padding: 8px 16px;
+      margin-left: 6px;
+      box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+    }
+
+    nav a.nav-cta:hover {
+      filter: brightness(1.08);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(251, 191, 36, 0.22), transparent 40%),
+        radial-gradient(circle at 82% 80%, rgba(234, 88, 12, 0.3), transparent 45%),
+        linear-gradient(155deg, #3a0d07 0%, #6b1d0e 48%, #b45309 100%);
+      color: #fff;
+      text-align: center;
+      padding: 72px 20px 64px;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(253, 230, 138, 0.14) 1px, transparent 1px);
+      background-size: 26px 26px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(253, 230, 138, 0.55);
+      color: var(--gold-soft);
+      padding: 7px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      line-height: 1.24;
+      margin-bottom: 12px;
+      color: #fff;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.3);
+    }
+
+    .hero-acharya {
+      font-size: clamp(17px, 2.4vw, 22px);
+      color: var(--gold-soft);
+      font-weight: 700;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      font-size: clamp(15.5px, 2vw, 18px);
+      color: #ffedd5;
+      max-width: 720px;
+      margin: 0 auto 30px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 15.5px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+
+    .btn-book {
+      background: linear-gradient(135deg, #fde68a, #f59e0b);
+      color: var(--maroon-deep);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+    }
+
+    .btn-wa {
+      background: var(--wa-green);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(22, 163, 74, 0.35);
+    }
+
+    .btn-call {
+      background: rgba(255, 255, 255, 0.96);
+      color: var(--maroon);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--saffron);
+      color: var(--maroon);
+    }
+
+    .btn-outline:hover {
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #fff;
+    }
+
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(253, 230, 138, 0.3);
+      border-radius: 20px;
+      padding: 18px 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-size: 20px;
+      color: var(--gold-soft);
+      font-weight: 800;
+    }
+
+    .stat-item span {
+      font-size: 13px;
+      color: #ffedd5;
+    }
+
+    /* Sections */
+    .section-wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 64px 20px;
+    }
+
+    .section-alt {
+      background: linear-gradient(180deg, #fff3e4 0%, #fffaf3 100%);
+      border-top: 1px solid var(--border-warm);
+      border-bottom: 1px solid var(--border-warm);
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 38px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      color: var(--saffron);
+      font-weight: 700;
+      font-size: 13.5px;
+      letter-spacing: 0.4px;
+      margin-bottom: 6px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(27px, 3.8vw, 38px);
+      color: var(--maroon);
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 16px;
+    }
+
+    .divider {
+      width: 68px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--saffron-bright), var(--gold));
+      margin: 12px auto 0;
+      border-radius: 99px;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .service-card {
+      background: var(--cream-card);
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--gold);
+    }
+
+    .service-icon {
+      width: 62px;
+      height: 62px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff3e4, #fde68a);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+    }
+
+    .service-card h3 {
+      color: var(--maroon);
+      font-size: 19px;
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .service-card p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+      margin-bottom: 16px;
+    }
+
+    .service-link {
+      display: inline-block;
+      color: var(--saffron-bright);
+      font-weight: 700;
+      font-size: 14px;
+      text-decoration: none;
+    }
+
+    .service-link:hover { text-decoration: underline; }
+
+    .section-cta {
+      text-align: center;
+      margin-top: 32px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    /* Quick Portals Strip */
+    .quick-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .quick-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 18px 20px;
+      text-decoration: none;
+      box-shadow: var(--shadow-soft);
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .quick-box:hover {
+      transform: translateY(-3px);
+      border-color: var(--saffron-bright);
+    }
+
+    .quick-box span.q-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .quick-box strong {
+      display: block;
+      color: var(--maroon);
+      font-size: 16px;
+    }
+
+    .quick-box small {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Rashi */
+    .rashi-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 14px;
+    }
+
+    .rashi-card {
+      background: #fff;
+      border: 1.5px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 18px 10px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--maroon);
+      box-shadow: 0 4px 14px rgba(74, 18, 10, 0.05);
+      transition: transform 0.2s, background 0.2s, border-color 0.2s, color 0.2s;
+    }
+
+    .rashi-card:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #7c2d12, #b45309);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .rashi-symbol {
+      display: block;
+      font-size: 28px;
+      margin-bottom: 4px;
+    }
+
+    .rashi-name {
+      display: block;
+      font-weight: 700;
+      font-size: 15.5px;
+    }
+
+    .rashi-en {
+      display: block;
+      font-size: 11.5px;
+      opacity: 0.72;
+    }
+
+    /* Process */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .step-card {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+      position: relative;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .step-num {
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--maroon), var(--saffron-bright));
+      color: #fff;
+      font-weight: 800;
+      font-size: 19px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 14px;
+    }
+
+    .step-card h3 {
+      color: var(--maroon);
+      font-size: 19px;
+      margin-bottom: 8px;
+    }
+
+    .step-card p {
+      color: var(--text-muted);
+      font-size: 14.5px;
+    }
+
+    /* About */
+    .about-card {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-top: 5px solid var(--saffron-bright);
+      border-radius: 24px;
+      padding: 40px 36px;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    .about-card h3 {
+      font-family: 'Tiro Devanagari Hindi', serif;
+      font-size: 28px;
+      color: var(--maroon);
+      margin-bottom: 6px;
+    }
+
+    .about-role {
+      color: var(--saffron);
+      font-weight: 700;
+      margin-bottom: 14px;
+      font-size: 15.5px;
+    }
+
+    .about-card p {
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      font-size: 15.5px;
+    }
+
+    .badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 16px 0 22px;
+    }
+
+    .badge {
+      background: #fff3e4;
+      color: var(--maroon);
+      border: 1px solid var(--border-warm);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .about-side {
+      background: linear-gradient(155deg, #4a120a, #8a2c0f);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px 22px;
+      text-align: center;
+    }
+
+    .about-side .om-circle {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      margin: 0 auto 14px;
+      background: rgba(253, 230, 138, 0.16);
+      border: 2px solid var(--gold-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      color: var(--gold-soft);
+    }
+
+    .about-side h4 {
+      font-size: 20px;
+      color: var(--gold-soft);
+      margin-bottom: 8px;
+    }
+
+    .about-side p {
+      color: #ffedd5;
+      font-size: 14.5px;
+      margin-bottom: 18px;
+    }
+
+    /* Offices */
+    .office-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .office-card {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 20px;
+      padding: 26px 24px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .office-tag {
+      display: inline-block;
+      background: #fff3e4;
+      color: var(--saffron-bright);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .office-card h3 {
+      color: var(--maroon);
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .office-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      margin-bottom: 6px;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details.faq-item {
+      background: #fff;
+      border: 1px solid var(--border-warm);
+      border-radius: 16px;
+      padding: 18px 22px;
+      box-shadow: 0 4px 12px rgba(74, 18, 10, 0.04);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      color: var(--maroon);
+      cursor: pointer;
+      font-size: 16px;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker { display: none; }
+
+    details.faq-item summary::after {
+      content: "+";
+      font-size: 22px;
+      color: var(--saffron-bright);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after { content: "−"; }
+
+ 
