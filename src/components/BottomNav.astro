@@ -1,5 +1,68 @@
-import { defineConfig } from 'astro/config';
+---
+const pathname = Astro.url.pathname;
+const normalize = (p: string) => p.replace(/\/+$/, "") || "/";
+const currentPath = normalize(pathname);
 
-export default defineConfig({
-  site: 'https://www.shribalajisevadham.com',
-});
+const links = [
+  { href: "/", label: "होम", icon: "🏠" },
+  { href: "/services", label: "सेवाएं", icon: "🪔" },
+  { href: "/about", label: "परिचय", icon: "🙏" },
+  { href: "/pay", label: "दक्षिणा", icon: "💳" },
+  { href: "/contact", label: "संपर्क", icon: "📞" },
+];
+---
+
+<nav class="bottom-nav" aria-label="मोबाइल नेविगेशन">
+  {links.map((link) => {
+    const isActive = currentPath === normalize(link.href);
+    return (
+      <a
+        href={link.href}
+        class={isActive ? "active" : ""}
+        aria-current={isActive ? "page" : undefined}
+      >
+        <span class="icon" aria-hidden="true">{link.icon}</span>
+        <span>{link.label}</span>
+      </a>
+    );
+  })}
+</nav>
+
+<style>
+  .bottom-nav {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 999;
+    display: flex;
+    justify-content: space-around;
+    background: #fffdf9;
+    border-top: 1px solid #ead0b5;
+    box-shadow: 0 -4px 20px rgba(58, 13, 7, 0.08);
+    padding: 8px 4px calc(8px + env(safe-area-inset-bottom));
+  }
+  .bottom-nav a {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    text-decoration: none;
+    color: #5a3826;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .bottom-nav .icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+  .bottom-nav a.active {
+    color: #c84b00;
+  }
+  @media (min-width: 768px) {
+    .bottom-nav {
+      display: none;
+    }
+  }
+</style>
