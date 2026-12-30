@@ -1,67 +1,228 @@
 ---
-import BottomNav from '../components/BottomNav.astro';
-
 interface Props {
-  title?: string;
+  title: string;
   description?: string;
-  image?: string;
 }
 
 const {
-  title = "श्री बालाजी सेवा धाम | आचार्य आकाश शास्त्री",
-  description = "ज्योतिष, वास्तु, राशि रत्न परामर्श एवं सेवा धाम — मेरठ व ग्रेटर नोएडा वेस्ट।",
-  image = "/og-image.jpg",
+  title,
+  description = "आचार्य आकाश शास्त्री (साहित्य आचार्य) द्वारा स्पष्ट, प्रामाणिक वैदिक ज्योतिष, कुंडली विश्लेषण, वास्तु, रत्न परामर्श एवं सरल उपाय। श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम।"
 } = Astro.props;
-
-const baseSite = Astro.site ?? new URL("https://www.shribalajisevadham.com");
-const canonicalUrl = new URL(Astro.url.pathname, baseSite).href;
-const imageUrl = new URL(image, baseSite).href;
 ---
+
 <!doctype html>
 <html lang="hi">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="canonical" href={canonicalUrl} />
-    <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalUrl} />
+    <meta name="author" content="आचार्य आकाश शास्त्री" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={imageUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet" />
   </head>
   <body>
-    <slot />
-    <BottomNav />
+    <!-- Header / Navigation -->
+    <header class="site-header">
+      <div class="container nav-container">
+        <a href="/" class="brand">
+          <span class="brand-main">astro आचार्य</span>
+          <span class="brand-sub">श्री बालाजी ज्योतिष कार्यालय</span>
+        </a>
+
+        <nav class="nav-links" aria-label="मुख्य नेविगेशन">
+          <a href="/">होम</a>
+          <a href="/about">परिचय</a>
+          <a href="/services">सेवाएं</a>
+          <a href="/panchang">पंचांग</a>
+          <a href="/remedies">उपाय</a>
+          <a href="/dakshina">दक्षिणा</a>
+          <a href="/contact" class="nav-cta">संपर्क करें</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Main Page Content -->
+    <main>
+      <slot />
+    </main>
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div>
+          <h3>श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम</h3>
+          <p>
+            आचार्य आकाश शास्त्री (साहित्य आचार्य)<br />
+            15 वर्षों से निरन्तर वैदिक ज्योतिष एवं वास्तु सेवा।
+          </p>
+        </div>
+
+        <div>
+          <h4>मुख्य लिंक</h4>
+          <ul class="footer-links">
+            <li><a href="/">होम</a></li>
+            <li><a href="/about">परिचय</a></li>
+            <li><a href="/services">सेवाएं</a></li>
+            <li><a href="/panchang">पंचांग</a></li>
+            <li><a href="/remedies">उपाय</a></li>
+            <li><a href="/dakshina">दक्षिणा</a></li>
+            <li><a href="/contact">संपर्क</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>संपर्क एवं कार्यालय</h4>
+          <p>
+            <strong>मेरठ:</strong> ग्राम पंचायत पोहल्ली, सरधना रोड, मेरठ (उ.प्र.)<br />
+            <strong>ग्रेटर नोएडा वेस्ट:</strong> Plot No. 297, Sec 12 (माह के आखिरी शनिवार)<br />
+            <strong>कॉल:</strong> <a href="tel:9837346108">9837346108</a><br />
+            <strong>व्हाट्सएप:</strong> <a href="https://wa.me/918958892468" target="_blank">8958892468</a><br />
+            <strong>ईमेल:</strong> <a href="mailto:akashvats189@gmail.com">akashvats189@gmail.com</a>
+          </p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© {new Date().getFullYear()} श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम • astro आचार्य</p>
+      </div>
+    </footer>
   </body>
 </html>
 
 <style is:global>
-  * { box-sizing: border-box; }
-  html {
-    scroll-behavior: smooth;
-    background-color: #3a0d07;
+  :root {
+    --primary: #7c2d12;
+    --primary-hover: #9a3412;
+    --accent: #d97706;
+    --bg-light: #fffbeb;
+    --text-dark: #1f2937;
+    --text-muted: #4b5563;
+    --white: #ffffff;
+    --border: #e5e7eb;
   }
-  body {
+
+  * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Noto Sans Devanagari', system-ui, sans-serif;
-    background: #fdf3e4;
-    color: #2b1608;
-    -webkit-font-smoothing: antialiased;
   }
-  @media (max-width: 767px) {
-    body {
-      padding-bottom: calc(78px + env(safe-area-inset-bottom));
-    }
+
+  body {
+    font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+    color: var(--text-dark);
+    background: var(--white);
+    line-height: 1.6;
   }
-  a { text-decoration: none; color: inherit; }
-  img { max-width: 100%; display: block; }
-  button, input, select, textarea { font-family: 'Noto Sans Devanagari', sans-serif; }
+
+  .container {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+
+  /* Header */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid #fde68a;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 70px;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .brand {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand-main {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1.1;
+  }
+  .brand-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+  }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-dark);
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.2s ease;
+  }
+  .nav-links a:hover {
+    color: var(--primary);
+  }
+  .nav-cta {
+    background: var(--primary);
+    color: var(--white) !important;
+    padding: 8px 16px;
+    border-radius: 6px;
+  }
+  .nav-cta:hover {
+    background: var(--primary-hover);
+  }
+
+  /* Footer */
+  .site-footer {
+    background: #1f2937;
+    color: #e5e7eb;
+    padding: 50px 0 20px;
+    margin-top: 40px;
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 32px;
+    margin-bottom: 30px;
+  }
+  .site-footer h3,
+  .site-footer h4 {
+    color: #fbbf24;
+    margin-bottom: 12px;
+  }
+  .site-footer p,
+  .site-footer a {
+    font-size: 0.92rem;
+    color: #d1d5db;
+    text-decoration: none;
+    line-height: 1.8;
+  }
+  .site-footer a:hover {
+    color: #fbbf24;
+  }
+  .footer-links {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .footer-bottom {
+    border-top: 1px solid #374151;
+    text-align: center;
+    padding-top: 18px;
+    font-size: 0.85rem;
+    color: #9ca3af;
+  }
 </style>
