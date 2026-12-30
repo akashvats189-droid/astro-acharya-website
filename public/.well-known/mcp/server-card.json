@@ -1,0 +1,11 @@
+{
+  "name": "Shri Balaji Jyotish Karyalaya Evam Sewa Dham",
+  "version": "1.0.0",
+  "description": "Astrology, Vastu, gemstone guidance, and online consultation info.",
+  "homepage": "https://www.shribalajisevadham.com/",
+  "capabilities": {
+    "tools": false,
+    "resources": true,
+    "prompts": false
+  }
+}
