@@ -1,63 +1,144 @@
 ---
-import Layout from "../layouts/Layout.astro";
+import Layout from '../layouts/Layout.astro';
 ---
-<Layout title="आज का पूरा पंचांग | श्री बालाजी सेवा धाम">
-<style>
-.hero{background:linear-gradient(90deg,#ff7a00,#e91e63);text-align:center;padding:38px 16px;color:#fff}
-.hero h1{font-size:34px;margin:0}
-.hero p{opacity:.95}
-.wrap{max-width:760px;margin:18px auto;padding:0 14px 40px}
-.card{background:#1d1433;border:1px solid #5a3a2a;border-radius:18px;padding:20px;margin-bottom:18px;color:#fff}
-input[type=date]{width:100%;padding:15px;border-radius:12px;border:0;font-size:18px;box-sizing:border-box}
-button{width:100%;padding:16px;margin-top:14px;border:0;border-radius:12px;background:#ff7a00;color:#fff;font-size:19px;font-weight:700}
-.date{text-align:center;color:#ffd166;font-size:28px;font-weight:800}
-.sub{text-align:center;margin-top:10px}
-.row{display:flex;justify-content:space-between;gap:16px;padding:13px 2px;border-bottom:1px solid rgba(255,255,255,.12);font-size:18px}
-.row b{color:#ffd166;min-width:130px}
-.row span{text-align:right;flex:1}
-h2{margin-top:0}
-</style>
 
-<div class="hero">
-  <h1>🕉️ आज का पूरा पंचांग</h1>
-  <p>श्री बालाजी सेवा धाम • मेरठ, उत्तर प्रदेश</p>
-</div>
+<Layout
+  title="दैनिक पंचांग एवं शुभ मुहूर्त | श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम"
+  description="आचार्य आकाश शास्त्री (साहित्य आचार्य) द्वारा दैनिक पंचांग, तिथि, नक्षत्र, योग, करण, शुभ मुहूर्त और राहुकाल की सटीक जानकारी।"
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>दैनिक पंचांग एवं शुभ मुहूर्त</h1>
+      <p>तिथि, नक्षत्र, योग, करण एवं मांगलिक कार्यों के लिए प्रामाणिक वैदिक पंचांग मार्गदर्शन</p>
+    </div>
+  </section>
 
-<div class="wrap">
-  <div class="card">
-    <label>तारीख चुनें</label>
-    <input type="date" id="d">
-    <button onclick="show()">पंचांग देखें</button>
-  </div>
+  <section class="panchang-section">
+    <div class="container">
+      <!-- Today's Quick Summary Box -->
+      <div class="panchang-intro-card">
+        <h2>आज का पंचांग कैसे देखें?</h2>
+        <p>
+          पंचांग में सूर्योदय और स्थान के अनुसार तिथि, नक्षत्र और शुभ मुहूर्त का समय बदलता है। नीचे पंचांग के पाँच प्रमुख अंग दिए गए हैं जिनका उपयोग किसी भी शुभ कार्य से पहले किया जाता है। अपने शहर के अनुसार सटीक <strong>विवाह, गृह प्रवेश, नामकरण या व्यापार मुहूर्त</strong> जानने के लिए सीधे संपर्क करें।
+        </p>
+      </div>
 
-  <div class="card">
-    <div class="date" id="dateText"></div>
-    <div class="sub">विक्रम संवत 2083 • शक संवत 1948 • कृष्ण पक्ष</div>
-  </div>
+      <!-- Five Limbs of Panchang -->
+      <div class="panchang-grid">
+        <div class="panchang-card">
+          <h3>तिथि</h3>
+          <p>सूर्य और चंद्रमा के अंतर से बनने वाली तिथि व्रत, त्योहार और शुभ कार्यों के निर्णय का मुख्य आधार होती है।</p>
+        </div>
 
-  <div class="card">
-    <h2>📿 पंचांग के 5 अंग</h2>
-    <div class="row"><b>वार</b><span id="vaar"></span></div>
-    <div class="row"><b>तिथि</b><span>कृष्ण पक्ष चतुर्थी</span></div>
-    <div class="row"><b>नक्षत्र</b><span>आश्लेषा</span></div>
-    <div class="row"><b>योग</b><span>विष्कुम्भ</span></div>
-    <div class="row"><b>करण</b><span>तैतिल</span></div>
-    <div class="row"><b>चंद्र राशि</b><span>कर्क</span></div>
-    <div class="row"><b>सूर्य राशि</b><span>धनु</span></div>
-    <div class="row"><b>पक्ष</b><span>कृष्ण पक्ष</span></div>
-  </div>
-</div>
+        <div class="panchang-card">
+          <h3>वार</h3>
+          <p>सप्ताह के सातों दिन अलग-अलग ग्रहों और ऊर्जाओं से जुड़े हैं, जिनका ध्यान यात्रा और महत्वपूर्ण निर्णयों में रखा जाता है।</p>
+        </div>
 
-<script is:inline>
-const days=["रविवार","सोमवार","मंगलवार","बुधवार","गुरुवार","शुक्रवार","शनिवार"];
-const months=["जनवरी","फरवरी","मार्च","अप्रैल","मई","जून","जुलाई","अगस्त","सितंबर","अक्टूबर","नवंबर","दिसंबर"];
-function show(){
-  const v=document.getElementById('d').value;
-  const dt=v?new Date(v+"T12:00:00"):new Date();
-  document.getElementById('vaar').textContent=days[dt.getDay()];
-  document.getElementById('dateText').textContent=days[dt.getDay()]+", "+dt.getDate()+" "+months[dt.getMonth()]+" "+dt.getFullYear();
-}
-document.getElementById('d').value=new Date().toISOString().slice(0,10);
-show();
-</script>
+        <div class="panchang-card">
+          <h3>नक्षत्र</h3>
+          <p>27 नक्षत्रों में से प्रत्येक का अपना विशिष्ट स्वभाव होता है, जो नामकरण, विवाह और गृह प्रवेश के लिए अत्यंत महत्वपूर्ण है।</p>
+        </div>
+
+        <div class="panchang-card">
+          <h3>योग</h3>
+          <p>सूर्य और चंद्रमा के स्पष्ट मान के योग से बनने वाले 27 योग कार्य की सफलता और शुभता को दर्शाते हैं।</p>
+        </div>
+
+        <div class="panchang-card">
+          <h3>करण</h3>
+          <p>तिथि के आधे भाग को करण कहते हैं। किसी भी नए कार्य की शुरुआत में भद्रा और शुभ करण का विचार किया जाता है।</p>
+        </div>
+
+        <div class="panchang-card highlight-card">
+          <h3>शुभ मुहूर्त एवं राहुकाल</h3>
+          <p>किसी भी बड़े कार्य के लिए अभिजीत मुहूर्त व शुभ चौघड़िया का चयन करें और राहुकाल में महत्वपूर्ण शुरुआत से बचें।</p>
+        </div>
+      </div>
+
+      <!-- Consultation Box -->
+      <div class="muhurat-cta">
+        <h3>क्या आपको विवाह, गृह प्रवेश या किसी शुभ कार्य का मुहूर्त निकलवाना है?</h3>
+        <p>अपने स्थान और जन्म नाम के अनुसार सटीक मुहूर्त जानने के लिए आचार्य जी से संपर्क करें।</p>
+        <div class="cta-buttons">
+          <a href="https://wa.me/918958892468?text=नमस्कार%20आचार्य%20जी,%20मुझे%20शुभ%20मुहूर्त%20के%20बारे%20में%20जानकारी%20चाहिए।" target="_blank" rel="noopener" class="btn btn-primary">व्हाट्सएप पर पूछें</a>
+          <a href="/remedies" class="btn btn-outline">वैदिक उपाय देखें</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </Layout>
+
+<style>
+  .page-header {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    padding: 55px 0 45px;
+    text-align: center;
+    border-bottom: 1px solid #fde68a;
+  }
+  .page-header h1 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .page-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  .panchang-section {
+    padding: 60px 0;
+  }
+  .panchang-intro-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 26px 30px;
+    margin-bottom: 36px;
+  }
+  .panchang-intro-card h2 {
+    color: var(--primary);
+    font-size: 1.4rem;
+    margin-bottom: 10px;
+  }
+  .panchang-intro-card p {
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin: 0;
+  }
+
+  .panchang-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 22px;
+    margin-bottom: 45px;
+  }
+  .panchang-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .panchang-card.highlight-card {
+    background: #fafaf9;
+    border-color: var(--accent);
+  }
+  .panchang-card h3 {
+    color: var(--primary);
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+  }
+  .panchang-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.65;
+    margin: 0;
+  }
+
+  .muhurat-cta {
+    background: var(--primary);
+    color: var(--white);
+    border-radius: 12px;
+    padding: 40px 24px;
+    text-align: center;
+  }
