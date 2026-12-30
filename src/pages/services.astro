@@ -1,163 +1,181 @@
 ---
-const phone = "8958892468";
+import Layout from '../layouts/Layout.astro';
 ---
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Services | Shri Balaji Jyotish Karyalay</title>
+
+<Layout
+  title="हमारी सेवाएं | श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम"
+  description="आचार्य आकाश शास्त्री (साहित्य आचार्य) द्वारा प्रदान की जाने वाली सेवाएं: कुंडली विश्लेषण, विवाह मिलान, वास्तु परामर्श, रत्न परामर्श, रेकी और मैग्नीफाइड हीलिंग।"
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>हमारी ज्योतिष एवं आध्यात्मिक सेवाएं</h1>
+      <p>वैदिक सिद्धांतों, अनुभव और व्यावहारिक दृष्टिकोण पर आधारित स्पष्ट मार्गदर्शन</p>
+    </div>
+  </section>
+
+  <section class="services-list-section">
+    <div class="container">
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <h2>1. जन्म कुंडली विश्लेषण</h2>
+          <p>
+            करियर, व्यापार, शिक्षा, स्वास्थ्य, धन और परिवार से जुड़े प्रश्नों का ग्रहों और दशाओं के आधार पर सूक्ष्म एवं स्पष्ट विश्लेषण।
+          </p>
+          <a href="/contact" class="card-btn">परामर्श लें →</a>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <h2>2. कुंडली मिलान (विवाह हेतु)</h2>
+          <p>
+            केवल गुण मिलान ही नहीं, बल्कि दोनों कुंडलियों के ग्रह बल, नाड़ी, मांगलिक स्थिति और दांपत्य सुख का गहन अध्ययन।
+          </p>
+          <a href="/contact" class="card-btn">परामर्श लें →</a>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <h2>3. वास्तु परामर्श</h2>
+          <p>
+            नए या पुराने घर, प्लॉट, दुकान और ऑफिस के लिए बिना तोड़-फोड़ वाले सरल, व्यावहारिक और प्रभावी वास्तु सुधार।
+          </p>
+          <a href="/contact" class="card-btn">परामर्श लें →</a>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <h2>4. रत्न एवं रुद्राक्ष परामर्श</h2>
+          <p>
+            लग्न, ग्रह स्थिति और महादशा के अनुसार शुद्ध व उपयुक्त रत्न तथा रुद्राक्ष धारण करने की सटीक विधि व जानकारी।
+          </p>
+          <a href="/contact" class="card-btn">परामर्श लें →</a>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <h2>5. मैग्नीफाइड हीलिंग एवं रेकी</h2>
+          <p>
+            मानसिक शांति, तनाव मुक्ति और सकारात्मक ऊर्जा संतुलन के लिए प्रमाणित आध्यात्मिक हीलिंग मार्गदर्शन।
+          </p>
+          <a href="/contact" class="card-btn">परामर्श लें →</a>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <h2>6. पंचांग, मुहूर्त एवं वैदिक उपाय</h2>
+          <p>
+            गृह प्रवेश, विवाह, नामकरण व नए व्यापार के लिए शुभ मुहूर्त और जीवन की बाधाओं हेतु सरल, गैर-भयावह वैदिक उपाय।
+          </p>
+          <a href="/panchang" class="card-btn">पंचांग देखें →</a>
+        </div>
+      </div>
+
+      <div class="bottom-cta">
+        <h3>अपनी समस्या के अनुसार सही सेवा चुनने में सहायता चाहिए?</h3>
+        <div class="cta-buttons">
+          <a href="/dakshina" class="btn btn-outline">दक्षिणा विवरण देखें</a>
+          <a href="/contact" class="btn btn-primary">सीधे संपर्क करें</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0618;color:#fff}
-header{position:sticky;top:0;background:#150a2e;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af37;z-index:10}
-.logo{color:#f5c542;font-weight:bold;font-size:18px}
-nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
-.lang{background:#f5c542;color:#000;border:none;padding:7px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:55px 20px;background:radial-gradient(circle at top,#3b1d7a,#0b0618)}
-.hero h1{font-size:38px;color:#f5c542;margin-bottom:12px}
-.hero p{color:#ddd;line-height:1.7;max-width:700px;margin:auto}
-.section{max-width:1100px;margin:auto;padding:35px 20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.box{background:#1a1035;border:1px solid #3a2a6a;border-radius:16px;padding:26px;line-height:1.7}
-.box:hover{border-color:#f5c542}
-.icon{font-size:38px;margin-bottom:10px}
-.box h3{color:#f5c542;margin-bottom:8px;font-size:20px}
-.box p{color:#ddd;font-size:14px}
-.price{font-size:24px;font-weight:bold;color:#fff;margin:14px 0}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:11px 22px;border-radius:30px;text-decoration:none;font-weight:bold;margin:4px;font-size:14px}
-.btn2{background:#f5c542;color:#000}
-.card{background:#1a1035;border:1px solid #d4af37;border-radius:16px;padding:28px;text-align:center;margin-top:30px;line-height:1.8}
-.card h2{color:#f5c542;margin-bottom:10px}
-footer{text-align:center;padding:25px;background:#150a2e;color:#ccc}
-@media(max-width:700px){nav{display:none}.hero h1{font-size:28px}}
+  .page-header {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    padding: 55px 0 45px;
+    text-align: center;
+    border-bottom: 1px solid #fde68a;
+  }
+  .page-header h1 {
+    font-size: 2.2rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .page-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
+
+  .services-list-section {
+    padding: 60px 0;
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 26px;
+    margin-bottom: 50px;
+  }
+  .service-card {
+    background: #fafaf9;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
+    border-color: #fde68a;
+  }
+  .service-card h2 {
+    color: var(--primary);
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+  }
+  .service-card p {
+    color: var(--text-muted);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 20px;
+  }
+  .card-btn {
+    color: var(--accent);
+    font-weight: 600;
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .card-btn:hover {
+    color: var(--primary);
+  }
+
+  .bottom-cta {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 36px 24px;
+    text-align: center;
+  }
+  .bottom-cta h3 {
+    color: var(--primary);
+    margin-bottom: 20px;
+    font-size: 1.35rem;
+  }
+  .cta-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+  }
+  .btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+    background: var(--white);
+  }
 </style>
-</head>
-<body>
-
-<header>
-<div class="logo">🔱 Shri Balaji</div>
-<nav>
-<a href="/" data-hi="होम" data-en="Home">होम</a>
-<a href="/about" data-hi="हमारे बारे में" data-en="About">हमारे बारे में</a>
-<a href="/services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
-<a href="/contact" data-hi="संपर्क" data-en="Contact">संपर्क</a>
-<a href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</nav>
-<button class="lang" onclick="toggleLang()" id="langBtn">English</button>
-</header>
-
-<section class="hero">
-<h1 data-hi="हमारी सेवाएं" data-en="Our Services">हमारी सेवाएं</h1>
-<p data-hi="डर नहीं, सही मार्गदर्शन। हर समस्या के लिए कुंडली देखकर स्पष्ट सलाह और सरल उपाय।" data-en="No fear, only clear guidance. Clear advice and simple remedies after checking your kundli.">डर नहीं, सही मार्गदर्शन। हर समस्या के लिए कुंडली देखकर स्पष्ट सलाह और सरल उपाय।</p>
-</section>
-
-<section class="section">
-<div class="grid">
-
-<div class="box">
-<div class="icon">🔮</div>
-<h3 data-hi="कुंडली विश्लेषण" data-en="Kundli Analysis">कुंडली विश्लेषण</h3>
-<p data-hi="जन्म कुंडली, दशा, गोचर और जीवन के हर क्षेत्र का पूरा विश्लेषण।" data-en="Complete analysis of birth chart, dasha, transit and every area of life.">जन्म कुंडली, दशा, गोचर और जीवन के हर क्षेत्र का पूरा विश्लेषण।</p>
-<div class="price">₹501</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20कुंडली%20विश्लेषण%20करवाना%20है`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">💑</div>
-<h3 data-hi="विवाह मिलान" data-en="Marriage Matching">विवाह मिलान</h3>
-<p data-hi="36 गुण मिलान, मांगलिक दोष, नाड़ी दोष और विवाह का शुभ समय।" data-en="36 guna matching, Manglik dosha, Nadi dosha and auspicious marriage time.">36 गुण मिलान, मांगलिक दोष, नाड़ी दोष और विवाह का शुभ समय।</p>
-<div class="price">₹1100</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20विवाह%20मिलान%20करवाना%20है`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">🏠</div>
-<h3 data-hi="वास्तु परामर्श" data-en="Vastu Consultation">वास्तु परामर्श</h3>
-<p data-hi="घर, दुकान, प्लॉट और ऑफिस के लिए बिना तोड़-फोड़ वास्तु उपाय।" data-en="Vastu remedies for home, shop, plot and office without demolition.">घर, दुकान, प्लॉट और ऑफिस के लिए बिना तोड़-फोड़ वास्तु उपाय।</p>
-<div class="price">₹2100</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20वास्तु%20परामर्श%20चाहिए`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">💼</div>
-<h3 data-hi="करियर और नौकरी" data-en="Career and Job">करियर और नौकरी</h3>
-<p data-hi="नौकरी, व्यापार, प्रमोशन और धन लाभ के योग और उपाय।" data-en="Yogas and remedies for job, business, promotion and wealth.">नौकरी, व्यापार, प्रमोशन और धन लाभ के योग और उपाय।</p>
-<div class="price">₹501</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20करियर%20के%20बारे%20में%20पूछना%20है`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">❤️</div>
-<h3 data-hi="प्रेम और संबंध" data-en="Love and Relationship">प्रेम और संबंध</h3>
-<p data-hi="प्रेम विवाह, संबंधों में तनाव और परिवारिक समस्या का समाधान।" data-en="Solution for love marriage, relationship stress and family problems.">प्रेम विवाह, संबंधों में तनाव और परिवारिक समस्या का समाधान।</p>
-<div class="price">₹501</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20संबंध%20के%20बारे%20में%20पूछना%20है`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">🪔</div>
-<h3 data-hi="कालसर्प / पितृ दोष" data-en="Kaal Sarp / Pitra Dosha">कालसर्प / पितृ दोष</h3>
-<p data-hi="दोष की सही पहचान और सरल, सात्विक उपाय। डराने वाला कोई काम नहीं।" data-en="Correct identification of dosha and simple, pure remedies. No fear tactics.">दोष की सही पहचान और सरल, सात्विक उपाय। डराने वाला कोई काम नहीं।</p>
-<div class="price">₹1100</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20दोष%20के%20बारे%20में%20पूछना%20है`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">👶</div>
-<h3 data-hi="संतान और स्वास्थ्य" data-en="Child and Health">संतान और स्वास्थ्य</h3>
-<p data-hi="संतान योग, स्वास्थ्य संबंधी ग्रह स्थिति और मार्गदर्शन।" data-en="Child yoga, planetary position for health and guidance.">संतान योग, स्वास्थ्य संबंधी ग्रह स्थिति और मार्गदर्शन।</p>
-<div class="price">₹501</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20संतान%20/%20स्वास्थ्य%20के%20बारे%20में%20पूछना%20है`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-<div class="box">
-<div class="icon">📿</div>
-<h3 data-hi="सामान्य परामर्श" data-en="General Consultation">सामान्य परामर्श</h3>
-<p data-hi="कोई भी एक प्रश्न या छोटी समस्या के लिए फोन पर सलाह।" data-en="Advice on phone for any one question or small problem.">कोई भी एक प्रश्न या छोटी समस्या के लिए फोन पर सलाह।</p>
-<div class="price">₹251</div>
-<a class="btn" href={`https://wa.me/91${phone}?text=मुझे%20सामान्य%20परामर्श%20चाहिए`} target="_blank" data-hi="बुक करें" data-en="Book Now">बुक करें</a>
-<a class="btn btn2" href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</div>
-
-</div>
-
-<div class="card">
-<h2 data-hi="समझ नहीं आ रहा कौन सी सेवा लें?" data-en="Not sure which service to take?">समझ नहीं आ रहा कौन सी सेवा लें?</h2>
-<p data-hi="सीधे WhatsApp पर अपनी समस्या लिखो, मैं खुद बताऊंगा तुम्हारे लिए क्या सही है।" data-en="Write your problem directly on WhatsApp, I will tell you what is right for you.">सीधे WhatsApp पर अपनी समस्या लिखो, मैं खुद बताऊंगा तुम्हारे लिए क्या सही है।</p>
-<br>
-<a class="btn" href={`https://wa.me/91${phone}`} target="_blank" data-hi="WhatsApp पर बात करें" data-en="Chat on WhatsApp">WhatsApp पर बात करें</a>
-<a class="btn btn2" href={`tel:${phone}`} data-hi="कॉल करें: 8958892468" data-en="Call: 8958892468">कॉल करें: 8958892468</a>
-</div>
-
-</section>
-
-<footer>
-<p data-hi="© श्री बालाजी ज्योतिष कार्यालय | सेवा ही धर्म है" data-en="© Shri Balaji Jyotish Karyalay | Service is Dharma">© श्री बालाजी ज्योतिष कार्यालय | सेवा ही धर्म है</p>
-</footer>
-
-<script>
-let lang = localStorage.getItem('lang') || 'hi';
-function applyLang(){
-  document.querySelectorAll('[data-hi]').forEach(el=>{
-    el.textContent = lang==='hi' ? el.dataset.hi : el.dataset.en;
-  });
-  document.getElementById('langBtn').textContent = lang==='hi' ? 'English' : 'हिन्दी';
-  document.documentElement.lang = lang;
-}
-function toggleLang(){
-  lang = lang==='hi' ? 'en' : 'hi';
-  localStorage.setItem('lang', lang);
-  applyLang();
-}
-applyLang();
-</script>
-</body>
-</html>
