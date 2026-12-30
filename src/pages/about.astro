@@ -1,93 +1,166 @@
 ---
-const phone = "8958892468";
+import Layout from '../layouts/Layout.astro';
 ---
-<!DOCTYPE html>
-<html lang="hi">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About | Shri Balaji Jyotish Karyalay</title>
+
+<Layout
+  title="हमारे बारे में | आचार्य आकाश शास्त्री | श्री बालाजी ज्योतिष कार्यालय"
+  description="आचार्य आकाश शास्त्री (साहित्य आचार्य) का परिचय — 15 वर्षों से निरन्तर वैदिक ज्योतिष, वास्तु, रत्न परामर्श, मैग्नीफाइड हीलिंग एवं रेकी सेवा। श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम।"
+>
+  <section class="page-header">
+    <div class="container">
+      <h1>आचार्य आकाश शास्त्री (साहित्य आचार्य)</h1>
+      <p>श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम • astro आचार्य</p>
+    </div>
+  </section>
+
+  <section class="about-content-section">
+    <div class="container about-layout">
+      <div class="main-bio">
+        <h2>हमारा परिचय एवं उद्देश्य</h2>
+        <p>
+          <strong>श्री बालाजी ज्योतिष कार्यालय एवम् सेवा धाम</strong> के माध्यम से पिछले <strong>15 वर्षों से निरन्तर</strong> वैदिक ज्योतिष, वास्तु शास्त्र, रत्न विज्ञान एवं आध्यात्मिक परामर्श की सेवा प्रदान की जा रही है।
+        </p>
+        <p>
+          हमारा मानना है कि ज्योतिष का वास्तविक उद्देश्य किसी भी व्यक्ति के मन में भय या अंधविश्वास उत्पन्न करना नहीं है, बल्कि ग्रहों और समय के संकेतों को सरल भाषा में समझाकर जीवन में सही और सकारात्मक निर्णय लेने में सहायता करना है।
+        </p>
+
+        <h2>हमारा दृष्टिकोण</h2>
+        <ul class="values-list">
+          <li><strong>स्पष्ट और सटीक विश्लेषण:</strong> बिना किसी घुमाव या डराने वाली शब्दावली के, सीधी और व्यावहारिक बात।</li>
+          <li><strong>सरल वैदिक उपाय:</strong> ऐसे उपाय जिन्हें सामान्य गृहस्थ व्यक्ति आसानी से अपने दैनिक जीवन में अपना सके।</li>
+          <li><strong>पूर्ण गोपनीयता:</strong> प्रत्येक जातक की कुंडली, समस्या और व्यक्तिगत जानकारी पूर्णतः सुरक्षित रखी जाती है।</li>
+          <li><strong>समग्र मार्गदर्शन:</strong> ज्योतिष के साथ-साथ वास्तु, रत्न परामर्श, मैग्नीफाइड हीलिंग एवं रेकी का संतुलित उपयोग।</li>
+        </ul>
+
+        <div class="bio-cta">
+          <a href="/services" class="btn btn-outline">हमारी सेवाएं देखें</a>
+          <a href="/contact" class="btn btn-primary">परामर्श हेतु संपर्क करें</a>
+        </div>
+      </div>
+
+      <aside class="sidebar-card">
+        <h3>संक्षिप्त विवरण</h3>
+        <div class="fact-item">
+          <strong>नाम एवं उपाधि:</strong>
+          <span>आचार्य आकाश शास्त्री (साहित्य आचार्य)</span>
+        </div>
+        <div class="fact-item">
+          <strong>अनुभव:</strong>
+          <span>15 वर्षों से निरन्तर ज्योतिष सेवा</span>
+        </div>
+        <div class="fact-item">
+          <strong>प्रमुख क्षेत्र:</strong>
+          <span>वैदिक ज्योतिष, कुंडली मिलान, वास्तु, रत्न परामर्श, मैग्नीफाइड हीलिंग एवं रेकी</span>
+        </div>
+        <div class="fact-item">
+          <strong>मुख्य कार्यालय:</strong>
+          <span>ग्राम पंचायत पोहल्ली, सरधना रोड, मेरठ (उ.प्र.)</span>
+        </div>
+        <div class="fact-item">
+          <strong>दूसरा कार्यालय:</strong>
+          <span>Plot No. 297, Sector 12, Greater Noida West (प्रत्येक माह के आखिरी शनिवार)</span>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#0b0618;color:#fff}
-header{position:sticky;top:0;background:#150a2e;padding:14px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #d4af37;z-index:10}
-.logo{color:#f5c542;font-weight:bold;font-size:18px}
-nav a{color:#fff;text-decoration:none;margin:0 8px;font-size:14px}
-.lang{background:#f5c542;color:#000;border:none;padding:7px 14px;border-radius:20px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:60px 20px;background:radial-gradient(circle at top,#3b1d7a,#0b0618)}
-.hero h1{font-size:38px;color:#f5c542;margin-bottom:12px}
-.hero p{color:#ddd;max-width:700px;margin:auto;line-height:1.7}
-.section{max-width:1000px;margin:auto;padding:40px 20px}
-.card{background:#1a1035;border:1px solid #3a2a6a;border-radius:16px;padding:28px;margin-bottom:20px;line-height:1.8;color:#eee}
-.card h2{color:#f5c542;margin-bottom:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
-.box{background:#1a1035;border:1px solid #d4af37;border-radius:14px;padding:22px;text-align:center}
-.box h3{color:#f5c542;margin-bottom:8px}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:13px 26px;border-radius:30px;text-decoration:none;font-weight:bold;margin:8px}
-.btn2{background:#f5c542;color:#000}
-footer{text-align:center;padding:25px;background:#150a2e;color:#ccc}
-@media(max-width:700px){nav{display:none}.hero h1{font-size:28px}}
-</style>
-</head>
-<body>
+  .page-header {
+    background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+    padding: 55px 0 45px;
+    text-align: center;
+    border-bottom: 1px solid #fde68a;
+  }
+  .page-header h1 {
+    font-size: 2.15rem;
+    color: var(--primary);
+    margin-bottom: 10px;
+  }
+  .page-header p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+  }
 
-<header>
-<div class="logo">🔱 Shri Balaji</div>
-<nav>
-<a href="/" data-hi="होम" data-en="Home">होम</a>
-<a href="/about" data-hi="हमारे बारे में" data-en="About">हमारे बारे में</a>
-<a href="/services" data-hi="सेवाएं" data-en="Services">सेवाएं</a>
-<a href="/contact" data-hi="संपर्क" data-en="Contact">संपर्क</a>
-<a href="/pay" data-hi="भुगतान" data-en="Pay">भुगतान</a>
-</nav>
-<button class="lang" onclick="toggleLang()" id="langBtn">English</button>
-</header>
+  .about-content-section {
+    padding: 60px 0;
+  }
+  .about-layout {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
 
-<section class="hero">
-<h1 data-hi="हमारे बारे में" data-en="About Us">हमारे बारे में</h1>
-<p data-hi="श्री बालाजी ज्योतिष कार्यालय में आपका स्वागत है। यहाँ डर नहीं, सही मार्गदर्शन और सेवा भाव से परामर्श दिया जाता है।" data-en="Welcome to Shri Balaji Jyotish Karyalay. Here you get clear guidance with a spirit of service, not fear.">श्री बालाजी ज्योतिष कार्यालय में आपका स्वागत है। यहाँ डर नहीं, सही मार्गदर्शन और सेवा भाव से परामर्श दिया जाता है।</p>
-</section>
+  .main-bio h2 {
+    color: var(--primary);
+    font-size: 1.55rem;
+    margin-bottom: 14px;
+    margin-top: 26px;
+  }
+  .main-bio h2:first-child {
+    margin-top: 0;
+  }
+  .main-bio p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.8;
+    margin-bottom: 16px;
+  }
 
-<section class="section">
-<div class="card">
-<h2 data-hi="आचार्य जी का परिचय" data-en="Introduction">आचार्य जी का परिचय</h2>
-<p data-hi="मैं आचार्य आकाश शर्मा, पिछले कई वर्षों से ज्योतिष, कुंडली विश्लेषण, वास्तु और धार्मिक मार्गदर्शन की सेवा कर रहा हूँ। रोज़ अनेक लोग अपनी समस्या लेकर आते हैं और उन्हें धैर्य, जिम्मेदारी और स्पष्टता के साथ सलाह दी जाती है।" data-en="I am Acharya Akash Sharma, serving for many years in astrology, kundli analysis, vastu and spiritual guidance. Every day many people come with their problems and receive advice with patience, responsibility and clarity.">मैं आचार्य आकाश शर्मा, पिछले कई वर्षों से ज्योतिष, कुंडली विश्लेषण, वास्तु और धार्मिक मार्गदर्शन की सेवा कर रहा हूँ। रोज़ अनेक लोग अपनी समस्या लेकर आते हैं और उन्हें धैर्य, जिम्मेदारी और स्पष्टता के साथ सलाह दी जाती है।</p>
-<br>
-<p data-hi="हमारा उद्देश्य केवल उपाय बताना नहीं है, बल्कि समस्या की जड़ समझकर सही रास्ता दिखाना है।" data-en="Our aim is not only to suggest remedies, but to understand the root of the problem and show the right path.">हमारा उद्देश्य केवल उपाय बताना नहीं है, बल्कि समस्या की जड़ समझकर सही रास्ता दिखाना है।</p>
-</div>
+  .values-list {
+    list-style: none;
+    margin-top: 12px;
+  }
+  .values-list li {
+    background: #fafaf9;
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    margin-bottom: 12px;
+    border-radius: 0 8px 8px 0;
+    color: var(--text-dark);
+    line-height: 1.6;
+  }
 
-<div class="grid">
-<div class="box"><h3 data-hi="कुंडली विश्लेषण" data-en="Kundli Analysis">कुंडली विश्लेषण</h3><p data-hi="जन्म कुंडली से जीवन का सही मार्गदर्शन" data-en="Right guidance from your birth chart">जन्म कुंडली से जीवन का सही मार्गदर्शन</p></div>
-<div class="box"><h3 data-hi="विवाह मिलान" data-en="Marriage Matching">विवाह मिलान</h3><p data-hi="गुण मिलान और दोष निवारण" data-en="Guna matching and dosha remedies">गुण मिलान और दोष निवारण</p></div>
-<div class="box"><h3 data-hi="वास्तु परामर्श" data-en="Vastu Consultation">वास्तु परामर्श</h3><p data-hi="घर और दुकान के लिए वास्तु सलाह" data-en="Vastu advice for home and shop">घर और दुकान के लिए वास्तु सलाह</p></div>
-<div class="box"><h3 data-hi="दैनिक परामर्श" data-en="Daily Consultation">दैनिक परामर्श</h3><p data-hi="फोन और WhatsApp पर सलाह" data-en="Advice on phone and WhatsApp">फोन और WhatsApp पर सलाह</p></div>
-</div>
+  .bio-cta {
+    display: flex;
+    gap: 14px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+  }
+  .btn {
+    display: inline-block;
+    padding: 11px 24px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .btn-primary {
+    background: var(--primary);
+    color: var(--white);
+  }
+  .btn-outline {
+    border: 1px solid var(--primary);
+    color: var(--primary);
+  }
 
-<div style="text-align:center;margin-top:35px">
-<a class="btn" href={`https://wa.me/91${phone}`} target="_blank" data-hi="WhatsApp पर बात करें" data-en="Chat on WhatsApp">WhatsApp पर बात करें</a>
-<a class="btn btn2" href={`tel:+91${phone}`} data-hi="कॉल करें: 8958892468" data-en="Call: 8958892468">कॉल करें: 8958892468</a>
-</div>
-</section>
-
-<footer>
-<p data-hi="© श्री बालाजी ज्योतिष कार्यालय | सेवा ही धर्म है" data-en="© Shri Balaji Jyotish Karyalay | Service is Dharma">© श्री बालाजी ज्योतिष कार्यालय | सेवा ही धर्म है</p>
-</footer>
-
-<script is:inline>
-let lang = localStorage.getItem('lang') || 'hi';
-function applyLang(){
-  document.querySelectorAll('[data-hi]').forEach(el=>{
-    el.textContent = lang==='hi' ? el.dataset.hi : el.dataset.en;
-  });
-  document.getElementById('langBtn').textContent = lang==='hi' ? 'English' : 'हिन्दी';
-  document.documentElement.lang = lang;
-}
-function toggleLang(){
-  lang = lang==='hi' ? 'en' : 'hi';
-  localStorage.setItem('lang', lang);
-  applyLang();
-}
-applyLang();
-</script>
-</body>
-</html>
+  .sidebar-card {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-radius: 12px;
+    padding: 26px;
+  }
+  .sidebar-card h3 {
+    color: var(--primary);
+    font-size: 1.25rem;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #fde68a;
+  }
+  .fact-item {
+    margin-bottom: 14px;
+  }
+  .fact-item strong {
+    display: block;
+    color: var(--text-dark);
+    font-
