@@ -42,4 +42,4 @@ Astro Acharya Akash (श्री बालाजी ज्योतिष क�
 │       └── global.css       # Global styles
 ├── aaj-ka-rashifal.html     # Daily horoscope page
 ├── astro.config.mjs         # Astro configuration
-└── vercel.json              # Vercel build & deployment configuration
+└── vercel.json              # Vercel build & deployment configuration 
