@@ -4,9 +4,9 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#7c2d12',
-        secondary: '#f59e0b',
-        dark: '#1c1917',
+        primary: '#991b1b',   // Deep Cherry Red (मुख्य रंग)
+        secondary: '#e11d48', // Bright Cherry / Accent (सेकेंडरी रंग)
+        dark: '#09090b',      // Pure/Deep Black (बैकग्राउंड या डार्क थीम के लिए)
       },
     },
   },
