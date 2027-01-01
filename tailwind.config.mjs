@@ -4,9 +4,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: '#991b1b',   // Deep Cherry Red (मुख्य रंग)
-        secondary: '#e11d48', // Bright Cherry / Accent (सेकेंडरी रंग)
-        dark: '#09090b',      // Pure/Deep Black (बैकग्राउंड या डार्क थीम के लिए)
+        primary: '#FBBF24',    // गोल्डन येलो (बटन और हाइलाइट्स के लिए)
+        secondary: '#3B1219',  // गहरा चेरी/मैरून ग्लो
+        dark: '#0D0B0E',       // मुख्य गहरा काला बैकग्राउंड
+        surface: '#181220',    // कार्ड्स और बॉक्स का बैकग्राउंड
       },
     },
   },
