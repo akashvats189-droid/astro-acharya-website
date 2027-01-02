@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="hi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>आज का राशिफल | श्री बालाजी सेवा धाम</title>
+  <meta name="description" content="आचार्य आकाश शास्त्री द्वारा सभी 12 राशियों का दैनिक राशिफल, शुभ रंग, शुभ अंक और उपाय।" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #1e1b4b 0%, #311042 50%, #4c1d95 100%);
+      color: #f8fafc;
+      min-height: 100vh;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-[#FBBF24] selection:text-[#1e1b4b]">
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-[#1e1b4b]/90 backdrop-blur-md border-b border-[#4c1d95]/60">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <span class="text-2xl text-[#FBBF24]">ॐ</span>
+        <div>
+          <span class="text-base sm:text-lg font-bold text-[#FBBF24] block leading-tight">श्री बालाजी सेवा धाम</span>
+          <span class="text-[11px] text-gray-300 block leading-none">Astro आचार्य • दैनिक राशिफल</span>
+        </div>
+      </a>
+      <a href="/" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white text-sm px-3.5 py-2 rounded-lg transition">
+        ← मुख्य पृष्ठ
+      </a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-10 sm:py-14">
+    <!-- Zodiac Selector -->
+    <div class="mb-8">
+      <h1 class="text-2xl sm:text-4xl font-bold text-[#FBBF24] text-center mb-2">आज का राशिफल</h1>
+      <p id="today-date" class="text-center text-sm text-gray-300 mb-6"></p>
+      <div id="zodiac-tabs" class="flex flex-wrap justify-center gap-2"></div>
+    </div>
+
+    <!-- Active Rashifal Card -->
+    <section class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-3xl p-6 sm:p-10 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/15 pb-6 mb-6">
+        <div class="flex items-center gap-4">
+          <div id="rashi-symbol" class="w-16 h-16 rounded-2xl bg-white/10 border border-[#FBBF24]/40 flex items-center justify-center text-4xl text-[#FBBF24]">
+            ♈
+          </div>
+          <div>
+            <h2 id="rashi-title" class="text-2xl sm:text-3xl font-bold text-white">मेष राशिफल</h2>
+            <p id="rashi-sub" class="text-sm text-gray-300">Aries • स्वामी: मंगल</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2 text-xs sm:text-sm">
+          <span class="bg-black/30 border border-white/15 px-3 py-1.5 rounded-lg">
+            🎨 शुभ रंग: <strong id="rashi-color" class="text-[#FBBF24]">लाल</strong>
+          </span>
+          <span class="bg-black/30 border border-white/15 px-3 py-1.5 rounded-lg">
+            🔢 शुभ अंक: <strong id="rashi-num" class="text-[#FBBF24]">9</strong>
+          </span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+          <h3 class="font-bold text-[#FBBF24] text-sm mb-1.5">💼 करियर एवं व्यापार</h3>
+          <p id="rashi-career" class="text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+        <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+          <h3 class="font-bold text-[#FBBF24] text-sm mb-1.5">❤️ परिवार एवं संबंध</h3>
+          <p id="rashi-family" class="text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+        <div class="bg-black/25 border border-white/10 rounded-2xl p-4">
+          <h3 class="font-bold text-[#FBBF24] text-sm mb-1.5">🩺 स्वास्थ्य</h3>
+          <p id="rashi-health" class="text-sm text-gray-200 leading-relaxed"></p>
+        </div>
+      </div>
+
+      <div class="bg-[#10b981]/15 border border-[#10b981]/40 rounded-2xl p-4 mb-8">
+        <h3 class="font-bold text-[#10b981] text-sm mb-1">🪔 आज का विशेष उपाय</h3>
+        <p id="rashi-remedy" class="text-sm text-gray-100 leading-relaxed"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-white/15">
+        <p class="text-xs sm:text-sm text-gray-300">
+          अपनी जन्म कुंडली के अनुसार व्यक्तिगत समाधान के लिए आचार्य आकाश शास्त्री से संपर्क करें।
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="tel:+919837346108" class="bg-[#FBBF24] text-[#1e1b4b] font-bold px-4 py-2.5 rounded-xl text-sm hover:opacity-90 transition">
+            📞 9837346108
+          </a>
+          <a id="wa-btn" href="https://wa.me/918958892468" target="_blank" rel="noopener noreferrer" class="bg-[#10b981] text-white font-semibold px-4 py-2.5 rounded-xl text-sm hover:opacity-90 transition">
+            💬 WhatsApp: 8958892468
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-black/30 border-t border-white/10 py-6 px-4 text-center text-xs text-gray-400">
+    श्री बालाजी सेवा धाम | आचार्य आकाश शास्त्री • मेरठ व ग्रेटर नोएडा वेस्ट • akashvats189@gmail.com
+  </footer>
+
+  <script>
+    const rashis = [
+      { slug: "aries", name: "मेष", en: "Aries", lord: "मंगल", symbol: "♈", color: "लाल / केसरिया", num: "9", career: "कार्यक्षेत्र में नए अवसर मिल सकते हैं। जल्दबाज़ी में निर्णय न लें।", family: "जीवनसाथी या बड़ों की सलाह से लाभ होगा।", health: "सिरदर्द या थकान से बचें, पर्याप्त पानी पिएँ।", remedy: "हनुमान चालीसा का पाठ करें और लाल फल का दान दें।" },
+      { slug: "taurus", name: "वृषभ", en: "Taurus", lord: "शुक्र", symbol: "♉", color: "सफ़ेद / क्रीम", num: "6", career: "आर्थिक स्थिति मजबूत होगी। रुके हुए काम गति पकड़ेंगे।", family: "घर में सुख-शांति और सौहार्द बना रहेगा।", health: "गले और खान-पान का ध्यान रखें।", remedy: "माँ लक्ष्मी या दुर्गा जी को सफ़ेद पुष्प अर्पित करें।" },
+      { slug: "gemini", name: "मिथुन", en: "Gemini", lord: "बुध", symbol: "♊", color: "हरा", num: "5", career: "संवाद और योजना से सफलता मिलेगी। साझेदारी में स्पष्टता रखें।", family: "मित्रों व रिश्तेदारों से शुभ समाचार मिल सकता है।", health: "नींद पूरी लें और तनाव कम करें।", remedy: "गाय को हरा चारा या गुड़ खिलाएँ।" },
+      { slug: "cancer", name: "कर्क", en: "Cancer", lord: "चंद्रमा", symbol: "♋", color: "सफ़ेद / चाँदी", num: "2", career: "भावनात्मक निर्णय टालें। वरिष्ठों का सहयोग मिलेगा।", family: "माता के स्वास्थ्य का ध्यान रखें, घर में तालमेल रहेगा।", health: "पाचन तंत्र को हल्का रखें।", remedy: "शिवलिंग पर कच्चा दूध या जल अर्पित करें।" },
+      { slug: "leo", name: "सिंह", en: "Leo", lord: "सूर्य", symbol: "♌", color: "सुनहरा / नारंगी", num: "1", career: "नेतृत्व क्षमता उभरेगी। मान-सम्मान में वृद्धि के योग हैं।", family: "अहंकार से बचें, परिवार के साथ समय बिताएँ।", health: "ऊर्जा अच्छी रहेगी, आँखों का ध्यान रखें।", remedy: "प्रातः सूर्य को अर्घ्य दें।" },
+      { slug: "virgo", name: "कन्या", en: "Virgo", lord: "बुध", symbol: "♍", color: "हल्का हरा", num: "5", career: "मेहनत का फल मिलेगा। दस्तावेज़ों की जाँच करके आगे बढ़ें।", family: "छोटे भाई-बहनों से सहयोग मिलेगा।", health: "नियमित दिनचर्या और हल्का व्यायाम लाभकारी रहेगा।", remedy: "गणेश जी को दूर्वा अर्पित करें।" },
+      { slug: "libra", name: "तुला", en: "Libra", lord: "शुक्र", symbol: "♎", color: "गुलाबी / सफ़ेद", num: "6", career: "व्यापारिक सौदों में संतुलन रखें। रचनात्मक कार्यों में लाभ।", family: "दांपत्य जीवन में मधुरता रहेगी।", health: "कमर या पीठ के तनाव से बचें।", remedy: "ज़रूरतमंद को चावल या खीर का दान करें।" },
+      { slug: "scorpio", name: "वृश्चिक", en: "Scorpio", lord: "मंगल", symbol: "♏", color: "मरून / लाल", num: "9", career: "गुप्त योजनाओं पर काम सफल होगा। जोखिम सोच-समझकर लें।", family: "वाणी में संयम रखें, पुराने विवाद सुलझ सकते हैं।", health: "रक्तचाप और थकान पर नज़र रखें।", remedy: "ॐ नमः शिवाय मंत्र का जाप करें।" },
+      { slug: "sagittarius", name: "धनु", en: "Sagittarius", lord: "गुरु", symbol: "♐", color: "पीला", num: "3", career: "शिक्षा, सलाह और यात्रा से जुड़े कार्यों में लाभ होगा।", family: "गुरुजनों या बुजुर्गों का आशीर्वाद मिलेगा।", health: "सामान्यतः उत्तम, संतुलित आहार लें।", remedy: "केले के वृक्ष या विष्णु भगवान का स्मरण करें।" },
+      { slug: "capricorn", name: "मकर", en: "Capricorn", lord: "शनि", symbol: "♑", color: "नीला / काला", num: "8", career: "अनुशासन से बड़े लक्ष्य पूरे होंगे। धैर्य बनाए रखें।", family: "जिम्मेदारियाँ बढ़ सकती हैं, सहयोग भी मिलेगा।", health: "घुटनों या जोड़ों के दर्द से बचें।", remedy: "शनिवार को सरसों के तेल का दीपक जलाएँ।" },
+      { slug: "aquarius", name: "कुंभ", en: "Aquarius", lord: "शनि", symbol: "♒", color: "आसमानी / नीला", num: "8", career: "नई तकनीक या नेटवर्क से लाभ। खर्चों पर नियंत्रण रखें।", family: "सामाजिक कार्यों में भागीदारी बढ़ेगी।", health: "मानसिक शांति के लिए ध्यान करें।", remedy: "पीपल के वृक्ष के पास जल अर्पित करें।" },
+      { slug: "pisces", name: "मीन", en: "Pisces", lord: "गुरु", symbol: "♓", color: "पीला / केसरिया", num: "3", career: "रचनात्मक और आध्यात्मिक क्षेत्रों में प्रगति होगी।", family: "परिवार में शुभ चर्चा या आयोजन संभव है।", health: "नींद और hydration का ध्यान रखें।", remedy: "हल्दी का तिलक लगाएँ और दान करें।" }
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    let currentSlug = (params.get("rashi") || "aries").toLowerCase();
+    if (!rashis.some((r) => r.slug === currentSlug)) currentSlug = "aries";
+
+    const dateEl = document.getElementById("today-date");
+    dateEl.textContent = new Date().toLocaleDateString("hi-IN", {
+      weekday: "long",
+      year: "numeric",
+      month: "long",
+      day: "numeric"
+    });
+
+    const tabsEl = document.getElementById("zodiac-tabs");
+    function render(slug) {
+      currentSlug = slug;
+      const r = rashis.find((item) => item.slug === slug) || rashis[0];
+      document.title = `${r.name} राशिफल | श्री बालाजी सेवा धाम`;
+      document.getElementById("rashi-symbol").textContent = r.symbol;
+      document.getElementById("rashi-title").textContent = `${r.name} राशिफल`;
+      document.getElementById("rashi-sub").textContent = `${r.en} • स्वामी: ${r.lord}`;
+      document.getElementById("rashi-color").textContent = r.color;
+      document.getElementById("rashi-num").textContent = r.num;
+      document.getElementById("rashi-career").textContent = r.career;
+      document.getElementById("rashi-family").textContent = r.family;
+      document.getElementById("rashi-health").textContent = r.health;
+      document.getElementById("rashi-remedy").textContent = r.remedy;
+
+      const msg = encodeURIComponent(`नमस्ते आचार्य जी, मुझे ${r.name} (${r.en}) राशिफल और कुंडली परामर्श लेना है।`);
+      document.getElementById("wa-btn").href = `https://wa.me/918958892468?text=${msg}`;
+
+      const url = new URL(window.location.href);
+      url.searchParams.set("rashi", r.slug);
+      window.history.replaceState({}, "", url);
+
+      tabsEl.innerHTML = rashis
+        .map((item) => {
+          const active = item.slug === r.slug;
+          return `<button type="button" data-slug="${item.slug}" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium border transition ${
+            active
+              ? "bg-[#FBBF24] text-[#1e1b4b] border-[#FBBF24] font-bold"
+              : "bg-white/10 text-gray-200 border-white/15 hover:border-[#FBBF24]"
+          }">${item.symbol} ${item.name}</button>`;
+        })
+        .join("");
+
+      tabsEl.querySelectorAll("button").forEach((btn) => {
+        btn.addEventListener("click", () => render(btn.dataset.slug));
+      });
+    }
+
+    render(currentSlug);
+  </script>
+</body>
+</html>
