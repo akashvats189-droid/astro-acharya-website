@@ -1,5 +1,12 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
-  "framework": "astro"
+  "framework": "astro",
+  "redirects": [
+    {
+      "source": "/aaj-ka-rashifal.html",
+      "destination": "/aaj-ka-rashifal",
+      "permanent": true
+    }
+  ]
 }
