@@ -1,127 +1,139 @@
 ---
-import Layout from '../layouts/Layout.astro';
+// src/pages/index.astro
 ---
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRO आचार्य | श्री बालाजी ज्योतिष कार्यालय एवं सेवा धाम</title>
+  <meta name="description" content="आचार्य आकाश शास्त्री (साहित्य आचार्य) के 15 वर्षों के अनुभव के साथ वैदिक ज्योतिष, कुंडली विश्लेषण और वास्तु परामर्श। मेरठ और ग्रेटर नोएडा वेस्ट।" />
 
-<Layout
-  title="आचार्य आकाश शास्त्री | ASTRO आचार्य - श्री बालाजी ज्योतिष कार्यालय एवं सेवा धाम"
-  description="15 वर्षों के निरंतर अनुभव के साथ श्री बालाजी ज्योतिष कार्यालय एवं सेवा धाम (पोहल्ली, सरधना रोड, मेरठ) एवं सेक्टर 12, ग्रेटर नोएडा वेस्ट। जन्मपत्री विश्लेषण, विवाह मिलान, वास्तु परामर्श, राशि रत्न व ऑनलाइन Google Meet परामर्श।"
->
+  <style>
+    body {
+      background-color: #0d090f;
+      color: #f3ece1;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+    }
 
-  <!-- Hero Section -->
-  <section class="relative overflow-hidden py-14 sm:py-24 px-4 sm:px-6 border-b border-gold/20">
-    <div class="max-w-4xl mx-auto text-center">
-      <span class="inline-block px-4 py-1.5 rounded-full bg-sand text-maroon text-xs sm:text-sm font-medium tracking-wide border border-gold/30 mb-6">
-        15 वर्षों से निरंतर ज्योतिष एवं वास्तु सेवा
-      </span>
-      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-maroon leading-snug mb-5">
-        आचार्य आकाश शास्त्री
-        <span class="block text-xl sm:text-2xl font-medium text-gold mt-2">
-          ज्योतिष एवं वास्तु सलाहकार — मेरठ & ग्रेटर नोएडा वेस्ट
-        </span>
+    .cosmic-bg {
+      background: radial-gradient(circle at 50% 20%, #4a151b 0%, #160c18 45%, #0d090f 100%);
+    }
+
+    .gold-btn {
+      background-color: #f5b82e;
+      color: #0d090f;
+      transition: all 0.3s ease;
+    }
+
+    .gold-btn:hover {
+      background-color: #e0a31e;
+      box-shadow: 0 0 20px rgba(245, 184, 46, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-[#0d090f] text-white antialiased">
+
+  <!-- हेडर (Navigation) -->
+  <header class="flex items-center justify-between px-6 py-4 border-b border-amber-500/20 bg-[#0d090f]/90 backdrop-blur-md sticky top-0 z-50">
+    <div class="text-xl font-bold tracking-wide text-[#f5b82e]">
+      ASTRO <span class="text-white">आचार्य</span>
+    </div>
+    <nav class="hidden md:flex gap-6 text-sm text-gray-300">
+      <a href="#services" class="hover:text-[#f5b82e] transition">सेवाएँ</a>
+      <a href="#about" class="hover:text-[#f5b82e] transition">आचार्य जी</a>
+      <a href="#contact" class="hover:text-[#f5b82e] transition">संपर्क</a>
+    </nav>
+    <a href="tel:8958892468" class="border border-[#f5b82e]/50 text-[#f5b82e] px-4 py-1.5 rounded-full text-sm hover:bg-[#f5b82e] hover:text-black transition">
+      परामर्श लें
+    </a>
+  </header>
+
+  <!-- हीरो सेक्शन (Hero Section with Glowing Circle) -->
+  <section class="cosmic-bg relative flex flex-col items-center justify-center text-center px-4 py-24 overflow-hidden">
+    <!-- चमकता हुआ गोला -->
+    <div class="relative flex flex-col items-center justify-center p-10 md:p-16 rounded-full border border-[#f5b82e]/30 shadow-[0_0_80px_rgba(74,21,27,0.9),inset_0_0_50px_rgba(245,184,46,0.15)] max-w-2xl">
+      <h1 class="text-4xl md:text-6xl font-serif font-bold tracking-wider text-[#f5b82e] mb-3">
+        ASTRO आचार्य
       </h1>
-      <p class="text-base sm:text-lg text-charcoal/80 max-w-2xl mx-auto leading-relaxed mb-8">
-        भय-मुक्त, शांत एवं सटीक वैदिक मार्गदर्शन। जन्मपत्री विश्लेषण, विवाह मिलान, वास्तु परामर्श एवं प्रमाणित राशि रत्न सलाह—मेरठ, ग्रेटर नोएडा वेस्ट और ऑनलाइन Google Meet पर उपलब्ध।
+      <p class="text-amber-200/80 text-sm md:text-base italic mb-4">
+        "ज्योतिषां सूर्यादिग्रहाणां बोधकं शास्त्रम्"
       </p>
-      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
-        <a href="https://calendly.com/akashvats189/30min" target="_blank" rel="noopener noreferrer"
-           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-maroon text-cream font-medium hover:bg-maroon/90 transition shadow-md">
-          ऑनलाइन परामर्श बुक करें (Google Meet)
-        </a>
-        <a href="https://wa.me/918958892468?text=नमस्ते%20आचार्य%20जी,%20मुझे%20परामर्श%20के%20संबंध%20में%20जानकारी%20चाहिए।" target="_blank" rel="noopener noreferrer"
-           class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-forest text-cream font-medium hover:bg-forest/90 transition shadow-md">
-          WhatsApp पर संपर्क करें
-        </a>
-      </div>
+      <p id="about" class="text-gray-300 text-sm md:text-base max-w-md mb-8 leading-relaxed">
+        आचार्य आकाश शास्त्री (साहित्य आचार्य) के 15 वर्षों के अनुभव के साथ वैदिक ज्योतिष, कुंडली विश्लेषण और वास्तु परामर्श।
+      </p>
+      <a href="#contact" class="gold-btn px-8 py-3 rounded-full font-bold text-sm tracking-wide uppercase shadow-lg">
+        ✦ अपनी कुंडली दिखाएँ ✦
+      </a>
     </div>
   </section>
 
-  <!-- Services Section -->
-  <section id="services" class="py-16 sm:py-20 px-4 sm:px-6 border-b border-gold/20">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-maroon mb-3">प्रमुख सेवाएँ</h2>
-        <p class="text-charcoal/75 text-sm sm:text-base max-w-xl mx-auto">आपके जीवन, परिवार और कार्यक्षेत्र में संतुलन व स्पष्टता के लिए शास्त्रीय परामर्श</p>
-      </div>
+  <!-- तीन फीचर कार्ड्स (Services) -->
+  <section id="services" class="max-w-6xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+    <div class="bg-[#1a121e] border border-[#f5b82e]/25 rounded-xl p-6 text-center hover:border-[#f5b82e]/60 transition">
+      <div class="text-[#f5b82e] text-3xl mb-3">☸</div>
+      <h3 class="text-lg font-bold text-[#f5b82e] mb-2">सटीक गणनाएँ</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        वैदिक सिद्धांतों और ग्रहों की सटीक स्थिति के आधार पर संपूर्ण जन्म कुंडली एवं वर्षफल विश्लेषण।
+      </p>
+    </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
-        <!-- Service 1 -->
-        <div class="bg-sand/60 border border-gold/30 rounded-2xl p-7 hover:shadow-md transition">
-          <div class="w-11 h-11 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-serif font-bold text-lg mb-5">१</div>
-          <h3 class="font-serif text-xl font-bold text-maroon mb-3">जन्मपत्री एवं ज्योतिष परामर्श</h3>
-          <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-            करियर, व्यापार, विवाह मिलान, शिक्षा एवं दशा विश्लेषण। सरल और व्यावहारिक वैदिक समाधान।
-          </p>
-        </div>
+    <div class="bg-[#1a121e] border border-[#f5b82e]/25 rounded-xl p-6 text-center hover:border-[#f5b82e]/60 transition">
+      <div class="text-[#f5b82e] text-3xl mb-3">✦</div>
+      <h3 class="text-lg font-bold text-[#f5b82e] mb-2">वैदिक उपाय एवं वास्तु</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        घर, दुकान व फैक्ट्री का वास्तु दोष निवारण और सरल व प्रभावशाली शास्त्रीय उपाय।
+      </p>
+    </div>
 
-        <!-- Service 2 -->
-        <div class="bg-sand/60 border border-gold/30 rounded-2xl p-7 hover:shadow-md transition">
-          <div class="w-11 h-11 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-serif font-bold text-lg mb-5">२</div>
-          <h3 class="font-serif text-xl font-bold text-maroon mb-3">वास्तु परामर्श</h3>
-          <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-            आवासीय गृह, प्लॉट, दुकान एवं कार्यालय के लिए बिना तोड़-फोड़ के सकारात्मक वास्तु समाधान।
-          </p>
-        </div>
-
-        <!-- Service 3 -->
-        <div class="bg-sand/60 border border-gold/30 rounded-2xl p-7 hover:shadow-md transition">
-          <div class="w-11 h-11 rounded-full bg-maroon/10 text-maroon flex items-center justify-center font-serif font-bold text-lg mb-5">३</div>
-          <h3 class="font-serif text-xl font-bold text-maroon mb-3">राशि रत्न परामर्श</h3>
-          <p class="text-sm sm:text-base text-charcoal/80 leading-relaxed">
-            कुंडली की आवश्यकता अनुसार सही एवं प्राकृतिक रत्नों (जैसे पन्ना, पुखराज आदि) का प्रामाणिक चयन एवं धारण विधि।
-          </p>
-        </div>
-      </div>
+    <div class="bg-[#1a121e] border border-[#f5b82e]/25 rounded-xl p-6 text-center hover:border-[#f5b82e]/60 transition">
+      <div class="text-[#f5b82e] text-3xl mb-3">☾</div>
+      <h3 class="text-lg font-bold text-[#f5b82e] mb-2">व्यक्तिगत मार्गदर्शन</h3>
+      <p class="text-gray-400 text-sm leading-relaxed">
+        विवाह मिलान, करियर, व्यापार और पारिवारिक समस्याओं का गोपनीय एवं सटीक समाधान।
+      </p>
     </div>
   </section>
 
-  <!-- Offices & Contact Section -->
-  <section id="offices" class="py-16 sm:py-20 px-4 sm:px-6">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="font-serif text-2xl sm:text-4xl font-bold text-maroon mb-3">कार्यालय एवं संपर्क</h2>
-        <p class="text-charcoal/75 text-sm sm:text-base">व्यक्तिगत भेंट, टेलीफ़ोन, WhatsApp एवं Google Meet परामर्श</p>
+  <!-- कोई प्रश्न है? (Call to Action Box) -->
+  <section class="max-w-3xl mx-auto px-4 py-8">
+    <div class="bg-gradient-to-r from-[#1a121e] via-[#2b141a] to-[#1a121e] border border-[#f5b82e]/40 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-6">
+      <div>
+        <h2 class="text-2xl font-bold text-[#f5b82e] mb-1">कोई प्रश्न है? / Have a Question?</h2>
+        <p class="text-gray-300 text-sm">
+          आचार्य आकाश शास्त्री से सीधे फोन या व्हाट्सएप पर ज्योतिषीय परामर्श प्राप्त करें।
+        </p>
       </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-10">
-        <!-- Office 1: Meerut -->
-        <div class="bg-sand/60 border border-gold/30 rounded-2xl p-7">
-          <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-maroon text-cream mb-3">मुख्य कार्यालय</span>
-          <h3 class="font-serif text-xl font-bold text-maroon mb-2">मेरठ (उत्तर प्रदेश)</h3>
-          <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
-            श्री बालाजी ज्योतिष कार्यालय एवं सेवा धाम<br />
-            ग्राम पंचायत पोहल्ली, सरधना रोड, मेरठ, उत्तर प्रदेश
-          </p>
-        </div>
-
-        <!-- Office 2: Greater Noida West -->
-        <div class="bg-sand/60 border border-gold/30 rounded-2xl p-7">
-          <span class="inline-block text-xs font-medium px-3 py-1 rounded-full bg-gold text-cream mb-3">दूसरा कार्यालय</span>
-          <h3 class="font-serif text-xl font-bold text-maroon mb-2">ग्रेटर नोएडा वेस्ट</h3>
-          <p class="text-sm sm:text-base text-charcoal/85 leading-relaxed">
-            Plot No. 297, Sector 12, Greater Noida West<br />
-            <span class="text-maroon font-medium text-sm">(उपलब्धता: हर महीने के आखिरी शनिवार)</span>
-          </p>
-        </div>
-      </div>
-
-      <!-- Direct Contact Strip -->
-      <div class="bg-maroon text-cream rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
-        <div>
-          <p class="text-gold text-xs uppercase tracking-wider mb-1">सीधा संपर्क</p>
-          <p class="text-sm sm:text-base">
-            मोबाइल: <a href="tel:+919837346108" class="underline hover:text-gold">9837346108</a> &nbsp;|&nbsp;
-            WhatsApp: <a href="https://wa.me/918958892468" target="_blank" rel="noopener noreferrer" class="underline hover:text-gold">8958892468</a>
-          </p>
-          <p class="text-sm text-cream/85 mt-1">
-            ईमेल: <a href="mailto:akashvats189@gmail.com" class="hover:text-gold">akashvats189@gmail.com</a>
-          </p>
-        </div>
-        <a href="https://calendly.com/akashvats189/30min" target="_blank" rel="noopener noreferrer"
-           class="shrink-0 px-6 py-3 rounded-full bg-gold text-maroon font-semibold text-sm hover:bg-gold/90 transition">
-          समय स्लॉट बुक करें
-        </a>
-      </div>
+      <a href="https://wa.me/918958892468" target="_blank" class="gold-btn whitespace-nowrap px-6 py-2.5 rounded-full font-bold text-sm">
+        व्हाट्सएप पर जुड़ें →
+      </a>
     </div>
   </section>
 
-</Layout>
+  <!-- फुटर (Footer with Office Details) -->
+  <footer id="contact" class="border-t border-amber-500/20 bg-[#08050a] mt-16 py-10 px-6 text-sm text-gray-400">
+    <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div>
+        <h4 class="text-[#f5b82e] font-bold text-lg mb-2">ASTRO आचार्य</h4>
+        <p>श्री बालाजी ज्योतिष कार्यालय एवं सेवा धाम</p>
+        <p class="mt-2">आचार्य आकाश शास्त्री (साहित्य आचार्य)</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-2">कार्यालय के पते</h4>
+        <p class="mb-2"><strong>मेरठ:</strong> सरधना रोड, पोहल्ली, मेरठ (उ.प्र.)</p>
+        <p><strong>ग्रेटर नोएडा वेस्ट:</strong> Plot No. 297, Sec-12 (प्रत्येक माह के अंतिम शनिवार)</p>
+      </div>
+      <div>
+        <h4 class="text-white font-semibold mb-2">संपर्क सूत्र</h4>
+        <p>फोन/व्हाट्सएप: <a href="tel:8958892468" class="text-[#f5b82e] hover:underline">8958892468</a></p>
+        <p>ईमेल: akashvats189@gmail.com</p>
+      </div>
+    </div>
+    <div class="text-center text-gray-500 text-xs mt-8 pt-6 border-t border-gray-800">
+      © 2027 ASTRO आचार्य | सर्वाधिकार सुरक्षित।
+    </div>
+  </footer>
+
+</body>
+</html>
